@@ -1,20 +1,16 @@
 /* orrery-gl.js — the instrument, rendered.
 
-   A dependency-free WebGL2 point-sprite orrery. Two mounts, one engine:
+   A dependency-free WebGL2 point-sprite orrery. Three mounts, one engine:
 
-     [data-orrery="hero"]  light on ink    — additive blend, brass + steel
-     [data-orrery="care"]  ink on paper    — premultiplied over, the care cycle
+     [data-orrery="hero"]    adaptive: engraved copperplate on paper (light) / luminous on night (dark)
+     [data-orrery="care"]    ink on paper / gold on night — premultiplied over, the care cycle
+     [data-orrery="footer"]  always-dark night sky — additive blend, brass + steel
 
    Every particle is one orbit: (radius, phase, angular speed) plus the two
    basis vectors of its plane. The vertex shader integrates the orbit, so a
    whole frame is a single draw call and nothing is touched on the CPU but
-   six uniforms. Colour is never hard-coded — it is read out of the CSS custom
-   properties on the mount, so scheme flips and token edits carry through.
-
-   The SVG under each mount is the no-JS / no-WebGL / print fallback. Only once
-   a context is live do we add `.is-live` and let CSS retire the strata the GPU
-   has taken over. `prefers-reduced-motion` draws exactly one still frame and
-   never starts a rAF loop. */
+   uniforms. Colour is read from CSS custom properties on the mount, so scheme
+   flips and token edits carry through live. */
 
 (function () {
     'use strict';
@@ -29,6 +25,13 @@
 
     var mqMotion = matchMedia('(prefers-reduced-motion: reduce)');
     var mqDark = matchMedia('(prefers-color-scheme: dark)');
+
+    function isDarkEffective() {
+        var t = document.documentElement.getAttribute('data-theme');
+        if (t === 'dark') return true;
+        if (t === 'light') return false;
+        return mqDark.matches;
+    }
 
     /* ── colour: resolve any CSS colour expression (var, color-mix) to sRGB ── */
 
@@ -67,7 +70,6 @@
         out[12] = 0; out[13] = 0; out[14] = 2 * far * near * nf; out[15] = 0;
     }
 
-    /* view = translate(0,0,-dist) · rotX(rx) · rotY(ry), column-major */
     function viewMatrix(out, dist, rx, ry) {
         var cx = Math.cos(rx), sx = Math.sin(rx);
         var cy = Math.cos(ry), sy = Math.sin(ry);
@@ -80,9 +82,6 @@
     function rotX(p, a) { var c = Math.cos(a), s = Math.sin(a); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; }
     function rotZ(p, a) { var c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]]; }
 
-    /* A ring plane. Screen-space convention matches the SVGs: theta 0 points
-       right and grows clockwise, so v is -Y. `tilt` leans the plane away from
-       the camera, `swing` rotates that lean around the view axis. */
     function plane(tilt, swing, squash) {
         var u = rotX(rotZ([1, 0, 0], swing), tilt);
         var v = rotX(rotZ([0, -1, 0], swing), tilt);
@@ -92,7 +91,6 @@
 
     var FLAT = plane(0, 0);
 
-    /* mulberry32 — the instrument is identical on every load, like the SVGs */
     function rng(seed) {
         return function () {
             seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
@@ -124,19 +122,19 @@
     var VERT = [
         '#version 300 es',
         'precision highp float;',
-        'in vec4 a_orbit;',            // radius, theta0, spin, pulse-gain
+        'in vec4 a_orbit;',
         'in vec3 a_u;',
         'in vec3 a_v;',
         'in vec3 a_color;',
-        'in vec4 a_style;',            // size, alpha, seed, flare
+        'in vec4 a_style;',
         'in float a_group;',
         'uniform mat4 u_mv;',
         'uniform mat4 u_proj;',
         'uniform vec2 u_offset;',
-        'uniform vec2 u_dcue;',        // reference depth, gain
-        'uniform vec3 u_spark;',       // colour the travelling light drives toward
+        'uniform vec2 u_dcue;',
+        'uniform vec3 u_spark;',
         'uniform float u_time;',
-        'uniform float u_flow;',       // head of the travelling light, radians
+        'uniform float u_flow;',
         'uniform float u_px;',
         'uniform float u_tail;',
         'uniform float u_master;',
@@ -147,8 +145,6 @@
         'out float v_flare;',
         'const float TAU = 6.283185307179586;',
         'void main() {',
-        /* group 7 rides the travelling light instead of its own clock, so the
-           head of the comet is a real bead on the ring, not a shader gradient */
         '  float th = a_orbit.y + (a_group > 6.5 ? u_flow : a_orbit.z * u_time);',
         '  vec3 p = a_orbit.x * (cos(th) * a_u + sin(th) * a_v);',
         '  vec4 mv = u_mv * vec4(p, 1.0);',
@@ -164,9 +160,6 @@
         '  float want = a_style.x * u_px * (1.0 + pulse * 0.5) / depth;',
         '  float got = clamp(want, 1.0, u_maxpt);',
         '  gl_PointSize = got;',
-        /* drivers cap point size (63px on some mobile GL ES). When a halo is
-           clamped, put the lost area back as density so the glow keeps its
-           weight instead of silently thinning out. */
         '  float comp = clamp((want / got) * (want / got), 1.0, 3.5);',
         '  v_alpha = clamp(a_style.y * g * tw * dc * u_master * comp * (1.0 + pulse * 1.15), 0.0, 1.0);',
         '  v_color = mix(a_color, u_spark, clamp(pulse * 0.9, 0.0, 0.72));',
@@ -188,7 +181,7 @@
         '  float core = pow(1.0 - r2, 1.6);',
         '  float halo = (1.0 - sqrt(r2)) * 0.34;',
         '  float a = clamp((core * (1.0 + v_flare * 1.7) + halo) * v_alpha, 0.0, 1.0);',
-        '  frag = vec4(v_color * a, a);',   // premultiplied; suits both blend modes
+        '  frag = vec4(v_color * a, a);',
         '}'
     ].join('\n');
 
@@ -202,152 +195,151 @@
 
     /* ── the instruments ─────────────────────────────────────────────────── */
 
-    /* An orrery of democracy: a flat cracked great circle (the brand mark, kept
-       circular so the favicon still reads), two armillary bands leaning away
-       from the viewer, a tilted AI orbit whose planet genuinely passes behind
-       the plane, and a shell of cool dust for the space it hangs in.
-
-       The footer runs the same instrument in its own, smaller viewBox at three
-       quarters density — a closing bookend, not a second event. */
     function heroSpec(mount, footer) {
         var CRACK_MID = -45 * D2R, CRACK_HALF = 23 * D2R;
-        var CIVIC = 0.01745;                                  // one turn / 360s
-        var D = footer ? 0.75 : 1;                            // density
+        var CIVIC = 0.01745;
+        var D = footer ? 0.75 : 0.92;
         var n = function (c) { return Math.max(1, Math.round(c * D)); };
         return {
-            viewBox: footer ? [480, 480] : [1440, 913],
-            centre: footer ? [240, 240] : [410, 456],
-            /* 410 === centre[0]: the civic ring is inscribed to the left edge of
-               the design frame so its arc can never reach the fixed 80px lockup
-               gutter. Must stay in step with R in tools/build-orrery-hero.mjs. */
-            unit: footer ? 185 : 410,
-            preserve: footer ? 'meet' : 'slice',
-            blend: 'add', dcue: 0.16, tail: 1.5, spin: 0.235, master: 1,
-            parallax: footer ? [0.03, 0.02] : [0.085, 0.055],
+            viewBox: [480, 480],
+            centre: [240, 240],
+            unit: 185,
+            preserve: 'meet',
+            blend: (footer || isDarkEffective()) ? 'add' : 'over',
+            dcue: 0.14, tail: 1.5, spin: 0.235, master: 1,
+            parallax: footer ? [0.03, 0.02] : [0.075, 0.05],
             palette: function (m) {
+                var dark = footer || isDarkEffective();
+                if (dark) {
+                    return {
+                        blend: 'add',
+                        gain: 1.0,
+                        ring:   hue(m, 'var(--orrery-bright)', [0.84, 0.71, 0.45]),
+                        people: hue(m, 'color-mix(in srgb, var(--orrery-bright) 62%, #ffffff)', [0.92, 0.86, 0.72]),
+                        dust:   hue(m, 'color-mix(in srgb, var(--orrery-bright) 30%, #7d93ab)', [0.55, 0.62, 0.70]),
+                        ai:     hue(m, '#72aef0', [0.45, 0.68, 0.94]),
+                        glint:  [1, 1, 1],
+                        spark:  [1, 1, 1]
+                    };
+                }
                 return {
-                    ring:   hue(m, 'var(--orrery-bright)', [0.79, 0.66, 0.38]),
-                    people: hue(m, 'color-mix(in srgb, var(--orrery-bright) 62%, #ffffff)', [0.9, 0.83, 0.68]),
-                    dust:   hue(m, 'color-mix(in srgb, var(--orrery-bright) 30%, #7d93ab)', [0.55, 0.6, 0.66]),
-                    ai:     hue(m, '#4bc3d4', [0.29, 0.76, 0.83]),
-                    spark:  [1, 1, 1]
+                    blend: 'over',
+                    gain: 1.48,
+                    ring:   hue(m, 'var(--gold)', [0.52, 0.40, 0.17]),
+                    people: hue(m, 'var(--heading)', [0.06, 0.09, 0.12]),
+                    dust:   hue(m, 'var(--muted)', [0.35, 0.39, 0.45]),
+                    ai:     hue(m, 'var(--cobalt)', [0.11, 0.31, 0.54]),
+                    glint:  hue(m, 'var(--heading)', [0.06, 0.09, 0.12]),
+                    spark:  hue(m, 'var(--heading)', [0.06, 0.09, 0.12])
                 };
             },
             build: function (pen, C) {
                 var rnd = rng(7), i, th, a, r, k;
-                /* two uniforms summed → a soft bell, so bands are dense at the
-                   centre line and feather at the edges instead of ending flat */
+                var G = C.gain || 1;
                 function bell() { return (rnd() + rnd() - 1); }
-
-                /* crack: the ring is open upper-right — that's how the light gets in */
                 function crackFade(t) {
                     var d = Math.abs(((t - CRACK_MID + Math.PI) % TAU + TAU) % TAU - Math.PI);
                     return Math.min(1, Math.max(0, (d - CRACK_HALF * 0.66) / (CRACK_HALF * 0.5)));
                 }
 
-                /* dust shell — cool, slow, the space the instrument hangs in */
-                var N = n(1150);
+                /* dust shell */
+                var N = n(820);
                 for (i = 0; i < N; i++) {
-                    r = 0.24 + Math.pow(rnd(), 0.62) * 2.05;
+                    r = 0.28 + Math.pow(rnd(), 0.65) * 1.45;
                     pen.dot(r, rnd() * TAU, {
                         plane: plane((rnd() - 0.5) * Math.PI, rnd() * TAU, 0.42),
                         spin: (rnd() - 0.5) * 0.012,
-                        color: rnd() < 0.24 ? C.ring : C.dust,
-                        size: 0.0030 + rnd() * 0.0068,
-                        alpha: 0.06 + rnd() * 0.20,
+                        color: rnd() < 0.25 ? C.ring : C.dust,
+                        size: 0.0045 + rnd() * 0.007,
+                        alpha: (0.07 + rnd() * 0.16) * G,
                         seed: rnd(), group: 0
                     });
                 }
-                /* the civic great circle — a filament of light, not a bead string */
-                N = n(1700);
+                /* the civic great circle */
+                N = n(1400);
                 for (i = 0; i < N; i++) {
-                    th = (i / N) * TAU - Math.PI + (rnd() - 0.5) * 0.005;
+                    th = (i / N) * TAU - Math.PI + (rnd() - 0.5) * 0.006;
                     a = crackFade(th); if (a < 0.02) continue;
-                    pen.dot(1 + bell() * 0.0032, th, {
+                    pen.dot(1 + bell() * 0.004, th, {
                         spin: CIVIC, pulse: 1, color: C.ring,
-                        size: 0.0042 + rnd() * 0.0032, alpha: (0.15 + rnd() * 0.17) * a,
+                        size: 0.0055 + rnd() * 0.004, alpha: (0.18 + rnd() * 0.18) * a * G,
                         seed: rnd(), group: 1
                     });
                 }
-                /* graduated rim: 60 radial ticks, every fifth one long */
+                /* graduated rim: 60 radial ticks */
                 for (i = 0; i < 60; i++) {
                     th = -Math.PI + (i / 60) * TAU;
                     a = crackFade(th); if (a < 0.02) continue;
                     var major = i % 5 === 0;
                     for (k = 0; k < (major ? 5 : 3); k++) {
-                        pen.dot(0.951 + k * (major ? 0.0105 : 0.0088), th, {
+                        pen.dot(0.945 + k * (major ? 0.011 : 0.009), th, {
                             spin: CIVIC, pulse: 1, color: C.ring,
-                            size: major ? 0.0072 : 0.0052,
-                            alpha: (major ? 0.46 : 0.24) * a,
+                            size: major ? 0.009 : 0.0065,
+                            alpha: (major ? 0.48 : 0.25) * a * G,
                             seed: rnd(), group: 1
                         });
                     }
                 }
-                /* the forty, standing on the ring */
+                /* the forty standing on the ring */
                 for (i = 0; i < 40; i++) {
                     th = -Math.PI + ((i + 0.5) / 40) * TAU + (rnd() - 0.5) * 0.055;
                     a = crackFade(th); if (a < 0.04) continue;
                     pen.dot(1 + bell() * 0.016, th, {
                         spin: CIVIC, pulse: 1.25, color: C.people,
-                        size: 0.0140 + rnd() * 0.0130, alpha: (0.58 + rnd() * 0.36) * a,
+                        size: 0.016 + rnd() * 0.013, alpha: (0.55 + rnd() * 0.34) * a * G,
                         seed: rnd(), flare: 0.35, group: 2
                     });
                 }
                 /* the glint riding the crack */
-                pen.dot(1, CRACK_MID, { spin: CIVIC, color: [1, 1, 1], size: 0.044, alpha: 1, flare: 1.6, group: 2 });
-                pen.dot(1, CRACK_MID, { spin: CIVIC, color: C.people, size: 0.098, alpha: 0.26, group: 2 });
-                pen.dot(1, CRACK_MID, { spin: CIVIC, color: C.ring, size: 0.195, alpha: 0.10, group: 2 });
+                pen.dot(1, CRACK_MID, { spin: CIVIC, color: C.glint, size: 0.036, alpha: 1, flare: 1.35, group: 2 });
+                pen.dot(1, CRACK_MID, { spin: CIVIC, color: C.people, size: 0.062, alpha: 0.24 * G, group: 2 });
+                pen.dot(1, CRACK_MID, { spin: CIVIC, color: C.ring, size: 0.095, alpha: 0.10 * G, group: 2 });
 
-                /* armillary bands — where the flat mark becomes an instrument */
+                /* armillary bands */
                 var bands = [
-                    { r: 0.862, tilt: 74 * D2R, swing: 0, n: n(420), spin: -0.0255, a: 0.19 },
-                    { r: 0.742, tilt: 67 * D2R, swing: 63 * D2R, n: n(360), spin: 0.0195, a: 0.15 }
+                    { r: 0.858, tilt: 74 * D2R, swing: 0, n: n(360), spin: -0.0255, a: 0.22 },
+                    { r: 0.742, tilt: 67 * D2R, swing: 63 * D2R, n: n(320), spin: 0.0195, a: 0.17 }
                 ];
                 for (var b = 0; b < bands.length; b++) {
                     var B = bands[b], pl = plane(B.tilt, B.swing);
                     for (i = 0; i < B.n; i++) {
                         pen.dot(B.r + bell() * 0.010, (i / B.n) * TAU, {
                             plane: pl, spin: B.spin, color: rnd() < 0.3 ? C.dust : C.ring,
-                            size: 0.0042 + rnd() * 0.0040, alpha: B.a * (0.5 + rnd() * 0.8),
+                            size: 0.0055 + rnd() * 0.0045, alpha: B.a * (0.55 + rnd() * 0.75) * G,
                             seed: rnd(), group: 3
                         });
                     }
                 }
 
-                /* the bounded horizon — dashed, flat, patient */
-                N = n(260);
+                /* bounded horizon */
+                N = n(220);
                 for (i = 0; i < N; i++) {
                     if (i % 5 > 2) continue;
                     pen.dot(0.569 + bell() * 0.004, (i / N) * TAU, {
-                        spin: 0.0082, color: C.ring, size: 0.0046 + rnd() * 0.002,
-                        alpha: 0.20 + rnd() * 0.1, seed: rnd(), group: 4
+                        spin: 0.0082, color: C.ring, size: 0.0055 + rnd() * 0.0025,
+                        alpha: (0.22 + rnd() * 0.12) * G, seed: rnd(), group: 4
                     });
                 }
-                /* the AI orbit: tilted, so the planet swings in front of and
-                   behind the civic plane once every 48 seconds */
+
+                /* tilted AI orbit + planet */
                 var aiPlane = plane(64 * D2R, 17 * D2R);
-                N = n(300);
+                N = n(280);
                 for (i = 0; i < N; i++) {
-                    pen.dot(0.331 + bell() * 0.005, (i / N) * TAU, {
+                    pen.dot(0.44 + bell() * 0.005, (i / N) * TAU, {
                         plane: aiPlane, spin: 0.1309, color: C.ai,
-                        size: 0.0042 + rnd() * 0.0030, alpha: 0.34 + rnd() * 0.24,
+                        size: 0.0055 + rnd() * 0.0035, alpha: (0.38 + rnd() * 0.26) * G,
                         seed: rnd(), group: 5
                     });
                 }
-                pen.dot(0.331, -Math.PI / 2, { plane: aiPlane, spin: 0.1309, color: C.ai, size: 0.050, alpha: 1, flare: 1.5, group: 6 });
-                pen.dot(0.331, -Math.PI / 2, { plane: aiPlane, spin: 0.1309, color: C.ai, size: 0.150, alpha: 0.26, group: 6 });
+                pen.dot(0.44, -Math.PI / 2, { plane: aiPlane, spin: 0.1309, color: C.ai, size: 0.044, alpha: 1, flare: 1.35, group: 6 });
+                pen.dot(0.44, -Math.PI / 2, { plane: aiPlane, spin: 0.1309, color: C.ai, size: 0.088, alpha: 0.22 * G, group: 6 });
 
-                pen.dot(0, 0, { color: C.people, size: 0.022, alpha: 1, flare: 0.9, group: 6 });
-                pen.dot(0, 0, { color: C.ring, size: 0.105, alpha: 0.15, group: 6 });
+                pen.dot(0, 0, { color: C.people, size: 0.025, alpha: 1, flare: 0.9, group: 6 });
+                pen.dot(0, 0, { color: C.ring, size: 0.105, alpha: 0.16 * G, group: 6 });
             }
         };
     }
 
-    /* The 6-Pack of Care, read as an instrument. The four arcs stay flat and
-       registered with their chips — this is a diagram before it is a picture —
-       but they are drawn as bands of light with the cycle running through them,
-       so the loop visibly turns. Groups 0-3 are the arcs, 4 the solidarity
-       field, 5 its rim, 6 the centre. */
     function careSpec(mount) {
         var ARCS = [[-128, -52], [-38, 38], [52, 128], [142, 218]];
         return {
@@ -356,12 +348,13 @@
             parallax: [0.05, 0.035], arcs: ARCS,
             palette: function (m) {
                 return {
-                    p1: hue(m, 'var(--care-p1)', [0.49, 0.39, 0.19]),
-                    p2: hue(m, 'var(--care-p2)', [0.79, 0.66, 0.38]),
-                    p3: hue(m, 'var(--care-p3)', [0.16, 0.5, 0.54]),
-                    p4: hue(m, 'var(--care-p4)', [0.2, 0.4, 0.44]),
-                    p5: hue(m, 'var(--care-p5)', [0.4, 0.55, 0.5]),
-                    p6: hue(m, 'var(--care-p6)', [0.79, 0.66, 0.38]),
+                    blend: 'over',
+                    p1: hue(m, 'var(--care-p1)', [0.52, 0.40, 0.17]),
+                    p2: hue(m, 'var(--care-p2)', [0.78, 0.64, 0.35]),
+                    p3: hue(m, 'var(--care-p3)', [0.12, 0.44, 0.47]),
+                    p4: hue(m, 'var(--care-p4)', [0.11, 0.31, 0.54]),
+                    p5: hue(m, 'var(--care-p5)', [0.35, 0.52, 0.50]),
+                    p6: hue(m, 'var(--care-p6)', [0.78, 0.64, 0.35]),
                     spark: hue(m, 'var(--care-spark)', [0.1, 0.15, 0.2])
                 };
             },
@@ -369,15 +362,12 @@
                 var rnd = rng(19), i, j, t, th;
                 function bell() { return (rnd() + rnd() + rnd() - 1.5) * 0.667; }
 
-                /* Four arcs of the cycle. The SVG draws them as 12px strokes;
-                   here each is a bell-weighted band of motes of the same weight,
-                   so the stroke has grain and the cycle can run through it. */
                 for (j = 0; j < 4; j++) {
                     var a0 = ARCS[j][0] * D2R, a1 = ARCS[j][1] * D2R;
                     var col = C['p' + (j + 1)];
                     for (i = 0; i < 780; i++) {
                         t = i / 779;
-                        var edge = Math.min(1, Math.min(t, 1 - t) / 0.045);   // rounded caps
+                        var edge = Math.min(1, Math.min(t, 1 - t) / 0.045);
                         th = a0 + (a1 - a0) * t + (rnd() - 0.5) * 0.010;
                         pen.dot(0.808 + bell() * 0.024, th, {
                             spin: 0, pulse: 1, color: col,
@@ -388,9 +378,6 @@
                     }
                 }
 
-                /* The solidarity field. Big soft motes at low alpha make a wash;
-                   a scatter of small sharp grains keeps it from reading as noise.
-                   Weighted toward the centre so it thins out before the rim. */
                 for (i = 0; i < 420; i++) {
                     pen.dot(0.56 * Math.pow(rnd(), 0.62), rnd() * TAU, {
                         plane: plane((rnd() - 0.5) * 1.15, rnd() * TAU, 0.45),
@@ -415,13 +402,9 @@
                     });
                 }
 
-                /* the centre it all answers to */
                 pen.dot(0, 0, { color: C.p6, size: 0.030, alpha: 1, flare: 0.9, group: 6 });
                 pen.dot(0, 0, { color: C.p6, size: 0.100, alpha: 0.16, group: 6 });
 
-                /* the head of the cycle — a bead that actually rides the loop
-                   (group 7 takes its angle from u_flow), with a short comb of
-                   sparks dragging behind it */
                 pen.dot(0.808, 0, { color: C.spark, size: 0.019, alpha: 1, flare: 1.9, group: 7 });
                 pen.dot(0.808, 0, { color: C.p6, size: 0.056, alpha: 0.30, group: 7 });
                 pen.dot(0.808, 0, { color: C.p6, size: 0.140, alpha: 0.085, group: 7 });
@@ -478,13 +461,14 @@
 
         gl.disable(gl.DEPTH_TEST);
         gl.enable(gl.BLEND);
-        if (spec.blend === 'add') gl.blendFunc(gl.ONE, gl.ONE);
-        else gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.clearColor(0, 0, 0, 0);
 
         var count = 0, spark = [1, 1, 1];
         function upload() {
             var C = spec.palette(mount);
+            var blend = C.blend || spec.blend;
+            if (blend === 'add') gl.blendFunc(gl.ONE, gl.ONE);
+            else gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
             spark = C.spark || [1, 1, 1];
             var pen = new Pen();
             spec.build(pen, C);
@@ -529,22 +513,19 @@
 
         function draw(t, dt) {
             if (!count) return;
-            /* pointer parallax, critically damped */
             var k = 1 - Math.exp(-dt * 3.2);
             haveX += (wantX - haveX) * k;
             haveY += (wantY - haveY) * k;
 
-            /* the travelling light */
             if (park === null) {
                 flow += dt * spec.spin;
             } else {
                 var delta = ((park - flow) % TAU + TAU) % TAU;
-                if (delta > Math.PI * 1.5) delta -= TAU;          // nearest way round
+                if (delta > Math.PI * 1.5) delta -= TAU;
                 flow += delta * (1 - Math.exp(-dt * 3.4));
             }
             flow = ((flow % TAU) + TAU) % TAU;
 
-            /* narrate the loop: tell the page which arc the head is on */
             if (spec.arcs && api.onArc) {
                 var deg = flow * 180 / Math.PI;
                 if (deg > 180) deg -= 360;
@@ -586,7 +567,7 @@
             point: function (x, y) { wantX = x; wantY = y; },
             park: function (a) { park = a; },
             group: function (i, v) { target[i] = v; },
-            lost: false
+            lost: false, dirty: false, onscreen: true
         };
         return api;
     }
@@ -612,9 +593,6 @@
         inst.kind = kind;
         live.push(inst);
 
-        /* A lost context invalidates every GL object we hold. Rebuilding is not
-           worth it for a decorative layer — retire this instrument for good and
-           give the SVG engraving back, which is exactly the no-WebGL path. */
         inst.canvas.addEventListener('webglcontextlost', function (e) {
             e.preventDefault();
             inst.lost = true;
@@ -622,9 +600,6 @@
             inst.canvas.remove();
         });
 
-        /* Resizing reallocates (and so clears) the backing store. With motion
-           reduced there is no loop to repaint it, so draw the still frame here
-           or the canvas is left blank while `.is-live` hides the SVG. */
         var relayout = function () {
             if (!inst.layout()) return;
             inst.dirty = true;
@@ -643,14 +618,11 @@
 
     if (!live.length) return;
 
-    /* A pose, not a frame: enough time on the clock that the travelling light
-       has already arrived somewhere interesting. */
     function redrawStill(inst) {
         inst.still();
         inst.draw(6.5, 0);
     }
 
-    /* colour tokens can flip under the user (scheme switch) — rebuild in place */
     function repalette() {
         live.forEach(function (i) {
             i.upload();
@@ -659,12 +631,13 @@
         });
     }
     if (mqDark.addEventListener) mqDark.addEventListener('change', repalette);
+    addEventListener('themechange', repalette);
 
     /* ── interaction wiring ──────────────────────────────────────────────── */
 
     function wire(inst, kind, mount) {
         if (kind === 'hero' || kind === 'footer') {
-            var host = mount.parentNode;
+            var host = mount.closest('header, footer') || mount.parentNode;
             addEventListener('pointermove', function (e) {
                 if (!inst.onscreen || e.pointerType === 'touch') return;
                 var r = host.getBoundingClientRect();
@@ -677,15 +650,32 @@
             return;
         }
 
-        /* care: the chips park the cycle and bloom their own arc */
+        /* care: chips & cards park the cycle, bloom the arc, and drive the inspector */
         var root = mount.closest('.care-map') || mount.parentNode;
+        var inspector = root.querySelector('.care-inspector');
+        var inspectorItems = root.querySelectorAll('.care-inspector-item');
         var arcCentre = [-90, 0, 90, 180];
-        var pinned = -1, hovered = -1;
+        var pinned = -1, hovered = -1, cycleArc = -1;
+
+        function syncInspector(idx) {
+            if (!inspector) return;
+            inspector.classList.toggle('is-inspecting', idx >= 0);
+            inspectorItems.forEach(function (el) {
+                var active = Number(el.getAttribute('data-pack')) === idx + 1;
+                el.classList.toggle('is-active', active);
+                el.setAttribute('aria-hidden', active ? 'false' : 'true');
+            });
+        }
 
         function apply() {
             var n = hovered >= 0 ? hovered : pinned;
             for (var i = 0; i < 7; i++) inst.group(i, 1);
-            if (n < 0) { inst.park(null); return; }
+            if (n < 0) {
+                inst.park(null);
+                syncInspector(cycleArc);
+                return;
+            }
+            syncInspector(n);
             if (n < 4) {
                 for (var j = 0; j < 4; j++) inst.group(j, j === n ? 1.85 : 0.42);
                 inst.group(4, 0.55); inst.group(5, 0.6);
@@ -701,7 +691,7 @@
             }
         }
 
-        root.querySelectorAll('.care-map-chip').forEach(function (chip) {
+        root.querySelectorAll('.care-map-chip, .care-map-boundary').forEach(function (chip) {
             var m = /#care-pack-(\d)/.exec(chip.getAttribute('href') || '');
             if (!m) return;
             var idx = +m[1] - 1;
@@ -713,14 +703,11 @@
             chip.addEventListener('blur', off);
         });
 
-        /* the cards below the map hold the same six identities */
         root.parentNode.querySelectorAll('.work-grid > .work-item').forEach(function (item, i) {
             item.addEventListener('pointerenter', function () { hovered = i; apply(); });
             item.addEventListener('pointerleave', function () { hovered = -1; apply(); });
         });
 
-        /* the diagram narrates itself: as the head enters an arc, its chip and
-           the matching card index quietly take the light for a beat */
         var packs = [];
         for (var p = 1; p <= 4; p++) {
             packs.push(root.querySelector('.care-map-dial > .care-map-chip[href="#care-pack-' + p + '"]'));
@@ -728,10 +715,12 @@
         var litItems = root.parentNode.querySelectorAll('.work-grid > .work-item');
         inst.onArc = function (n) {
             if (mqMotion.matches) n = -1;
+            cycleArc = n;
             for (var i = 0; i < 4; i++) {
                 if (packs[i]) packs[i].classList.toggle('is-lit', i === n);
                 if (litItems[i]) litItems[i].classList.toggle('is-lit', i === n);
             }
+            if (hovered < 0 && pinned < 0) syncInspector(n);
         };
 
         function fromHash() {

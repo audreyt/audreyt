@@ -20,7 +20,7 @@ AI 進入人類迴圈
 <!-- section:BIO -->
 ## 關於
 
-唐鳳是公民黑客、[《多元宇宙：協作科技與民主的未來》](https://plurality.net/zh/)共同作者，也是牛津 AI 倫理研究院首屆加速哲人，並擔任哥倫比亞大學國際公共事務學院[卡內基傑出學人](https://igp.sipa.columbia.edu/distinguished-fellows/Audrey-Tang)。
+唐鳳是公民黑客、[《多元宇宙：協作科技與民主的未來》](https://plurality.net/zh/)共同作者，也是牛津大學 AI 倫理研究院首屆加速哲人，並擔任哥倫比亞大學國際公共事務學院[卡內基傑出學人](https://igp.sipa.columbia.edu/distinguished-fellows/Audrey-Tang)。
 
 作為中華民國數位治理大使、首任數位發展部長、全球首位非二元性別內閣成員，唐鳳於 2025 年獲頒[正命獎](https://rightlivelihood.org/the-change-makers/find-a-laureate/audrey-tang/)，表彰其「推進數位科技的社會應用，賦權公民、更新民主並修補社會裂痕」的貢獻，是該獎項史上首位臺灣得主。
 
@@ -52,7 +52,7 @@ AI 進入人類迴圈
 [我們全民，才是超級智慧](https://www.youtube.com/watch?v=fqvdaHWH7a0&t=5s) — 主題演講與爐邊對談・Solve at MIT・2026 年 5 月
 超級智慧不是在資料中心裡打造的，它就在會場之中。從「野火，還是篝火」，到把資料石油還原成土壤，以及仁工智慧的「地神（Kami）」。
 
-[數位遷徙自由](https://www.youtube.com/watch?v=q3PuX1JztKI) — 教育廣播電台《新聞真假掰》・ 2025 年 12 月
+[數位遷徙自由](https://www.youtube.com/watch?v=q3PuX1JztKI) — 教育廣播電台《新聞真假掰》・2025 年 12 月
 讓 AI 從讓人上癮的「大火」，轉化為社群圍坐的「篝火」；搭橋演算法如何消弭對立、找出罕見共識。
 
 ---
@@ -97,13 +97,13 @@ AI 進入人類迴圈
 
 主流的 AI 安全論述是由上而下的：一套超級智慧系統，一次性對齊人類價值。但再多的「實然」永遠導不出「應然」。唐鳳與牛津大學的 Caroline Green 共同開發的[《仁工智慧》](https://civic.tw)提供了水平的替代方案——眾多有邊界、針對特定目的的 AI 智慧體，各自專注服務單一社群的關係健康。
 
-這些智慧體的概念來自 **local Kami**（地神）：特定場域的守護者，明白「夠好就好」，不執著於權力，也不會擴張超出自身目的。這個架構並非一次性寫入「完美」價值，而是建構奠基於關懷倫理的持續治理——透過流程而非指令對齊。從 Joan Tronto 的政治關懷倫理延伸而來的六力架構具體如下：
+這些智慧體的概念來自在地的「**地神（local Kami）**」：特定場域的守護者，明白「夠好就好」，不執著於權力，也不會擴張超出自身目的。這個架構並非一次性寫入「完美」價值，而是建構奠基於關懷倫理的持續治理——透過流程而非指令對齊。從 Joan Tronto 的政治關懷倫理延伸而來的六力架構具體如下：
 
-**覺察力** — 最貼近痛苦的人注意到哪些我們忽視的需求？代表性落差檢驗哪些受實質影響的群體仍缺席或被低估，再由搭橋地圖浮現跨領域關切。
+**覺察力** — 最貼近痛苦的人注意到哪些我們忽視的需求？代表性落差檢驗哪些受實質影響的群體仍缺席或被低估，再透過搭橋地圖呈現跨領域的共同關切。
 
 **負責力** — 誰負責、擁有什麼權限、失敗時有什麼後果？承諾保真度檢驗重要義務是否被明確指派、授權正當，並依公布條件履行。
 
-**勝任力** — 系統是否真的能運作？經驗證的執行率檢驗被抽查的決策或發版是否通過護欄、具備可用軌跡，並維持在發版界限內。
+**勝任力** — 系統是否真的能運作？經驗證的執行率檢驗被抽查的決策或版本部署是否通過護欄、具備可用軌跡，並維持在發布邊界內。
 
 **回應力** — 受影響的人能否修正系統——且修復是否恢復信任？失利下的信任檢驗不良結果與修復後，受影響者是否覺得系統更值得信任。
 
@@ -115,16 +115,16 @@ AI 進入人類迴圈
 
 AI 生成的黃仁勳詐騙廣告讓臺灣民眾損失數百萬元。唐鳳發送 20 萬則簡訊給全臺隨機選取的號碼，只問一個問題：該怎麼做？從回覆者中透過抽樣選出 447 位符合全國人口結構的代表，在 44 個會議室線上審議，當天由[可信任生成式 AI 對話引擎](https://taide.tw/)合成他們的提案。
 
-最終產生三項共識措施：未簽署的廣告標示為可能詐騙、平台須為未經同意的深偽造成的損失負責、對未遵守的服務降速直到符合規範——針對行為者與行為管制，而非內容審查。85% 的與會者同意，法案獲得跨黨派支持通過，至 2026 年中，臺灣社群媒體上的冒用身分廣告已較 2024 年高峰減少 98%。
+最終產生三項共識措施：未簽署的廣告標示為可能詐騙、平臺須為未經同意的深偽造成的損失負責、對未遵守的服務降速直到符合規範——針對行為者與行為管制，而非內容審查。85% 的與會者同意，法案獲得跨黨派支持通過，至 2026 年中，臺灣社群媒體上的冒用身分廣告已較 2024 年高峰減少 98%。
 
 前往 civic.tw 閱讀完整架構 →
 
-前往 pi.audreyt.org 在本機運行可究問模型 →
+前往 pi.audreyt.org 在本機執行可究問模型 →
 
 ---
 
 <!-- section:FILM -->
-## 短片・導演：Cynthia Wade: 夠好的祖先（紀錄短片）
+## 紀錄短片・導演：Cynthia Wade: 夠好的祖先（紀錄短片）
 
 奧斯卡與艾美獎得主導演 Cynthia Wade 執導的紀錄片，探討民主、生死，以及留給後代更寬廣舞台的勇氣。獲得 **SCAD 薩凡納電影節最佳專業紀錄短片獎**，於伍德斯托克電影節與雅典娜電影節放映。片長 21 分鐘。
 
@@ -152,21 +152,21 @@ AI 不只是自動化。它重新分配注意力、權威與議價能力。在�
 ---
 
 <!-- section:PUBLICATIONS -->
-## 選輯: 睦育行思
+## 著作: 睦育行思
 
 | 標題 | 共同作者 | 刊物 | 年份 |
 |-------|------------|-------|------|
-| [How Malicious AI Swarms Can Threaten Democracy](https://www.science.org/doi/10.1126/science.adz1697) | With Maria Ressa, Nick Bostrom, Nicholas Christakis, et al. | Science | 2026 |
-| [Sunset Section 230 and Unleash the First Amendment](https://cacm.acm.org/opinion/sunset-section-230-and-unleash-the-first-amendment/) | With Jaron Lanier and Allison Stanger | CACM | 2026 |
-| [AI and the Future of Digital Public Squares](https://journals.sagepub.com/doi/10.1177/26339137261459441) | With Beth Goldberg, Divya Siddarth, Hélène Landemore et al. | Collective Intelligence | 2026 |
-| [AI Poses Risks to Democratic and Social Systems](https://zhijing-jin.com/d/2026-ai-risk.pdf) | With Yoshua Bengio, Stuart Russell, Zhijing Jin et al. | Preprint | 2026 |
-| [Symbiotic Alignment via Collective Predictive Coding](https://doi.org/10.1162/ARTL.a.475) | With Tadahiro Taniguchi, Yusuke Hayashi, Olaf Witkowski, et al. | Artificial Life | 2026 |
-| [Conversation Networks](https://www.mediatechdemocracy.com/conversation-networks) | With Deb Roy and Lawrence Lessig | McGill | 2025 |
-| [A Different Approach to AI Safety](https://arxiv.org/abs/2506.22183) | With Camille François, Ludovic Péran et al. · Columbia University convening proceedings | arXiv | 2025 |
-| [Community by Design](https://arxiv.org/abs/2502.10834) | With E. Glen Weyl et al. | arXiv | 2025 |
-| [Democracy in the Age of AI](https://www.thersa.org/rsa-journal/democracy-in-the-age-of-ai/) | Cover article · Issue 2, 2024 | RSA Journal | 2024 |
-| [A Vision of Democratic AI](https://www.digitalistpapers.com/essays/a-vision-of-democratic-ai) | With Divya Siddarth and Saffron Huang | Digitalist | 2024 |
-| [*多元宇宙：協作技術與民主的未來*](https://plurality.net/zh) | 與衛谷倫及 Plurality 社群合著。達賴喇嘛、蔡英文總統、Vitalik Buterin 推薦。 | Book | 2024 |
+| [How Malicious AI Swarms Can Threaten Democracy](https://www.science.org/doi/10.1126/science.adz1697) | 與 Maria Ressa、Nick Bostrom、Nicholas Christakis 等合著 | Science | 2026 |
+| [Sunset Section 230 and Unleash the First Amendment](https://cacm.acm.org/opinion/sunset-section-230-and-unleash-the-first-amendment/) | 與 Jaron Lanier、Allison Stanger 合著 | CACM | 2026 |
+| [AI and the Future of Digital Public Squares](https://journals.sagepub.com/doi/10.1177/26339137261459441) | 與 Beth Goldberg、Divya Siddarth、Hélène Landemore 等合著 | Collective Intelligence | 2026 |
+| [AI Poses Risks to Democratic and Social Systems](https://zhijing-jin.com/d/2026-ai-risk.pdf) | 與 Yoshua Bengio、Stuart Russell、Zhijing Jin 等合著 | 預印本 | 2026 |
+| [Symbiotic Alignment via Collective Predictive Coding](https://doi.org/10.1162/ARTL.a.475) | 與谷口忠大、林佑亮、Olaf Witkowski 等合著 | Artificial Life | 2026 |
+| [Conversation Networks](https://www.mediatechdemocracy.com/conversation-networks) | 與 Deb Roy、Lawrence Lessig 合著 | McGill | 2025 |
+| [A Different Approach to AI Safety](https://arxiv.org/abs/2506.22183) | 與 Camille François、Ludovic Péran 等合著・哥倫比亞大學會議論文集 | arXiv | 2025 |
+| [Community by Design](https://arxiv.org/abs/2502.10834) | 與衛谷倫（E. Glen Weyl）等合著 | arXiv | 2025 |
+| [Democracy in the Age of AI](https://www.thersa.org/rsa-journal/democracy-in-the-age-of-ai/) | 封面文章・2024 年第 2 期 | RSA Journal | 2024 |
+| [A Vision of Democratic AI](https://www.digitalistpapers.com/essays/a-vision-of-democratic-ai) | 與 Divya Siddarth、Saffron Huang 合著 | Digitalist | 2024 |
+| [*多元宇宙：協作科技與民主的未來*](https://plurality.net/zh) | 與衛谷倫及 Plurality 社群合著。達賴喇嘛、蔡英文總統、Vitalik Buterin 推薦。 | 專書 | 2024 |
 
 ---
 
@@ -175,7 +175,7 @@ AI 不只是自動化。它重新分配注意力、權威與議價能力。在�
 
 唐鳳是**零時政府（g0v）**的核心貢獻者，零時政府是東亞最大的公民科技社群之一。唐鳳也在 **2014 年太陽花運動**中扮演關鍵角色，在占領立法院期間推動數位共識建立。唐鳳將直播與公民科技帶進運動中，證明基進透明能由下而上翻轉治理。
 
-2016 年就任數位政委後，唐鳳落實基進透明與參與式民主平台，包含數百萬人使用的**公共政策網路參與平臺**。唐鳳任內臺灣民眾對政府的信任度從個位數上升到超過 70%，推動的創新包含 COVID-19 期間即時上線的**口罩地圖**、**簡訊實聯制**，以及開創性的**預先澄清機制**，防禦選舉期間的網路干預。唐鳳於 2024 年轉任數位治理大使，這些平台、方法論、立法都比任期更長久——這正是「功遂身退」的實踐意義。
+2016 年就任數位政委後，唐鳳落實基進透明與參與式民主平臺，包含數百萬人使用的**公共政策網路參與平臺**。唐鳳任內臺灣民眾對政府的信任度從個位數上升到超過 70%，推動的創新包含 COVID-19 期間即時上線的**口罩地圖**、**簡訊實聯制**，以及開創性的**預先澄清機制**，防禦選舉期間的網路干預。唐鳳於 2024 年轉任數位治理大使，這些平臺、方法論、立法都比任期更長久——這正是「功遂身退」的實踐意義。
 
 進入政府前，唐鳳對開源軟體作出基礎貢獻：在 CPAN 發起超過 100 個專案，以 Haskell 開發第一個 Perl 6（現稱 Raku）可行實作，並與電子試算表發明者 Dan Bricklin 共同開發 EtherCalc。唐鳳也於 2010 至 2016 年擔任蘋果的計算語言學顧問，開發 Siri 使用的軟體。
 

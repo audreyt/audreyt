@@ -1,4 +1,39 @@
-@font-face { font-family:'Spectral'; font-style:normal; font-display:swap; font-weight:300; src:url('/fonts/spectral-300.woff2') format('woff2'); }
-@font-face { font-family:'Spectral'; font-style:normal; font-display:swap; font-weight:400 500; src:url('/fonts/spectral-400.woff2') format('woff2'); }
-@font-face { font-family:'Spectral'; font-style:normal; font-display:swap; font-weight:600; src:url('/fonts/spectral-600.woff2') format('woff2'); }
-@font-face { font-family:'Source Sans 3'; font-style:normal; font-display:swap; font-weight:400 600; src:url('/fonts/source-sans-3.woff2') format('woff2'); }
+@font-face {
+    font-family: 'Spectral';
+    font-style: normal;
+    font-weight: 400 500;
+    font-display: swap;
+    src: url('/fonts/spectral-400.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-2026, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2212;
+}
+@font-face {
+    font-family: 'Spectral';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/spectral-600.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-2026, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2212;
+}
+@font-face {
+    font-family: 'Spectral';
+    font-style: italic;
+    font-weight: 400 500;
+    font-display: swap;
+    src: url('/fonts/spectral-400i.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-2026, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2212;
+}
+@font-face {
+    font-family: 'Spectral';
+    font-style: italic;
+    font-weight: 600 700;
+    font-display: swap;
+    src: url('/fonts/spectral-600i.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-2026, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2212;
+}
+@font-face {
+    font-family: 'Monaspace Argon';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/monaspace-argon-500.woff2') format('woff2');
+}

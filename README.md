@@ -23,7 +23,7 @@ Oxford Institute for Ethics in AI
 
 Audrey Tang is a civic hacker, co-author of [*Plurality: The Future of Collaborative Technology and Democracy*](https://plurality.net), an inaugural senior accelerator fellow at the Oxford Institute for Ethics in AI, and a [2026–27 Carnegie Distinguished Fellow](https://igp.sipa.columbia.edu/distinguished-fellows/Audrey-Tang) at Columbia SIPA's Institute of Global Politics.
 
-Taiwan's cyber ambassador, first digital minister and the world's first nonbinary cabinet minister, Tang was awarded the 2025 [Right Livelihood Award](https://rightlivelihood.org/the-change-makers/find-a-laureate/audrey-tang/) for *“advancing the social use of digital technology to empower citizens, renew democracy and heal divides.”*
+Taiwan's cyber ambassador, first digital minister and the world's first nonbinary cabinet minister, Tang was awarded the 2025 [Right Livelihood Award](https://rightlivelihood.org/the-change-makers/find-a-laureate/audrey-tang/) for “advancing the social use of digital technology to empower citizens, renew democracy and heal divides.”
 
 A child prodigy who practiced Taoism to manage a congenital heart condition, Tang opted for homeschooling and entrepreneurship at 14. A decade later, Tang was a leader in the free and open-source software communities, revitalising the Haskell and Perl languages.
 
@@ -48,7 +48,7 @@ A child prodigy who practiced Taoism to manage a congenital heart condition, Tan
 ---
 
 <!-- section:DIALOGUE -->
-## Spotlight Addresses: We the People are Truly the Superintelligence
+## Spotlight Addresses: We the People Are Truly the Superintelligence
 
 [We the People Are Truly the Superintelligence](https://www.youtube.com/watch?v=fqvdaHWH7a0&t=5s) — Keynote and Fireside with Hala Hanna · Solve at MIT · May 2026
 Superintelligence is not built in a data centre; it is already in the room. On wildfire versus campfire platforms, turning data oil back into living soil, and the local Kami path to Civic AI.

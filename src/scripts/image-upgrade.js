@@ -14,7 +14,7 @@ Promise.all([window.__avif,window.__webp]).then(function(r){
 
 // Nav shadow on scroll
 window.addEventListener('scroll', () => {
-    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 80);
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
 }, { passive: true });
 
 // Hamburger menu
@@ -40,7 +40,6 @@ navCheck.addEventListener('change', () => {
     }
 });
 
-// Keyboard support for label
 hamburger.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -53,9 +52,9 @@ navLinks.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', closeMenu);
 });
 
-// Close mobile menu on Escape or click outside
 // Lightbox keyboard (arrows) & swipe navigation
 const lbIds = ['lb-1', 'lb-2', 'lb-3'];
+const lbExit = { 'lb-1': '#about', 'lb-2': '#film', 'lb-3': '#connect' };
 const lbNav = (dir) => {
     const m = location.hash.match(/^#lb-(\d+)$/);
     if (!m) return false;
@@ -74,7 +73,10 @@ document.addEventListener('touchend', (e) => {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         if (navCheck.checked) { closeMenu(); hamburger.focus(); }
-        if (location.hash.startsWith('#lb-')) { location.hash = '#gallery'; }
+        if (location.hash.startsWith('#lb-')) {
+            const id = location.hash.slice(1);
+            location.hash = lbExit[id] || '#about';
+        }
     }
     if (e.key === 'ArrowRight') lbNav(1);
     if (e.key === 'ArrowLeft') lbNav(-1);
@@ -95,43 +97,116 @@ if ('IntersectionObserver' in window) {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.01, rootMargin: '0px 0px -60px 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px -48px 0px' });
     reveals.forEach(el => observer.observe(el));
 } else {
     reveals.forEach(el => el.classList.add('visible'));
 }
 
-// Scroll-spy: highlight active nav link
-const spySections = document.querySelectorAll('section[id]');
+// Scroll-spy for top nav AND desktop folio rail
+const spyTargets = Array.from(document.querySelectorAll('header[id], main section[id]'));
 const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+const railAnchors = document.querySelectorAll('.folio-rail a[href^="#"]');
 const navLogo = document.querySelector('.nav-logo');
-const heroEl = document.querySelector('.hero');
-const clearActive = () => { navAnchors.forEach(a => a.classList.remove('active')); navLogo.classList.remove('active'); };
-const spyObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            clearActive();
-            const hit = document.querySelector('.nav-links a[href="#' + entry.target.id + '"]');
-            if (hit) hit.classList.add('active');
-        }
-    });
-}, { rootMargin: '-20% 0px -60% 0px' });
-spySections.forEach(s => spyObserver.observe(s));
-const heroObserver = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) { clearActive(); navLogo.classList.add('active'); }
-}, { rootMargin: '-20% 0px -60% 0px' });
-heroObserver.observe(heroEl);
 
-// Language toggle – checkbox drives CSS via :has(#lang-zh:checked); JS syncs lang attr + localStorage
+function setActiveSpy(id) {
+    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    railAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    navLogo.classList.toggle('active', id === 'top');
+}
+
+function updateSpy() {
+    const line = Math.min(window.innerHeight * 0.34, 280);
+    let current = spyTargets[0]?.id || 'top';
+    for (const el of spyTargets) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= line) current = el.id;
+    }
+    if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 48) {
+        current = spyTargets[spyTargets.length - 1]?.id || current;
+    }
+    setActiveSpy(current);
+}
+
+let spyRaf = 0;
+window.addEventListener('scroll', () => {
+    if (spyRaf) return;
+    spyRaf = requestAnimationFrame(() => { spyRaf = 0; updateSpy(); });
+}, { passive: true });
+updateSpy();
+
+// Three-state theme toggle (auto -> opposite -> third)
+const themeBtn = document.getElementById('theme-btn');
+const mqThemeDark = matchMedia('(prefers-color-scheme: dark)');
+
+function syncThemeBtn() {
+    if (!themeBtn) return;
+    const explicit = document.documentElement.getAttribute('data-theme');
+    const mode = explicit || 'auto';
+    themeBtn.setAttribute('data-mode', mode);
+    const label = mode === 'dark'
+        ? 'Theme: Night (click for Light)'
+        : mode === 'light'
+            ? 'Theme: Paper (click for Auto)'
+            : 'Theme: Auto (click to switch)';
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.setAttribute('title', label);
+}
+
+if (themeBtn) {
+    syncThemeBtn();
+    themeBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        let next = null;
+        if (!cur) next = mqThemeDark.matches ? 'light' : 'dark';
+        else if (cur === (mqThemeDark.matches ? 'light' : 'dark')) next = mqThemeDark.matches ? 'dark' : 'light';
+        else next = null;
+
+        document.documentElement.classList.add('theming');
+        if (next) {
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            try { localStorage.removeItem('theme'); } catch (e) {}
+        }
+        syncThemeBtn();
+        window.dispatchEvent(new CustomEvent('themechange'));
+        setTimeout(() => document.documentElement.classList.remove('theming'), 380);
+    });
+}
+
+// Language toggle with scroll-anchor preservation
 const langCb = document.getElementById('lang-zh');
+
+function currentAnchorTarget() {
+    let best = null;
+    let bestDist = Infinity;
+    for (const el of spyTargets) {
+        const top = el.getBoundingClientRect().top;
+        const dist = Math.abs(top - 100);
+        if (dist < bestDist) { bestDist = dist; best = { el, top }; }
+    }
+    return best;
+}
+
 langCb.addEventListener('change', () => {
+    const anchor = window.scrollY > 120 ? currentAnchorTarget() : null;
     const isZh = langCb.checked;
-    document.documentElement.setAttribute('lang', isZh ? 'zh-TW' : 'en-GB');
-    document.title = isZh ? '\u5510\u9cf3 \u00b7 \u6578\u4f4d\u6cbb\u7406\u5927\u4f7f' : 'Audrey Tang \u00b7 Cyber Ambassador';
-    try { localStorage.setItem('lang', isZh ? 'zh-TW' : 'en-GB'); } catch (e) {}
-    document.getElementById('lang-announce').textContent = isZh ? '語言已切換為華文' : 'Language switched to English';
+    const isEn = !isZh;
+    document.documentElement.setAttribute('lang', isEn ? 'en-GB' : 'zh-TW');
+    document.title = isEn ? 'Audrey Tang \u00b7 Cyber Ambassador' : '\u5510\u9cf3 \u00b7 \u6578\u4f4d\u6cbb\u7406\u5927\u4f7f';
+    try { localStorage.setItem('lang', isEn ? 'en-GB' : 'zh-TW'); } catch (e) {}
+    document.getElementById('lang-announce').textContent = isEn ? 'Language switched to English' : '語言已切換為華文';
     boxLinks();
+    if (anchor) {
+        requestAnimationFrame(() => {
+            const delta = anchor.el.getBoundingClientRect().top - anchor.top;
+            if (Math.abs(delta) > 4) window.scrollBy(0, delta);
+        });
+    }
 });
+
 // audreyt.box is its own site: send the reader's current language along
 function boxLinks() {
     const q = /^zh/.test(document.documentElement.lang) ? '?lang=zh' : '?lang=en';

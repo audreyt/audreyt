@@ -80,6 +80,10 @@ const zh = parseSections(readmeZh);
 function entEn(s: string): string {
   return s
     .replace(/&/g, "&amp;")
+    .replace(/(^|[\s(\[>])"/g, "$1&ldquo;")
+    .replace(/"/g, "&rdquo;")
+    .replace(/([A-Za-z0-9])'([A-Za-z])/g, "$1&rsquo;$2")
+    .replace(/([A-Za-z]s)'(?=[\s<.,;:!?)]|$)/g, "$1&rsquo;")
     .replace(/\u201C/g, "&ldquo;")
     .replace(/\u201D/g, "&rdquo;")
     .replace(/\u2018/g, "&lsquo;")
@@ -97,6 +101,7 @@ function entEn(s: string): string {
 function entZh(s: string): string {
   return s
     .replace(/&/g, "&amp;")
+    .replace(/\u2014\u2014/g, '<span class="zh-dash">&mdash;&mdash;</span>')
     .replace(/\u30FB/g, "&#x30FB;")
     .replace(/\u2192/g, "&rarr;");
 }
@@ -137,6 +142,12 @@ const NOWRAP: [string, string][] = [
   ],
   ["仁工智慧", '<span class="nowrap">仁工智慧</span>'],
   ["關懷六力", '<span class="nowrap">關懷六力</span>'],
+  ["夠好的祖先。", '<span class="nowrap">夠好的祖先。</span>'],
+  ["SCAD Savannah Film Festival", '<span class="nowrap">SCAD Savannah Film Festival</span>'],
+  ["Standing Committee on Human Rights", '<span class="nowrap">Standing Committee on Human Rights</span>'],
+  ["Senate of Canada", '<span class="nowrap">Senate of Canada</span>'],
+  ["21 min.", '<span class="nowrap">21 min.</span>'],
+  ["I have.&rdquo;", '<span class="nowrap">I have.&rdquo;</span>'],
   [
     "From Open Source",
     '<span class="nowrap">From Open Source</span>',
@@ -165,9 +176,16 @@ const NOWRAP: [string, string][] = [
 
 function applyNowrap(s: string): string {
   for (const [from, to] of NOWRAP) {
-    s = s.replace(from, to);
+    s = s.replaceAll(from, to);
   }
   return s;
+}
+
+/** Keep trailing · Date / 202X token bound with the dot so it never wraps orphaned */
+function keepMetaDateTogether(metaHtml: string): string {
+  return metaHtml
+    .replace(/\s*&middot;\s*([^·]+)$/, ' <span class="nowrap">&middot; $1</span>')
+    .replace(/\s*&#x30FB;\s*([^・]+)$/, '<span class="nowrap">&#x30FB;$1</span>');
 }
 
 // ─── Parsing helpers ────────────────────────────────────────────────
@@ -301,36 +319,38 @@ function renderHero(): string {
   const enH = parseHero(en.HERO);
   const zhH = parseHero(zh.HERO);
 
-  lines.push(`${I}<h1 lang="en-GB">${enH.name}</h1>`);
-  lines.push(`${I}<h1 lang="zh-TW">${zhH.name}</h1>`);
+  // Loop thesis line — visible monospaced brass motto unifying typography & orrery
+  if (enH.loopLines.length)
+    lines.push(`${I}<p class="hero-loop" lang="en-GB">${entEn(enH.loopLines.join(" "))}</p>`);
+  if (zhH.loopLines.length)
+    lines.push(`${I}<p class="hero-loop" lang="zh-TW">${entZh(zhH.loopLines.join(" "))}</p>`);
 
-  // Subtitle
+  lines.push(`${I}<h1 lang="en-GB" class="hero-title">${entEn(enH.name)}</h1>`);
+  lines.push(
+    `${I}<h1 lang="zh-TW" class="hero-title hero-title--zh"><span class="nameplate-art">{{svg:nameplate-zh}}</span><span class="nameplate-live">${entZh(zhH.name)}</span></h1>`,
+  );
+
+  // Quote
+  lines.push(`${I}<blockquote class="hero-quote" lang="en-GB">`);
+  lines.push(`${I}    ${entEn(enH.quoteLines.join(" <br>"))}`);
+  lines.push(`${I}</blockquote>`);
+
+  lines.push(`${I}<blockquote class="hero-quote" lang="zh-TW">`);
+  lines.push(`${I}    ${applyNowrap(entZh(zhH.quoteLines.join("<br>")).replace("夠好的祖先。", "<wbr>夠好的祖先。"))}`);
+  lines.push(`${I}</blockquote>`);
+
+  // Fellowships / Honours subtitle ledger
   lines.push(`${I}<div class="hero-subtitle" lang="en-GB">`);
   for (const para of enH.subtitleParagraphs) {
-    lines.push(`${I}    <p>${para.join("<br>")}</p>`);
+    lines.push(`${I}    <p>${entEn(para.join(" <br>"))}</p>`);
   }
   lines.push(`${I}</div>`);
 
   lines.push(`${I}<div class="hero-subtitle" lang="zh-TW">`);
   for (const para of zhH.subtitleParagraphs) {
-    lines.push(`${I}    <p>${para.join("<br>")}</p>`);
+    lines.push(`${I}    <p>${entZh(para.join("\u30FB"))}</p>`);
   }
   lines.push(`${I}</div>`);
-
-  // Quote
-  lines.push(`${I}<blockquote class="hero-quote" lang="en-GB">`);
-  lines.push(`${I}    ${enH.quoteLines.join("<br>")}`);
-  lines.push(`${I}</blockquote>`);
-
-  lines.push(`${I}<blockquote class="hero-quote" lang="zh-TW">`);
-  lines.push(`${I}    ${zhH.quoteLines.join("<br>")}`);
-  lines.push(`${I}</blockquote>`);
-
-  // Loop argument — the real-text equivalent of the decorative SVG caption (a11y).
-  if (enH.loopLines.length)
-    lines.push(`${I}<p class="hero-loop" lang="en-GB">${enH.loopLines.join(" ")}</p>`);
-  if (zhH.loopLines.length)
-    lines.push(`${I}<p class="hero-loop" lang="zh-TW">${zhH.loopLines.join(" ")}</p>`);
 
   return lines.join("\n");
 }
@@ -389,40 +409,46 @@ function renderBio(): string {
 
   // Bio text (About)
   lines.push(`${I}<div class="bio-text">`);
-  lines.push(`${I2}<div class="section-label" lang="en-GB">${enB.aboutLabel}</div>`);
-  lines.push(`${I2}<div class="section-label" lang="zh-TW">${zhB.aboutLabel}</div>`);
-  for (const p of enB.paragraphs) {
-    lines.push(`${I2}<p lang="en-GB">${mdInline(p, entEn)}</p>`);
-  }
-  for (const p of zhB.paragraphs) {
-    lines.push(`${I2}<p lang="zh-TW">${mdInline(p, entZh)}</p>`);
-  }
+  lines.push(`${I2}<div class="section-label" lang="en-GB"><span class="folio-idx" aria-hidden="true">01</span> ${entEn(enB.aboutLabel)}</div>`);
+  lines.push(`${I2}<div class="section-label" lang="zh-TW"><span class="folio-idx" aria-hidden="true">01</span> ${entZh(zhB.aboutLabel)}</div>`);
+  enB.paragraphs.forEach((p, idx) => {
+    const cls = idx === 0 ? ' class="bio-lede"' : "";
+    lines.push(`${I2}<p${cls} lang="en-GB">${mdInline(p, entEn)}</p>`);
+  });
+  zhB.paragraphs.forEach((p, idx) => {
+    const cls = idx === 0 ? ' class="bio-lede"' : "";
+    lines.push(`${I2}<p${cls} lang="zh-TW">${applyNowrap(mdInline(p, entZh))}</p>`);
+  });
   lines.push(`${I}</div>`);
 
-  // Roles
-  lines.push(`${I}<div>`);
-  lines.push(`${I2}<div class="section-label" lang="en-GB">${enB.rolesLabel}</div>`);
-  lines.push(`${I2}<div class="section-label" lang="zh-TW">${zhB.rolesLabel}</div>`);
+  // Roles ledger
+  lines.push(`${I}<div class="bio-ledger">`);
+  lines.push(`${I2}<div class="section-label" lang="en-GB">${entEn(enB.rolesLabel)}</div>`);
+  lines.push(`${I2}<div class="section-label" lang="zh-TW">${entZh(zhB.rolesLabel)}</div>`);
 
   // English roles (title first, org second)
-  lines.push(`${I2}<ul class="bio-roles" lang="en-GB">`);
-  for (const [title, org] of enB.roles) {
+  lines.push(`${I2}<ol class="bio-roles" lang="en-GB">`);
+  enB.roles.forEach(([title, org], idx) => {
+    const num = String(idx + 1).padStart(2, "0");
     lines.push(`${I3}<li>`);
+    lines.push(`${I4}<span class="role-num" aria-hidden="true">${num}</span>`);
     lines.push(`${I4}<span class="role-title">${entEn(title)}</span>`);
     lines.push(`${I4}<span class="role-org">${entEn(org)}</span>`);
     lines.push(`${I3}</li>`);
-  }
-  lines.push(`${I2}</ul>`);
+  });
+  lines.push(`${I2}</ol>`);
 
-  // Chinese roles (org first, title second — reversed order)
-  lines.push(`${I2}<ul class="bio-roles" lang="zh-TW">`);
-  for (const [title, org] of zhB.roles) {
+  // Chinese roles (same column order: role title left, org right)
+  lines.push(`${I2}<ol class="bio-roles" lang="zh-TW">`);
+  zhB.roles.forEach(([title, org], idx) => {
+    const num = String(idx + 1).padStart(2, "0");
     lines.push(`${I3}<li>`);
-    lines.push(`${I4}<span class="role-org">${entZh(org)}</span>`);
+    lines.push(`${I4}<span class="role-num" aria-hidden="true">${num}</span>`);
     lines.push(`${I4}<span class="role-title">${entZh(title)}</span>`);
+    lines.push(`${I4}<span class="role-org">${entZh(org)}</span>`);
     lines.push(`${I3}</li>`);
-  }
-  lines.push(`${I2}</ul>`);
+  });
+  lines.push(`${I2}</ol>`);
   lines.push(`${I}</div>`);
 
   return lines.join("\n");
@@ -473,10 +499,10 @@ function renderDialogue(): string {
 
   // Section labels
   lines.push(
-    `${I}<div class="section-label" lang="en-GB">${enP.label ?? "Spotlight Addresses"}</div>`,
+    `${I}<div class="section-label" lang="en-GB"><span class="folio-idx" aria-hidden="true">02</span> ${entEn(enP.label ?? "Spotlight Addresses")}</div>`,
   );
   lines.push(
-    `${I}<div class="section-label" lang="zh-TW">${zhP.label ?? "精選演講"}</div>`,
+    `${I}<div class="section-label" lang="zh-TW"><span class="folio-idx" aria-hidden="true">02</span> ${entZh(zhP.label ?? "精選演講")}</div>`,
   );
 
   // H2 headings with nowrap
@@ -509,27 +535,27 @@ function renderDialogue(): string {
 
   lines.push(`${I}<div class="dialogue-grid">`);
 
-  for (const url of allUrls) {
+  allUrls.forEach((url, idx) => {
     const enT = enByUrl.get(url);
     const zhT = zhByUrl.get(url);
     const vid = videoId(url);
     const thumb = thumbs[vid];
     const isBilingual = enT && zhT;
     const isEnOnly = enT && !zhT;
-    const isZhOnly = !enT && zhT;
+    const tierCls = idx === 0 ? "dialogue-card dialogue-card--lead" : "dialogue-card dialogue-card--secondary";
 
     // Card opening tag
     if (isBilingual) {
       lines.push(
-        `${I}    <a href="${url}" target="_blank" rel="noopener noreferrer" class="dialogue-card">`,
+        `${I}    <a href="${url}" target="_blank" rel="noopener noreferrer" class="${tierCls}">`,
       );
     } else if (isEnOnly) {
       lines.push(
-        `${I}    <a href="${url}" target="_blank" rel="noopener noreferrer" class="dialogue-card" lang="en-GB">`,
+        `${I}    <a href="${url}" target="_blank" rel="noopener noreferrer" class="${tierCls}" lang="en-GB">`,
       );
     } else {
       lines.push(
-        `${I}    <a href="${url}" target="_blank" rel="noopener noreferrer" class="dialogue-card" lang="zh-TW">`,
+        `${I}    <a href="${url}" target="_blank" rel="noopener noreferrer" class="${tierCls}" lang="zh-TW">`,
       );
     }
 
@@ -549,10 +575,10 @@ function renderDialogue(): string {
 
     if (isBilingual) {
       lines.push(
-        `${I}            <div class="meta" lang="en-GB">${entEn(enT!.meta)}</div>`,
+        `${I}            <div class="meta" lang="en-GB">${keepMetaDateTogether(entEn(enT!.meta))}</div>`,
       );
       lines.push(
-        `${I}            <div class="meta" lang="zh-TW">${entZh(zhT!.meta)}</div>`,
+        `${I}            <div class="meta" lang="zh-TW">${keepMetaDateTogether(entZh(zhT!.meta))}</div>`,
       );
       lines.push(
         `${I}            <h3 lang="en-GB">${entEn(enT!.title)}</h3>`,
@@ -566,17 +592,22 @@ function renderDialogue(): string {
       lines.push(
         `${I}            <p lang="zh-TW">${mdInline(zhT!.desc, entZh)}</p>`,
       );
+      lines.push(
+        `${I}            <span class="dialogue-cta" aria-hidden="true"><span lang="en-GB">Watch address &#x2197;</span><span lang="zh-TW">觀看演講 &#x2197;</span></span>`,
+      );
     } else {
       const t = enT ?? zhT!;
       const ent = enT ? entEn : entZh;
-      lines.push(`${I}            <div class="meta">${ent(t.meta)}</div>`);
+      const cta = enT ? "Watch address &#x2197;" : "聆聽對談 &#x2197;";
+      lines.push(`${I}            <div class="meta">${keepMetaDateTogether(ent(t.meta))}</div>`);
       lines.push(`${I}            <h3>${ent(t.title)}</h3>`);
       lines.push(`${I}            <p>${mdInline(t.desc, ent)}</p>`);
+      lines.push(`${I}            <span class="dialogue-cta" aria-hidden="true">${cta}</span>`);
     }
 
     lines.push(`${I}        </div>`);
     lines.push(`${I}    </a>`);
-  }
+  });
 
   lines.push(`${I}</div>`);
   return lines.join("\n");
@@ -591,10 +622,10 @@ function renderRecognition(): string {
 
   // Section labels
   lines.push(
-    `${I}<div class="section-label" lang="en-GB">${enP.label ?? "Honours"}</div>`,
+    `${I}<div class="section-label" lang="en-GB"><span class="folio-idx" aria-hidden="true">03</span> ${entEn(enP.label ?? "Honours")}</div>`,
   );
   lines.push(
-    `${I}<div class="section-label" lang="zh-TW">${zhP.label ?? "獲獎肯定"}</div>`,
+    `${I}<div class="section-label" lang="zh-TW"><span class="folio-idx" aria-hidden="true">03</span> ${entZh(zhP.label ?? "獲獎肯定")}</div>`,
   );
   lines.push(
     `${I}<h2 lang="en-GB">${applyNowrap(entEn(enP.heading ?? ""))}</h2>`,
@@ -637,39 +668,47 @@ function renderRecognition(): string {
   const enAwards = parseAwards(enP.body, entEn);
   const zhAwards = parseAwards(zhP.body, entZh);
 
-  // Constellation of Honours: a faint arc of time above the awards (Phase 4a)
-  lines.push(`${I}<div class="constellation" aria-hidden="true">{{svg:constellation-arc}}</div>`);
-  lines.push(`${I}<div class="awards-grid">`);
+  lines.push(`${I}<ol class="awards-ledger">`);
 
   for (let i = 0; i < enAwards.length; i++) {
     const a = enAwards[i];
     const az = zhAwards[i];
+    const isLaureate = a.year === "2025" && /Right Livelihood/i.test(a.name);
+    const rowCls = isLaureate ? "award-row award-row--laureate" : "award-row";
+    lines.push(`${I}    <li>`);
     lines.push(
-      `${I}    <a href="${a.url}" class="award-card" target="_blank" rel="noopener noreferrer">`,
+      `${I}        <a href="${a.url}" class="${rowCls}" target="_blank" rel="noopener noreferrer">`,
     );
     lines.push(
-      `${I}        <time class="award-year" datetime="${a.year}">${a.year}</time>`,
+      `${I}            <time class="award-year" datetime="${a.year}">${a.year}</time>`,
     );
     lines.push(
-      `${I}        <div class="award-name" lang="en-GB">${entEn(a.name)}</div>`,
+      `${I}            <span class="award-dot" aria-hidden="true"></span>`,
+    );
+    lines.push(`${I}            <div class="award-body">`);
+    lines.push(
+      `${I}                <div class="award-name" lang="en-GB">${entEn(a.name)}</div>`,
     );
     if (az) {
       lines.push(
-        `${I}        <div class="award-name" lang="zh-TW">${entZh(az.name)}</div>`,
+        `${I}                <div class="award-name" lang="zh-TW">${entZh(az.name)}</div>`,
       );
     }
     lines.push(
-      `${I}        <div class="award-desc" lang="en-GB">${mdInline(a.desc, entEn)}</div>`,
+      `${I}                <div class="award-desc" lang="en-GB">${mdInline(a.desc, entEn)}</div>`,
     );
     if (az) {
       lines.push(
-        `${I}        <div class="award-desc" lang="zh-TW">${mdInline(az.desc, entZh)}</div>`,
+        `${I}                <div class="award-desc" lang="zh-TW">${mdInline(az.desc, entZh)}</div>`,
       );
     }
-    lines.push(`${I}    </a>`);
+    lines.push(`${I}            </div>`);
+    lines.push(`${I}            <span class="award-arrow" aria-hidden="true">&#x2197;</span>`);
+    lines.push(`${I}        </a>`);
+    lines.push(`${I}    </li>`);
   }
 
-  lines.push(`${I}</div>`);
+  lines.push(`${I}</ol>`);
   return lines.join("\n");
 }
 
@@ -694,15 +733,31 @@ function renderPullquote(): string {
   const enPQ = parsePullquote(en.PULLQUOTE);
   const zhPQ = parsePullquote(zh.PULLQUOTE);
 
-  // English blockquote
-  lines.push(`${I}<blockquote lang="en-GB">`);
-  lines.push(`${I}    ${entEn(enPQ.quoteLines.join("<br>"))}`);
-  lines.push(`${I}</blockquote>`);
+  // English blockquote split at the dash across the geothermal seam
+  const enJoined = entEn(enPQ.quoteLines.join(" "));
+  const enDash = enJoined.indexOf("&mdash;");
+  if (enDash >= 0) {
+    const a = enJoined.slice(0, enDash + 7).trim();
+    const b = enJoined.slice(enDash + 7).trim();
+    lines.push(`${I}<blockquote lang="en-GB" class="pq-split">`);
+    lines.push(`${I}    <span class="pq-a">${a}</span> <span class="pq-seam" aria-hidden="true"></span> <span class="pq-b">${b}</span>`);
+    lines.push(`${I}</blockquote>`);
+  } else {
+    lines.push(`${I}<blockquote lang="en-GB">${enJoined}</blockquote>`);
+  }
 
-  // Chinese blockquote
-  lines.push(`${I}<blockquote lang="zh-TW">`);
-  lines.push(`${I}    ${entZh(zhPQ.quoteLines.join("<br>"))}`);
-  lines.push(`${I}</blockquote>`);
+  // Chinese blockquote split at the em-dash across the geothermal seam
+  const zhRaw = zhPQ.quoteLines.join("<br>");
+  const zhDash = zhRaw.indexOf("——");
+  if (zhDash >= 0) {
+    const a = entZh(zhRaw.slice(0, zhDash + 2).trim());
+    const b = entZh(zhRaw.slice(zhDash + 2).replace(/^<br>/, "").trim());
+    lines.push(`${I}<blockquote lang="zh-TW" class="pq-split">`);
+    lines.push(`${I}    <span class="pq-a">${a}</span><span class="pq-seam" aria-hidden="true"></span><span class="pq-b">${b}</span>`);
+    lines.push(`${I}</blockquote>`);
+  } else {
+    lines.push(`${I}<blockquote lang="zh-TW">${entZh(zhRaw)}</blockquote>`);
+  }
 
   // English cite
   lines.push(`${I}<cite lang="en-GB">${mdInline(enPQ.citeLine, entEn)}</cite>`);
@@ -722,10 +777,10 @@ function renderCivicAI(): string {
 
   // Section labels
   lines.push(
-    `${I}<div class="section-label" lang="en-GB">${entEn(enP.label ?? "")}</div>`,
+    `${I}<div class="section-label" lang="en-GB"><span class="folio-idx" aria-hidden="true">04</span> ${entEn(enP.label ?? "")}</div>`,
   );
   lines.push(
-    `${I}<div class="section-label" lang="zh-TW">${entZh(zhP.label ?? "")}</div>`,
+    `${I}<div class="section-label" lang="zh-TW"><span class="folio-idx" aria-hidden="true">04</span> ${entZh(zhP.label ?? "")}</div>`,
   );
   lines.push(
     `${I}<h2 lang="en-GB">${applyNowrap(entEn(enP.heading ?? ""))}</h2>`,
@@ -804,13 +859,6 @@ function renderCivicAI(): string {
 
     lines.push(`${I}<div class="care-map" role="group" aria-labelledby="care-map-title-en care-map-title-zh">`);
     lines.push(`${I}    <div class="care-map-frame">`);
-    lines.push(`${I}        <div class="care-map-title">`);
-    lines.push(`${I}            <a class="care-map-chip" href="#care-pack-6">`);
-    lines.push(`${I}                <span class="care-map-chip-num" aria-hidden="true">6</span>`);
-    lines.push(`${I}                <span id="care-map-title-en" lang="en-GB">${entEn(enItems[5].name)}</span>`);
-    lines.push(`${I}                <span id="care-map-title-zh" lang="zh-TW">${entZh(zhItems[5].name)}</span>`);
-    lines.push(`${I}            </a>`);
-    lines.push(`${I}        </div>`);
     lines.push(`${I}        <div class="care-map-body">`);
     lines.push(`${I}            <div class="care-map-dial" data-orrery="care" aria-label="6-Pack of Care map">`);
     lines.push(`${I}                <svg class="care-map-svg" viewBox="0 0 620 620" aria-hidden="true" focusable="false">`);
@@ -827,15 +875,36 @@ function renderCivicAI(): string {
     lines.push(`${I}                </svg>`);
     for (let i = 0; i < 5; i++) {
       lines.push(`${I}                <a class="care-map-chip" href="#care-pack-${i + 1}">`);
-      lines.push(`${I}                    <span class="care-map-chip-num" aria-hidden="true">${i + 1}</span>`);
+      lines.push(`${I}                    <span class="care-map-chip-num" aria-hidden="true">0${i + 1}</span>`);
       lines.push(`${I}                    <span lang="en-GB">${entEn(enItems[i].name)}</span>`);
       lines.push(`${I}                    <span lang="zh-TW">${entZh(zhItems[i].name)}</span>`);
       lines.push(`${I}                </a>`);
     }
     lines.push(`${I}            </div>`);
     lines.push(`${I}            <div class="care-map-copy">`);
-    lines.push(`${I}                <p lang="en-GB">Packs 1&ndash;4 turn as the care cycle; Pack 5 is the field between deployments; Pack 6 keeps every deployment local, plural, and ready to step back.</p>`);
-    lines.push(`${I}                <p lang="zh-TW">第一至第四力構成關懷循環；第五力連結部署之間的場域；第六力守住邊界，讓每個部署維持在地、多元，並能功遂身退。</p>`);
+    lines.push(`${I}                <div class="care-map-head">`);
+    lines.push(`${I}                    <a class="care-map-boundary" href="#care-pack-6">`);
+    lines.push(`${I}                        <span id="care-map-title-en" lang="en-GB">06 &middot; ${entEn(enItems[5].name)} &mdash; the boundary in time</span>`);
+    lines.push(`${I}                        <span id="care-map-title-zh" lang="zh-TW">06&#x30FB;${entZh(zhItems[5].name)}<span class="zh-dash">&mdash;&mdash;</span>時間中的邊界</span>`);
+    lines.push(`${I}                    </a>`);
+    lines.push(`${I}                </div>`);
+    lines.push(`${I}                <div class="care-inspector">`);
+    lines.push(`${I}                    <div class="care-map-overview">`);
+    lines.push(`${I}                        <p lang="en-GB">Packs 1&ndash;4 turn as the care cycle; Pack 5 is the field between deployments; Pack 6 keeps every deployment local, plural, and ready to step back.</p>`);
+    lines.push(`${I}                        <p lang="zh-TW">第一至第四力構成關懷循環；第五力連結部署之間的場域；第六力守住邊界，讓每個部署維持在地、多元，並能功遂身退。</p>`);
+    lines.push(`${I}                    </div>`);
+    for (let i = 0; i < 6; i++) {
+      const enQ = enItems[i].desc.split(/(?<=\?|\.)\s+/)[0] ?? enItems[i].desc;
+      const zhQ = zhItems[i].desc.split(/(?<=[？。])/)[0] ?? zhItems[i].desc;
+      const zhOrdinal = ["一", "二", "三", "四", "五", "六"][i];
+      lines.push(`${I}                    <div class="care-inspector-item" data-pack="${i + 1}" aria-hidden="true">`);
+      lines.push(`${I}                        <div class="care-inspector-k" lang="en-GB">Pack 0${i + 1} &middot; ${entEn(enItems[i].name)}</div>`);
+      lines.push(`${I}                        <div class="care-inspector-k" lang="zh-TW">第${zhOrdinal}力&#x30FB;${entZh(zhItems[i].name)}</div>`);
+      lines.push(`${I}                        <p lang="en-GB">${mdInline(enQ, entEn)}</p>`);
+      lines.push(`${I}                        <p lang="zh-TW">${mdInline(zhQ, entZh)}</p>`);
+      lines.push(`${I}                    </div>`);
+    }
+    lines.push(`${I}                </div>`);
     lines.push(`${I}                <ul class="care-map-legend">`);
     lines.push(`${I}                    <li><span class="care-map-legend-mark"></span><span lang="en-GB">Care cycle</span><span lang="zh-TW">關懷循環</span></li>`);
     lines.push(`${I}                    <li><span class="care-map-legend-mark"></span><span lang="en-GB">Solidarity field</span><span lang="zh-TW">團結場域</span></li>`);
@@ -849,10 +918,12 @@ function renderCivicAI(): string {
 
 
   // Intro paragraphs
+  lines.push(`${I}<div class="civic-intro">`);
   for (const p of enC.introParagraphs)
-    lines.push(`${I}<p lang="en-GB">${mdInline(p, entEn)}</p>`);
+    lines.push(`${I}    <p lang="en-GB">${mdInline(p, entEn)}</p>`);
   for (const p of zhC.introParagraphs)
-    lines.push(`${I}<p lang="zh-TW">${mdInline(p, entZh)}</p>`);
+    lines.push(`${I}    <p lang="zh-TW">${mdInline(p, entZh)}</p>`);
+  lines.push(`${I}</div>`);
 
   pushCareMap(enC.workItems, zhC.workItems);
 
@@ -861,7 +932,9 @@ function renderCivicAI(): string {
   for (let i = 0; i < enC.workItems.length; i++) {
     const w = enC.workItems[i];
     const wz = zhC.workItems[i];
+    const num = String(i + 1).padStart(2, "0");
     lines.push(`${I}    <div class="work-item" id="care-pack-${i + 1}">`);
+    lines.push(`${I}        <span class="work-num" aria-hidden="true">${num}</span>`);
     lines.push(
       `${I}        <h3 lang="en-GB">${entEn(w.name)}</h3>`,
     );
@@ -895,10 +968,18 @@ function renderCivicAI(): string {
     lines.push(
       `${I}    <h3 lang="zh-TW">${entZh(zhC.csHeading)}</h3>`,
     );
+    lines.push(`${I}    <dl class="case-metrics">`);
+    lines.push(`${I}        <div><dt>200,000</dt> <dd><span lang="en-GB">Random SMS across Taiwan</span><span lang="zh-TW">則隨機發送至全臺的簡訊</span></dd></div>`);
+    lines.push(`${I}        <div><dt>447</dt> <dd><span lang="en-GB">Citizens across 44 virtual rooms</span><span lang="zh-TW">位公民於 44 間線上審議室</span></dd></div>`);
+    lines.push(`${I}        <div><dt>85%</dt> <dd><span lang="en-GB">Assembly consensus</span><span lang="zh-TW">與會者達成共識</span></dd></div>`);
+    lines.push(`${I}        <div><dt>&minus;98%</dt> <dd><span lang="en-GB">Impersonation ads (mid-2026)</span><span lang="zh-TW">冒用廣告降幅（2026 年中）</span></dd></div>`);
+    lines.push(`${I}    </dl>`);
+    lines.push(`${I}    <div class="case-prose">`);
     for (const p of enC.csParagraphs)
-      lines.push(`${I}    <p lang="en-GB">${mdInline(p, entEn)}</p>`);
+      lines.push(`${I}        <p lang="en-GB">${mdInline(p, entEn)}</p>`);
     for (const p of zhC.csParagraphs)
-      lines.push(`${I}    <p lang="zh-TW">${mdInline(p, entZh)}</p>`);
+      lines.push(`${I}        <p lang="zh-TW">${mdInline(p, entZh)}</p>`);
+    lines.push(`${I}    </div>`);
     lines.push(`${I}</div>`);
   }
 
@@ -940,10 +1021,10 @@ function renderFilmHeader(): string {
 
   // Section labels
   lines.push(
-    `${I}<div class="section-label" lang="en-GB">${entEn(enP.label ?? "")}</div>`,
+    `${I}<div class="section-label" lang="en-GB"><span class="folio-idx" aria-hidden="true">05</span> ${entEn(enP.label ?? "")}</div>`,
   );
   lines.push(
-    `${I}<div class="section-label" lang="zh-TW">${entZh(zhP.label ?? "")}</div>`,
+    `${I}<div class="section-label" lang="zh-TW"><span class="folio-idx" aria-hidden="true">05</span> ${entZh(zhP.label ?? "")}</div>`,
   );
   lines.push(
     `${I}<h2 lang="en-GB">${entEn(enP.heading ?? "")}</h2>`,
@@ -959,10 +1040,10 @@ function renderFilmHeader(): string {
   const zhSubtitle = zhParas[0] ?? "";
 
   lines.push(
-    `${I}<p class="film-subtitle" id="film-desc-en" lang="en-GB">${mdInline(enSubtitle, entEn)}</p>`,
+    `${I}<p class="film-subtitle" id="film-desc-en" lang="en-GB">${applyNowrap(mdInline(enSubtitle, entEn))}</p>`,
   );
   lines.push(
-    `${I}<p class="film-subtitle" id="film-desc-zh" lang="zh-TW">${mdInline(zhSubtitle, entZh)}</p>`,
+    `${I}<p class="film-subtitle" id="film-desc-zh" lang="zh-TW">${applyNowrap(mdInline(zhSubtitle, entZh))}</p>`,
   );
 
   return lines.join("\n");
@@ -1003,7 +1084,7 @@ function renderFilmQuotes(): string {
 
   // English quote
   lines.push(`${I}<blockquote class="film-quote" lang="en-GB">`);
-  lines.push(`${I}    ${entEn(enFilm.quoteLines.join("\n"))}`);
+  lines.push(`${I}    ${applyNowrap(entEn(enFilm.quoteLines.join("\n")))}`);
   // Cite
   lines.push(
     `${I}    <cite>${mdInline(enFilm.citeText, entEn)}</cite>`,
@@ -1067,10 +1148,10 @@ function renderEssays(): string {
   const zhEssays = parseEssays(zh.ESSAYS);
 
   lines.push(
-    `${I}<div class="section-label" lang="en-GB">${entEn(enP.label ?? "Essays & Testimonies")}</div>`,
+    `${I}<div class="section-label" lang="en-GB"><span class="folio-idx" aria-hidden="true">07</span> ${entEn(enP.label ?? "Essays & Testimonies")}</div>`,
   );
   lines.push(
-    `${I}<div class="section-label" lang="zh-TW">${entZh(zhP.label ?? "文集與證詞")}</div>`,
+    `${I}<div class="section-label" lang="zh-TW"><span class="folio-idx" aria-hidden="true">07</span> ${entZh(zhP.label ?? "文集與證詞")}</div>`,
   );
   lines.push(
     `${I}<h2 lang="en-GB">${applyNowrap(entEn(enP.heading ?? ""))}</h2>`,
@@ -1087,22 +1168,25 @@ function renderEssays(): string {
   for (let i = 0; i < enEssays.length; i++) {
     const enE = enEssays[i];
     const zhE = zhEssays[i];
+    const num = String(i + 1).padStart(2, "0");
     const cls = enE.featured ? "essay-card essay-card--featured" : "essay-card";
+    const enExt = /^https?:\/\//.test(enE.url) ? " &#x2197;" : " &rarr;";
+    const zhExt = zhE && /^https?:\/\//.test(zhE.url) ? " &#x2197;" : " &rarr;";
     if (zhE && zhE.url !== enE.url) {
-      // Language-specific destinations: one whole-card anchor per language,
-      // toggled by the same [lang] rules that switch all other index copy.
       lines.push(`${I}    <a ${hrefAttrs(enE.url)} class="${cls}" lang="en-GB">`);
       lines.push(`${I}        <div class="essay-body">`);
-      lines.push(`${I}            <div class="meta">${entEn(enE.meta)}</div>`);
+      lines.push(`${I}            <div class="meta"><span class="essay-num" aria-hidden="true">${num} &middot; </span>${applyNowrap(keepMetaDateTogether(entEn(enE.meta)))}</div>`);
       lines.push(`${I}            <h3>${entEn(enE.title)}</h3>`);
       lines.push(`${I}            <p>${mdInline(enE.desc, entEn)}</p>`);
+      lines.push(`${I}            <span class="essay-read" aria-hidden="true">Read essay${enExt}</span>`);
       lines.push(`${I}        </div>`);
       lines.push(`${I}    </a>`);
       lines.push(`${I}    <a ${hrefAttrs(zhE.url)} class="${cls}" lang="zh-TW">`);
       lines.push(`${I}        <div class="essay-body">`);
-      lines.push(`${I}            <div class="meta">${entZh(zhE.meta)}</div>`);
+      lines.push(`${I}            <div class="meta"><span class="essay-num" aria-hidden="true">${num} &middot; </span>${applyNowrap(keepMetaDateTogether(entZh(zhE.meta)))}</div>`);
       lines.push(`${I}            <h3>${entZh(zhE.title)}</h3>`);
       lines.push(`${I}            <p>${mdInline(zhE.desc, entZh)}</p>`);
+      lines.push(`${I}            <span class="essay-read" aria-hidden="true">閱讀全文${zhExt}</span>`);
       lines.push(`${I}        </div>`);
       lines.push(`${I}    </a>`);
       continue;
@@ -1110,11 +1194,11 @@ function renderEssays(): string {
     lines.push(`${I}    <a ${hrefAttrs(enE.url)} class="${cls}">`);
     lines.push(`${I}        <div class="essay-body">`);
     lines.push(
-      `${I}            <div class="meta" lang="en-GB">${entEn(enE.meta)}</div>`,
+      `${I}            <div class="meta" lang="en-GB"><span class="essay-num" aria-hidden="true">${num} &middot; </span>${applyNowrap(keepMetaDateTogether(entEn(enE.meta)))}</div>`,
     );
     if (zhE) {
       lines.push(
-        `${I}            <div class="meta" lang="zh-TW">${entZh(zhE.meta)}</div>`,
+        `${I}            <div class="meta" lang="zh-TW"><span class="essay-num" aria-hidden="true">${num} &middot; </span>${applyNowrap(keepMetaDateTogether(entZh(zhE.meta)))}</div>`,
       );
     }
     lines.push(
@@ -1133,7 +1217,91 @@ function renderEssays(): string {
         `${I}            <p lang="zh-TW">${mdInline(zhE.desc, entZh)}</p>`,
       );
     }
+    lines.push(`${I}            <span class="essay-read" aria-hidden="true"><span lang="en-GB">Read${enExt}</span><span lang="zh-TW">閱讀${zhExt}</span></span>`);
     lines.push(`${I}        </div>`);
+    lines.push(`${I}    </a>`);
+  }
+  lines.push(`${I}</div>`);
+
+  return lines.join("\n");
+}
+
+function renderPoems(): string {
+  if (!en.POEMS) return "";
+  const lines: string[] = [];
+  const I = "    "; // 4 spaces
+
+  function parsePoems(content: string): Essay[] {
+    const poems: Essay[] = [];
+    const { body } = parseHeading(content);
+    const blocks = body.split(/\n\n+/).filter(Boolean);
+    let current: Partial<Essay> | null = null;
+    for (const block of blocks) {
+      const m = block.match(/^\[([^\]]+)\]\(([^)]+)\)\s*—\s*(.+)$/m);
+      if (m) {
+        if (current?.title) poems.push(current as Essay);
+        const descLines = block.split("\n").slice(1).join(" ").trim();
+        current = { title: m[1], url: m[2], meta: m[3], desc: descLines || "" };
+      } else if (current && !current.desc) {
+        current.desc = block.trim();
+      }
+    }
+    if (current?.title) poems.push(current as Essay);
+    return poems;
+  }
+
+  const enP = parseHeading(en.POEMS);
+  const zhP = parseHeading(zh.POEMS);
+  const enPoems = parsePoems(en.POEMS);
+  const zhPoems = parsePoems(zh.POEMS);
+
+  lines.push(
+    `${I}<div class="section-label" lang="en-GB"><span class="folio-idx" aria-hidden="true">08</span> ${entEn(enP.label ?? "Poetry & Recitals")}</div>`,
+  );
+  lines.push(
+    `${I}<div class="section-label" lang="zh-TW"><span class="folio-idx" aria-hidden="true">08</span> ${entZh(zhP.label ?? "詩歌與朗誦")}</div>`,
+  );
+  lines.push(
+    `${I}<h2 lang="en-GB">${applyNowrap(entEn(enP.heading ?? ""))}</h2>`,
+  );
+  lines.push(
+    `${I}<h2 lang="zh-TW">${applyNowrap(entZh(zhP.heading ?? ""))}</h2>`,
+  );
+
+  const romans = ["I", "II", "III", "IV", "V"];
+  lines.push(`${I}<div class="poem-grid">`);
+  for (let i = 0; i < enPoems.length; i++) {
+    const enE = enPoems[i];
+    const zhE = zhPoems[i];
+    lines.push(`${I}    <a href="${enE.url}" class="poem-card">`);
+    lines.push(`${I}        <div class="poem-head">`);
+    lines.push(`${I}            <span class="poem-roman" aria-hidden="true">${romans[i] ?? String(i + 1)}</span>`);
+    lines.push(
+      `${I}            <span class="meta" lang="en-GB">${entEn(enE.meta)}</span>`,
+    );
+    if (zhE) {
+      lines.push(
+        `${I}            <span class="meta" lang="zh-TW">${entZh(zhE.meta)}</span>`,
+      );
+    }
+    lines.push(`${I}        </div>`);
+    lines.push(
+      `${I}        <h3 lang="en-GB">${entEn(enE.title)}</h3>`,
+    );
+    if (zhE) {
+      lines.push(
+        `${I}        <h3 lang="zh-TW">${entZh(zhE.title)}</h3>`,
+      );
+    }
+    lines.push(
+      `${I}        <p lang="en-GB">${mdInline(enE.desc, entEn)}</p>`,
+    );
+    if (zhE) {
+      lines.push(
+        `${I}        <p lang="zh-TW">${mdInline(zhE.desc, entZh)}</p>`,
+      );
+    }
+    lines.push(`${I}        <span class="poem-cta" aria-hidden="true"><span lang="en-GB">Read &amp; listen &rarr;</span><span lang="zh-TW">閱讀並聆聽 &rarr;</span></span>`);
     lines.push(`${I}    </a>`);
   }
   lines.push(`${I}</div>`);
@@ -1152,17 +1320,25 @@ function renderPublications(): string {
 
   // Section labels
   lines.push(
-    `${I}<div class="section-label" lang="en-GB">${enP.label ?? "Published"}</div>`,
+    `${I}<div class="section-label" lang="en-GB"><span class="folio-idx" aria-hidden="true">06</span> ${entEn(enP.label ?? "Published")}</div>`,
   );
   lines.push(
-    `${I}<div class="section-label" lang="zh-TW">${zhP.label ?? "選輯"}</div>`,
+    `${I}<div class="section-label" lang="zh-TW"><span class="folio-idx" aria-hidden="true">06</span> ${entZh(zhP.label ?? "著作")}</div>`,
+  );
+  lines.push(`${I}<div class="pub-bar">`);
+  lines.push(
+    `${I2}<h2 lang="en-GB">${entEn(enP.heading ?? "")}</h2>`,
   );
   lines.push(
-    `${I}<h2 lang="en-GB">${entEn(enP.heading ?? "")}</h2>`,
+    `${I2}<h2 lang="zh-TW">${entZh(zhP.heading ?? "")}</h2>`,
   );
   lines.push(
-    `${I}<h2 lang="zh-TW">${entZh(zhP.heading ?? "")}</h2>`,
+    `${I2}<span class="pub-count" lang="en-GB">11 publications &middot; 2024&ndash;2026</span>`,
   );
+  lines.push(
+    `${I2}<span class="pub-count" lang="zh-TW">11 篇著作・2024&ndash;2026</span>`,
+  );
+  lines.push(`${I}</div>`);
 
   // Parse table rows
   interface PubRow {
@@ -1192,21 +1368,31 @@ function renderPublications(): string {
   const enRows = parsePubTable(enP.body);
   const zhRows = parsePubTable(zhP.body);
 
-  lines.push(`${I}<ul class="pub-list">`);
+  lines.push(`${I}<div class="pub-head" aria-hidden="true">`);
+  lines.push(`${I2}<span lang="en-GB">Year</span><span lang="zh-TW">年份</span>`);
+  lines.push(`${I2}<span lang="en-GB">Title &amp; Co-authors</span><span lang="zh-TW">標題與共同作者</span>`);
+  lines.push(`${I2}<span lang="en-GB">Venue</span><span lang="zh-TW">刊物</span>`);
+  lines.push(`${I}</div>`);
 
+  lines.push(`${I}<ol class="pub-list">`);
+
+  let prevYear = "";
   for (let i = 0; i < enRows.length; i++) {
     const r = enRows[i];
     const rz = zhRows[i];
     const isBilingual = rz && (r.title !== rz.title || r.coauthors !== rz.coauthors);
+    const repeatCls = r.year === prevYear ? " is-repeat" : "";
+    const liCls = i > 0 && r.year !== prevYear ? ' class="pub-year-sep"' : "";
+    prevYear = r.year;
 
-    lines.push(`${I2}<li>`);
+    lines.push(`${I2}<li${liCls}>`);
     lines.push(
-      `${I3}<span class="pub-venue">${entEn(r.venue)}</span>`,
+      `${I3}<time class="pub-year${repeatCls}" datetime="${r.year}">${r.year}</time>`,
     );
 
     if (isBilingual) {
       // English div
-      lines.push(`${I3}<div lang="en-GB">`);
+      lines.push(`${I3}<div class="pub-main" lang="en-GB">`);
       lines.push(
         `${I3}    <div class="pub-title">${mdInline(r.title, entEn)}</div>`,
       );
@@ -1215,7 +1401,7 @@ function renderPublications(): string {
       );
       lines.push(`${I3}</div>`);
       // Chinese div
-      lines.push(`${I3}<div lang="zh-TW">`);
+      lines.push(`${I3}<div class="pub-main" lang="zh-TW">`);
       lines.push(
         `${I3}    <div class="pub-title">${mdInline(rz.title, entZh)}</div>`,
       );
@@ -1223,8 +1409,14 @@ function renderPublications(): string {
         `${I3}    <div class="pub-coauthors">${mdInline(rz.coauthors, entZh)}</div>`,
       );
       lines.push(`${I3}</div>`);
+      lines.push(
+        `${I3}<span class="pub-venue" lang="en-GB">${entEn(r.venue)}</span>`,
+      );
+      lines.push(
+        `${I3}<span class="pub-venue" lang="zh-TW">${entZh(rz.venue)}</span>`,
+      );
     } else {
-      lines.push(`${I3}<div>`);
+      lines.push(`${I3}<div class="pub-main">`);
       lines.push(
         `${I3}    <div class="pub-title">${mdInline(r.title, entEn)}</div>`,
       );
@@ -1232,15 +1424,15 @@ function renderPublications(): string {
         `${I3}    <div class="pub-coauthors">${mdInline(r.coauthors, entEn)}</div>`,
       );
       lines.push(`${I3}</div>`);
+      lines.push(
+        `${I3}<span class="pub-venue">${entEn(r.venue)}</span>`,
+      );
     }
 
-    lines.push(
-      `${I3}<time class="pub-year" datetime="${r.year}">${r.year}</time>`,
-    );
     lines.push(`${I2}</li>`);
   }
 
-  lines.push(`${I}</ul>`);
+  lines.push(`${I}</ol>`);
   return lines.join("\n");
 }
 
@@ -1251,25 +1443,40 @@ function renderBackground(): string {
   const enP = parseHeading(en.BACKGROUND);
   const zhP = parseHeading(zh.BACKGROUND);
 
-  // Section labels
+  const bgIdx = en.POEMS ? "09" : "08";
+  lines.push(`${I}<div class="bg-layout">`);
+  lines.push(`${I}    <div class="bg-aside">`);
   lines.push(
-    `${I}<div class="section-label" lang="en-GB">${enP.label ?? "Background"}</div>`,
+    `${I}        <div class="section-label" lang="en-GB"><span class="folio-idx" aria-hidden="true">${bgIdx}</span> ${entEn(enP.label ?? "Background")}</div>`,
   );
   lines.push(
-    `${I}<div class="section-label" lang="zh-TW">${zhP.label ?? "背景"}</div>`,
+    `${I}        <div class="section-label" lang="zh-TW"><span class="folio-idx" aria-hidden="true">${bgIdx}</span> ${entZh(zhP.label ?? "背景")}</div>`,
   );
   lines.push(
-    `${I}<h2 lang="en-GB">${applyNowrap(entEn(enP.heading ?? ""))}</h2>`,
+    `${I}        <h2 lang="en-GB">${applyNowrap(entEn(enP.heading ?? ""))}</h2>`,
   );
   lines.push(
-    `${I}<h2 lang="zh-TW">${applyNowrap(entZh(zhP.heading ?? ""))}</h2>`,
+    `${I}        <h2 lang="zh-TW">${applyNowrap(entZh(zhP.heading ?? ""))}</h2>`,
   );
+  lines.push(`${I}        <ol class="bg-timeline" aria-hidden="true">`);
+  lines.push(`${I}            <li><span class="bg-yr">2005&ndash;16</span> <span lang="en-GB">CPAN, Perl 6 / Haskell &amp; Apple</span><span lang="zh-TW">CPAN、Perl 6／Haskell 與計算語言學</span></li>`);
+  lines.push(`${I}            <li><span class="bg-yr">2012&ndash;14</span> <span lang="en-GB">g0v &amp; Sunflower Movement</span><span lang="zh-TW">零時政府與太陽花運動</span></li>`);
+  lines.push(`${I}            <li><span class="bg-yr">2016&ndash;24</span> <span lang="en-GB">Digital Minister &middot; Join.gov.tw</span><span lang="zh-TW">數位閣員・公共政策網路參與平臺</span></li>`);
+  lines.push(`${I}            <li><span class="bg-yr">2024&ndash;</span> <span lang="en-GB">Cyber Ambassador &amp; Civic AI</span><span lang="zh-TW">數位治理大使與仁工智慧</span></li>`);
+  lines.push(`${I}        </ol>`);
+  lines.push(`${I}    </div>`);
 
-  // Paragraphs
-  for (const p of parseParagraphs(enP.body))
-    lines.push(`${I}<p lang="en-GB">${mdInline(p, entEn)}</p>`);
-  for (const p of parseParagraphs(zhP.body))
-    lines.push(`${I}<p lang="zh-TW">${mdInline(p, entZh)}</p>`);
+  lines.push(`${I}    <div class="bg-prose">`);
+  parseParagraphs(enP.body).forEach((p, idx) => {
+    const cls = idx === 0 ? ' class="bg-drop"' : "";
+    lines.push(`${I}        <p${cls} lang="en-GB">${mdInline(p, entEn)}</p>`);
+  });
+  parseParagraphs(zhP.body).forEach((p, idx) => {
+    const cls = idx === 0 ? ' class="bg-drop"' : "";
+    lines.push(`${I}        <p${cls} lang="zh-TW">${mdInline(p, entZh)}</p>`);
+  });
+  lines.push(`${I}    </div>`);
+  lines.push(`${I}</div>`);
 
   return lines.join("\n");
 }
@@ -1278,10 +1485,16 @@ function renderConnect(): string {
   const lines: string[] = [];
   const I = "    "; // 4 spaces
 
-  // Connect has no section-label, just h2
   const enP = parseHeading(en.CONNECT);
   const zhP = parseHeading(zh.CONNECT);
 
+  const connIdx = en.POEMS ? "10" : "09";
+  lines.push(
+    `${I}<div class="section-label" lang="en-GB"><span class="folio-idx" aria-hidden="true">${connIdx}</span> Correspondence</div>`,
+  );
+  lines.push(
+    `${I}<div class="section-label" lang="zh-TW"><span class="folio-idx" aria-hidden="true">${connIdx}</span> 通信與聯繫</div>`,
+  );
   lines.push(
     `${I}<h2 lang="en-GB">${entEn(enP.heading ?? "Connect")}</h2>`,
   );
@@ -1309,6 +1522,12 @@ function renderConnect(): string {
     }
     if (url.startsWith("mailto:")) return CONNECT_ICONS.email;
     return "";
+  }
+
+  function handleForUrl(url: string): string {
+    if (url.startsWith("mailto:")) return url.slice(7);
+    if (url.includes("x.com/")) return "@" + url.replace(/^https?:\/\/(?:www\.)?x\.com\//, "").replace(/\/$/, "");
+    return url.replace(/^https?:\/\/(?:www\.)?/, "").replace(/\/$/, "");
   }
 
   // Parse connect links from both en and zh
@@ -1345,32 +1564,34 @@ function renderConnect(): string {
   const enLinks = parseConnectLinks(enP.body);
   const zhLinks = parseConnectLinks(zhP.body);
 
-  lines.push(`${I}<div class="connect-grid">`);
+  lines.push(`${I}<div class="connect-ledger">`);
 
   for (let i = 0; i < enLinks.length; i++) {
     const link = enLinks[i];
     const zhLink = zhLinks[i];
     const icon = iconForUrl(link.url);
+    const handle = handleForUrl(link.url);
     const href = link.url.replace(/&/g, "&amp;");
     const rel = link.url.startsWith("mailto:") ? "" : ' rel="me noopener noreferrer"';
     const target = link.url.startsWith("mailto:") ? "" : ' target="_blank"';
 
-    // Check if en and zh texts differ
     const enText = link.text;
     const zhText = zhLink?.text ?? link.text;
     const isBilingual = enText !== zhText;
 
     lines.push(
-      `${I}    <a href="${href}" class="connect-link"${target}${rel}>`,
+      `${I}    <a href="${href}" class="connect-row"${target}${rel}>`,
     );
     lines.push(`${I}        ${icon}`);
     if (isBilingual) {
       lines.push(
-        `${I}        <span lang="en-GB">${entEn(enText)}</span><span lang="zh-TW">${entZh(zhText)}</span>`,
+        `${I}        <span class="connect-name"><span lang="en-GB">${entEn(enText)}</span><span lang="zh-TW">${entZh(zhText)}</span></span>`,
       );
     } else {
-      lines.push(`${I}        ${entEn(enText)}`);
+      lines.push(`${I}        <span class="connect-name">${entEn(enText)}</span>`);
     }
+    lines.push(`${I}        <span class="connect-handle">${entEn(handle)}</span>`);
+    lines.push(`${I}        <span class="connect-arrow" aria-hidden="true">&#x2197;</span>`);
     lines.push(`${I}    </a>`);
   }
 
@@ -1389,6 +1610,8 @@ function renderConnect(): string {
       `${I}<p class="connect-note" lang="zh-TW">${mdInline(zhNote, entZh)}</p>`,
     );
   }
+
+  lines.push(`${I}<div class="connect-sig" aria-hidden="true">{{svg:signature}}</div>`);
 
   return lines.join("\n");
 }
@@ -1422,6 +1645,7 @@ const contentMap: Record<string, () => string> = {
   FILM_HEADER: renderFilmHeader,
   FILM_QUOTES: renderFilmQuotes,
   ESSAYS: renderEssays,
+  POEMS: renderPoems,
   PUBLICATIONS: renderPublications,
   BACKGROUND: renderBackground,
   CONNECT: renderConnect,

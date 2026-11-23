@@ -46,9 +46,9 @@ const IMAGE_LQIP: Record<string, string> = {
   "thumbs/fqvdaHWH7a0.jpg": "nth-child(1) .thumb",
   "thumbs/OcpF2yXj3b0.jpg": "nth-child(2) .thumb",
   "thumbs/q3PuX1JztKI.jpg": "nth-child(3) .thumb",
-  "assets/au-ey.jpg": "figure:nth-child(1)",
-  "assets/kaii-chiang.jpg": "figure:nth-child(2)",
-  "assets/au.jpg": "figure:nth-child(3)",
+  "assets/au-ey.jpg": ".plate--1 img",
+  "assets/kaii-chiang.jpg": ".plate--2 img",
+  "assets/au.jpg": ".plate--3 img",
 };
 
 const lqipUpdates = new Map<string, string>();
