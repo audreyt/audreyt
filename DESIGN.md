@@ -183,7 +183,7 @@ components:
 
 # DESIGN.md — Civic Broadsheet
 
-Both the design system *and* the repo guide for `audreyt.org` and its sibling `cyberambassador.tw`. New essays, new speeches, and new components should land inside the conventions described here. The primary editorial side is `cyberambassador.tw` (en-GB default); commits are cherry-picked here, where the essay language default flips to zh-TW and OG URLs rewrite to `audreyt.org`. **Exception:** the woven index (`index.html`) defaults first-time visitors to en-GB regardless of this flip, except that `audreyt.org` honours a `zh*` device locale on first visit — see *Cross-site Sync* for the resolution order.
+Both the design system *and* the repo guide for `audreyt.org`, the single source of truth for the homepage and public essays. New essays, new speeches, and new components should land inside the conventions described here. `cyberambassador.tw` no longer serves its own copy: it 301-redirects to `audreyt.org`, and the public CC0 repo `audreyt/audreyt` is a downstream mirror of this one — see *Cross-site Sync*. Stand-alone essays default to zh-TW; the woven index (`index.html`) defaults first-time visitors to en-GB unless `?lang=` or a `zh*` device locale says otherwise — see *Cross-site Sync* for the resolution order.
 
 ## Overview
 
@@ -520,7 +520,7 @@ The non-negotiable rules. Most originate from past incidents.
 - **Do** keep new CSS values inside the existing token vocabulary (`var(--ink)`, `var(--gold)`, the typography clamps already used). **Don't** introduce a literal hex or unique font stack without first checking whether an existing token covers the intent.
 - **Do** localise new strings into all three modes (en-GB, zh-TW, and ja if the page is trilingual). Use `<span lang="en-GB">…</span>` / `<span lang="zh-TW">…</span>` / `<span lang="ja">…</span>` so the existing CSS `:has(#lang-…:checked)` toggle mechanics show/hide automatically.
 - **Don't** introduce a JavaScript framework, a bundler, a CSS preprocessor, or a runtime CDN. The site is hand-authored on purpose.
-- **Don't** copy files between `cyberambassador.tw` and `audreyt.org` directly. Always cherry-pick the commit. See *Cross-site Sync* below.
+- **Don't** edit or commit in the `audreyt/audreyt` mirror checkout (`~/w/cyberambassador.tw`). Edit here and push; the mirror workflow carries allowlisted files across. See *Cross-site Sync* below.
 - **Don't** add rounded corners larger than 4 px without a strong, design-justified reason. The system is intentionally sharp-cornered.
 - **Don't** add box-shadows outside the state-change list (`nav.scrolled`, `.nav-links.open`, `.lightbox`, dark-mode illustration). Reach for `--warm` tonal lift or a `--border` hairline first.
 - **Do** gate every progressive-enhancement layer behind a class the enhancement itself adds (`.is-live` for the WebGL orreries), and scope the "hide the fallback" rules to `@media screen`. **Don't** hide an SVG on the assumption that a canvas will paint — print, no-JS, no-WebGL and lost contexts all have to land on the engraving.
@@ -656,13 +656,14 @@ cwebp -q 75 assets/foo.jpg -o assets/foo.webp
 
 ### Adding a new essay page
 
-Essays are typically authored on `cyberambassador.tw` (en-GB first) and cherry-picked here. If you are authoring on this side first:
+Essays are authored here; the public mirror picks them up once they are allowlisted (step 6).
 
 1. Copy an existing essay (e.g. `transparent-horse.html`) as the starting skeleton — its CSS and `<head>` markup are the closest baseline. For a magazine reprint (single-language translation of an externally published piece), copy `humanist-review.html` instead — see *Reprint Idiom*.
-2. Update `<title>`, `<meta name="description">`, `og:*` tags. `og:image` points at `https://audreyt.org/…` here; the cherry-picked variant on `cyberambassador.tw` will substitute `https://cyberambassador.tw/…` itself.
+2. Update `<title>`, `<meta name="description">`, `og:*` tags. `og:image` and `og:url` point at `https://audreyt.org/…`; old `cyberambassador.tw` links reach the same path through the 301.
 3. Write content directly inline. Use `<span lang="en-GB">…</span>` / `<span lang="zh-TW">…</span>` / `<span lang="ja">…</span>` for each language variant; the existing CSS `html:has(#lang-…:checked)` rules handle visibility.
 4. Add the `header.site` lockup (see *Components → site-header*).
 5. Confirm the hero, interlude--dark, and closing all read in **both** light and dark mode before committing. The `--ink` always-dark token catches most regressions; eyeballing dark mode catches the rest.
+6. If the essay is public CC0, add it (and its `og-*.jpg` card) to `EXACT_FILES` in `tools/mirror-public.ts`. Without that it stays off the public mirror.
 
 ### Bilingual `og:*` conventions
 
@@ -675,20 +676,13 @@ New essay pages default to the first pattern unless they are explicitly a biling
 
 ## Cross-site Sync
 
-`cyberambassador.tw` and `audreyt.org` mirror each other: the same essays, the same component conventions, with **opposite default languages for stand-alone essays** (`cyberambassador.tw` defaults to en-GB, `audreyt.org` defaults to zh-TW) and **per-domain OG URLs**.
+This repo (`audreyt/audreyt.org`) is the only place edits happen. Two things sit downstream of it:
 
-**Index exception:** the woven index page (`index.html`) markup defaults to en-GB — `<html lang="en-GB">`, `#lang-en` checked by default in `src/index.template.html`. `src/scripts/lang-detect.js` then resolves the visitor-facing language at runtime: an explicit prior toggle choice (`localStorage.lang` = `'zh-TW'`/`'zh'`) always wins; with **no stored preference**, a `zh*` device locale (`navigator.language`) switches to zh-TW **on `audreyt.org` hostnames only** (gated by `/(^|\.)audreyt\.org$/.test(location.hostname)` — deliberate, so the same file cherry-picks to `cyberambassador.tw` unchanged, where first-time visitors stay en-GB regardless of locale). This does **not** apply to stand-alone essays, which keep the per-domain default above. SEO/social *text* metadata (`<title>`, `meta[name=description]`, `og:title`, `og:description`, `twitter:title`, `twitter:description`, `rel=canonical`) stays zh-TW on `audreyt.org` regardless of the visitor-facing default — only the visible content language and runtime `document.title`/`html[lang]` flip. `og:image`/`twitter:image` are the deliberate exception to this — see below.
+- **`cyberambassador.tw` is a redirect.** The `tools/cyberambassador-redirect` worker 301-redirects every path to the same path on `audreyt.org`, with two special cases: `/` (and `/index.html`) goes to `https://audreyt.org/` with the query string kept and `lang=en` added only when no `lang` is present (so `?lang=zh-TW` survives), and `/og-image.jpg` goes to `/og-image-en.jpg`. [functions/index.ts](functions/index.ts) serves English `<head>` metadata for `/?lang=en`, so English-first links and previews still work.
+- **`audreyt/audreyt` is the public CC0 mirror.** Every push to `main` runs [.github/workflows/mirror-public.yml](.github/workflows/mirror-public.yml), which syncs allowlisted files into a clone of `audreyt/audreyt` with [tools/mirror-public.ts](tools/mirror-public.ts) and commits `mirror: sync public CC0 sources from audreyt.org@<sha>`. The allowlist (`isAllowed`) is `EXACT_FILES`, plus everything under `src/`, `fonts/`, `thumbs/`, and `tests/`, plus top-level `functions/*.ts` and top-level files in `assets/` (not `assets/illustrations/`). `assertSafePublicPath` then refuses PDFs, slides, audio, `.ttf` font files, unlisted videos, `.well-known/`, and any path containing `letter`, failing the run rather than skipping them. A new public essay, OG card, or tool outside those prefixes needs an `EXACT_FILES` entry; media, slides, PDFs, and drafts never get one. `bun tools/mirror-public.ts --dry-run` lists what would sync; it reads `git ls-files`, so it sees tracked files (including staged additions) but not untracked ones.
 
-**Index `og:image` exception:** unlike essays (which keep per-domain OG image URLs — see above), `audreyt.org`'s index deliberately points `og:image`/`twitter:image` at `cyberambassador.tw`'s English-text portrait card (`https://cyberambassador.tw/og-image.jpg`) while `og:title`/`og:description`/`meta[name=description]` stay zh-TW. This is an intentional cross-language pairing (zh-TW text metadata + English-text preview image), not a bug and not a sync error — don't "fix" it back to a local zh-TW image or a per-domain URL.
+The local checkout of the mirror (`~/w/cyberambassador.tw`, whose `origin` is `audreyt/audreyt`) is read-only in practice: never edit or commit there, because the next mirror run overwrites it. After pushing here, `git pull` there to catch up. Nothing is cherry-picked in either direction.
 
-Edits typically originate on `cyberambassador.tw`. **Never copy files directly** — always cherry-pick:
+**Index language:** the woven index page (`index.html`) markup defaults to en-GB — `<html lang="en-GB">`, `#lang-en` checked by default in `src/index.template.html`. `src/scripts/lang-detect.js` then resolves the visitor-facing language at runtime, in this order: a `?lang=` query (`en`/`en-GB` or `zh`/`zh-TW`) wins; then an explicit prior toggle choice (`localStorage.lang` = `'zh-TW'`/`'zh'`); with neither, a `zh*` device locale (`navigator.language`) switches to zh-TW on `audreyt.org` hostnames (the hostname gate predates the redirect and is now always true in production). Stand-alone essays don't use this resolver; they default to zh-TW. SEO/social *text* metadata (`<title>`, `meta[name=description]`, `og:title`, `og:description`, `twitter:title`, `twitter:description`, `rel=canonical`) stays zh-TW on `audreyt.org/` regardless of the visitor-facing default; only `/?lang=en` (or `?lang=en-GB`) gets the English `<head>` from `functions/index.ts`.
 
-```bash
-cd /Users/au/w/audreyt.org
-git fetch /Users/au/w/cyberambassador.tw main        # one-shot if you haven't fetched recently
-git cherry-pick <sha-from-cyberambassador.tw>
-```
-
-When the essay does not yet exist on this side, cherry-pick the full creation history (original `Add …` commit + any subsequent fixes), then this side's per-domain default-language commit, then any further structural commits. The per-domain language defaults and OG URLs are repo-specific patches that should not be cherry-picked across.
-
-If the cherry-pick reports an `add/add` conflict, the file is already present under a different commit hash on this side (cleanly cherry-picked earlier). Abort and re-pick only the new commits.
+**Index `og:image` exception:** the index points `og:image`/`twitter:image` at the English-text portrait card (`https://audreyt.org/og-image-en.jpg`) while `og:title`/`og:description`/`meta[name=description]` stay zh-TW. This cross-language pairing is intentional, not a bug — don't "fix" it to a zh-TW image.

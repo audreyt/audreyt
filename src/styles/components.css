@@ -505,7 +505,7 @@ html:not(:has(#lang-en:checked)) .pullquote blockquote {
     .pq-seam { width: 80px; height: 1px; margin: 4px auto; background: linear-gradient(90deg, transparent, var(--ember), transparent); }
 }
 
-/* ─── FEATURED IN (ALWAYS DARK CONTINUATION, 5x3 GRID) ─── */
+/* ─── FEATURED IN (ALWAYS DARK CONTINUATION, 6-UP WRAP, LAST ROW CENTRED) ─── */
 .featured-in {
     background: var(--ink);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -530,13 +530,17 @@ html:not(:has(#lang-en:checked)) .pullquote blockquote {
     color: var(--gold-light);
 }
 .featured-logos {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    place-items: center;
-    gap: 24px clamp(24px, 4vw, 52px);
+    --cols: 6;
+    --gap-x: clamp(20px, 3vw, 40px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 24px var(--gap-x);
     width: 100%;
 }
 .featured-outlet {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap-x)) / var(--cols));
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -545,12 +549,13 @@ html:not(:has(#lang-en:checked)) .pullquote blockquote {
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .featured-outlet:hover { opacity: 1; transform: translateY(-1px); }
-.featured-outlet svg { height: 18px; width: auto; display: block; }
+.featured-outlet svg { height: 18px; width: auto; max-width: 100%; display: block; }
+.featured-outlet--wide svg { height: 14px; }
 .featured-outlet--sq svg { height: 24px; }
 .featured-outlet--2line svg { height: 28px; }
 .featured-outlet--3line svg { height: 30px; }
 @media (max-width: 820px) {
-    .featured-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; }
+    .featured-logos { --cols: 3; --gap-x: 24px; row-gap: 20px; }
 }
 
 /* ─── CIVIC AI & 6-PACK OF CARE ─── */
