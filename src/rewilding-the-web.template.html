@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title_zh}} · 唐鳳 Audrey Tang</title>
+<meta name="description" content="{{desc_zh}}">
+<meta property="og:title" content="{{title_zh}}">
+<meta property="og:description" content="{{desc_en}}">
+<meta property="og:image" content="https://audreyt.org/og-rewilding-the-web.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration: Rewilding the Web — redoubts, paths, and wolves rearrange the rivers">
+<meta property="og:url" content="https://audreyt.org/rewilding-the-web.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="theme-color" content="#0f1923" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Source+Sans+3:wght@400;500;600&family=Iansui&display=swap" rel="stylesheet">
+<style>
+/* essay:base */
+/* ── essay.css ──────────────────────────────────────────────────────────
+ * Shared baseline for stand-alone essay pages
+ * (transparent-horse.html, collaborative-immune-system.html,
+ *  good-enough-ancestor.html, and any future essay).
+ *
+ * Inlined into each essay's <style> block by pre-commit.ts on commit,
+ * between the "essay:base" and "/essay:base" sentinel comments.
+ * Do not hand-edit the inlined copy in each essay; edit this file,
+ * then `bun pre-commit.ts --force` (or just commit) to re-inline.
+ *
+ * Per-essay specifics stay inline AFTER the closing sentinel:
+ * lang-toggle mechanics + UI (2-lang checkbox vs 3-lang radio),
+ * CJK & ja overrides, hero decorations (year, emblem, crystal),
+ * chapter/interlude/closing padding tweaks, print hide list.
+ * ──────────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --ink: #0f1923;
+    --paper: #faf8f5;
+    --warm: #f4f1ec;
+    --surface: #fff;
+    --heading: #0f1923;
+    --gold: #7d6430;
+    --gold-light: #c9a961;
+    --teal: #2a7f8a;
+    --slate: #5a6577;
+    --text: #2c3e50;
+    --muted: #5f6a7d;
+    --border: #e0ddd7;
+    --serif: 'Spectral', 'Iansui', Georgia, serif;
+    --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --serif-cjk: 'Iansui', 'PingFang TC', 'Songti TC', Georgia, serif;
+    --cjk: 'Iansui', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+    --cursive: 'Kaiti TC', 'DFKai-SB', 'BiauKai', 'STKaiti', cursive;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #111820;
+        --warm: #161e28;
+        --surface: #1c2535;
+        --heading: #e8e4dc;
+        --text: #b8b4ac;
+        --muted: #8a96a8;
+        --border: rgba(255,255,255,0.1);
+        --gold: #c9a961;
+        --teal: #4bc3d4;
+    }
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--serif);
+    color: var(--text);
+    background: var(--paper);
+    line-height: 1.7;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--teal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: color 0.2s; }
+a:hover { color: var(--gold); }
+
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── SITE HEADER (links back to homepage, matching pi.audreyt.org / audreyt.box) ── */
+header.site {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px 6px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.2s forwards;
+}
+.name {
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--heading);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+.name:hover { color: var(--gold); text-decoration: none; }
+.name .cjk {
+    font-family: var(--cjk);
+    font-size: 0.72em;
+    font-weight: 500;
+    opacity: 0.82;
+    margin-left: 4px;
+}
+.crumbs {
+    font-family: var(--sans);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    white-space: nowrap;
+}
+.crumbs .cjk-tag { font-family: var(--cjk); letter-spacing: 0.05em; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    header.site { opacity: 1 !important; }
+}
+/* /essay:base */
+
+/* ── 2-LANG TOGGLE MECHANICS (default: zh-TW) ── */
+html:not(:has(#lang-en:checked)) [lang="en-GB"] { display: none; }
+html:has(#lang-en:checked) [lang="zh-TW"] { display: none; }
+
+/* ── CJK OVERRIDES (default: zh-TW) ── */
+html:not(:has(#lang-en:checked)) body { font-weight: 400; line-height: 1.9; }
+html:not(:has(#lang-en:checked)) .hero h1 { font-family: var(--serif-cjk); letter-spacing: 0.04em; line-height: 1.15; font-size: clamp(2.8rem, 7vw, 5.5rem); }
+html:not(:has(#lang-en:checked)) .hero-subtitle { font-style: normal; font-family: var(--cursive); letter-spacing: 0.05em; }
+html:not(:has(#lang-en:checked)) .hero-lede { font-family: var(--cjk); font-weight: 400; line-height: 2; font-size: clamp(0.95rem, 1.6vw, 1.08rem); }
+html:not(:has(#lang-en:checked)) .chapter-title { font-family: var(--serif-cjk); font-weight: 600; letter-spacing: 0.04em; }
+html:not(:has(#lang-en:checked)) .chapter-body { line-height: 2; }
+html:not(:has(#lang-en:checked)) .chapter-body p { font-size: 1.02rem; }
+html:not(:has(#lang-en:checked)) .chapter-body em { font-style: normal; font-family: var(--cursive); }
+html:not(:has(#lang-en:checked)) .chapter-body blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.8; }
+html:not(:has(#lang-en:checked)) .interlude blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.7; font-size: clamp(1.25rem, 2.6vw, 1.9rem); }
+html:not(:has(#lang-en:checked)) .closing-final { font-style: normal; font-family: var(--cursive); line-height: 1.8; font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
+html:has(#lang-en:checked) .lang-toggle [lang="en-GB"] { display: inline; }
+html:has(#lang-en:checked) .lang-toggle [lang="zh-TW"] { display: none; }
+
+/* ── LANG TOGGLE UI ── */
+.lang-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10002;
+    background: rgba(15,25,35,0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 3px;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+    line-height: 1;
+    user-select: none;
+}
+.lang-toggle:hover { color: var(--gold-light); border-color: var(--gold-light); }
+.lang-toggle [lang="zh-TW"] { font-family: var(--cjk); font-weight: 700; }
+
+.lang-toggle.scrolled {
+    background: rgba(250,248,245,0.85);
+    border-color: var(--border);
+    color: var(--muted);
+}
+.lang-toggle.scrolled:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ── GRAIN ── */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+    opacity: 0.024;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+}
+
+/* ── PROGRESS ── */
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    z-index: 10001;
+    width: 0;
+    pointer-events: none;
+}
+
+/* ── ANIMATIONS (per-essay decorations) ── */
+@keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+}
+@keyframes driftIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── HERO ── */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ink);
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 25% 40%, rgba(201,169,97,0.06), transparent 55%),
+        radial-gradient(ellipse at 75% 70%, rgba(42,127,138,0.03), transparent 50%);
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    padding: 140px 48px 100px;
+    color: #fff;
+    text-align: center;
+}
+.hero-label .dot { margin: 0 8px; opacity: 0.4; }
+.hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 8vw, 6.5rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+}
+.hero-label {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+}
+.hero-subtitle {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 56px;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+}
+.hero-lede {
+    font-family: var(--serif);
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+    color: rgba(255,255,255,0.72);
+    line-height: 1.85;
+    text-align: left;
+    max-width: 620px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.95s forwards;
+}
+.hero-lede p { margin-bottom: 1.3em; }
+.hero-lede p:last-child { margin-bottom: 0; }
+.scroll-cue {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: rgba(255,255,255,0.35);
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 1.4s forwards, pulse 2.5s ease-in-out 2s infinite;
+}
+.scroll-cue::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 36px;
+    background: rgba(255,255,255,0.25);
+    margin: 10px auto 0;
+}
+
+/* ── INTERLUDE ── */
+.interlude { padding: 88px 48px; text-align: center; }
+.interlude--warm { background: var(--warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.interlude--dark { background: var(--ink); }
+.interlude blockquote {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.5;
+    max-width: 760px;
+    margin: 0 auto;
+    letter-spacing: -0.01em;
+}
+.interlude--warm blockquote { color: var(--heading); }
+.interlude--dark blockquote { color: var(--gold-light); }
+
+/* ── CHAPTER ── */
+.chapter { padding: 0 48px; max-width: 860px; margin: 0 auto; }
+.chapter-head { padding: 80px 0 48px; text-align: center; }
+.chapter-num {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 14px;
+}
+.chapter-title {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 400;
+    color: var(--heading);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+.chapter-body { max-width: 680px; margin: 0 auto; padding-bottom: 20px; }
+.chapter-body p { font-size: 1.05rem; margin-bottom: 1.5em; line-height: 1.82; }
+.chapter-body p:last-child { margin-bottom: 0; }
+.chapter-body em { font-style: italic; }
+.chapter-body blockquote {
+    font-family: var(--serif);
+    font-size: clamp(1.12rem, 1.8vw, 1.3rem);
+    font-style: italic;
+    color: var(--heading);
+    line-height: 1.65;
+    border-left: 2px solid var(--gold-light);
+    padding: 4px 0 4px 24px;
+    margin: 40px 0;
+}
+
+/* ── DIVIDER ── */
+.divider { display: flex; align-items: center; justify-content: center; max-width: 680px; margin: 0 auto; padding: 16px 48px; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; }
+.divider::before { background: linear-gradient(to right, transparent, var(--border)); }
+.divider::after { background: linear-gradient(to left, transparent, var(--border)); }
+.divider-mark { width: 11px; height: 11px; border: 1px solid var(--gold-light); border-radius: 50%; background: radial-gradient(circle 1.3px at 86% 50%, var(--gold-light) 99%, transparent 100%); margin: 0 18px; flex-shrink: 0; opacity: 0.75; }
+
+/* ── CLOSING ── */
+.closing { background: var(--ink); color: #fff; padding: 100px 48px; }
+.closing .chapter-head { padding-top: 0; }
+.closing .chapter-num { color: var(--gold-light); }
+.closing .chapter-title { color: #fff; }
+.closing .chapter-body { color: rgba(255,255,255,0.78); padding-bottom: 0; }
+.closing .chapter-body p { color: rgba(255,255,255,0.78); }
+.closing .chapter-body em { color: rgba(255,255,255,0.9); }
+.closing-final {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-style: italic;
+    color: var(--gold-light);
+    text-align: center;
+    max-width: 640px;
+    margin: 56px auto 0;
+    line-height: 1.6;
+    border-top: 1px solid rgba(201,169,97,0.2);
+    padding-top: 48px;
+}
+
+
+/* ── AI PASS: full orreries (footer) ── */
+:root { --orrery-line: var(--gold); --orrery-bright: var(--gold-light); }
+
+/* ── AI PASS: soil veins (hero background SVG) ── */
+.soil-vein { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.soil-vein svg { width: 100%; height: 100%; display: block; }
+.soil-vein .sv-line { stroke: var(--gold-light); stroke-opacity: .08; stroke-width: 1.2; fill: none; }
+.soil-vein .sv-node { fill: var(--gold-light); fill-opacity: .15; }
+.soil-vein .sv-root { stroke: var(--gold-light); stroke-opacity: .06; stroke-width: 2.5; fill: none; }
+.orrery-svg .o-civic-ring       { stroke: var(--orrery-bright); stroke-opacity: .55; }
+.orrery-svg .o-civic-glint      { fill: #fff; fill-opacity: .92; }
+.orrery-svg .o-civic-glint-halo { fill: var(--orrery-bright); fill-opacity: .22; }
+.orrery-svg .o-ticks line       { stroke: var(--orrery-bright); stroke-opacity: .30; stroke-width: .8; }
+.orrery-svg .o-people circle    { fill: var(--orrery-bright); fill-opacity: .70; }
+.orrery-svg .o-boundary         { stroke: var(--orrery-line); stroke-opacity: .18; stroke-dasharray: 2 8; }
+.orrery-svg .o-graticule line   { stroke: var(--orrery-line); stroke-opacity: .10; }
+.orrery-svg .o-ai-ring          { stroke: var(--orrery-bright); stroke-opacity: .55; stroke-width: 1.3; }
+.orrery-svg .o-ai-disc          { fill: var(--orrery-bright); fill-opacity: .05; }
+.orrery-svg .o-ai-planet        { fill: var(--orrery-bright); fill-opacity: .95; }
+.orrery-svg .o-ai-halo          { stroke: var(--orrery-bright); stroke-opacity: .40; stroke-width: .9; }
+.orrery-svg .o-centre           { fill: var(--orrery-bright); fill-opacity: .85; }
+.orrery-svg .o-caption          { fill: var(--orrery-bright); fill-opacity: .55; font-family: var(--sans); font-size: 11px; letter-spacing: 3px; }
+.orrery-svg .o-halo-0 { stop-color: var(--ink); stop-opacity: .82; }
+.orrery-svg .o-halo-1 { stop-color: var(--ink); stop-opacity: .30; }
+.orrery-svg .o-halo-2 { stop-color: var(--ink); stop-opacity: 0; }
+.orrery-svg .o-civic     { animation: orrery-spin 360s linear infinite; }
+.orrery-svg .o-graticule { animation: orrery-spin 240s linear infinite reverse; }
+.orrery-svg .o-ai        { animation: orrery-spin 48s linear infinite; }
+.orrery-svg .o-civic,
+.orrery-svg .o-graticule { transform-box: fill-box; transform-origin: center; will-change: transform; }
+@keyframes orrery-spin { to { transform: rotate(360deg); } }
+.colophon { position: relative; overflow: hidden; }
+.colophon .colophon-note { position: relative; z-index: 1; }
+.orrery--footer {
+    position: absolute;
+    left: 50%;
+    bottom: -286px;
+    width: 640px;
+    height: 640px;
+    transform: translateX(-50%);
+    opacity: .46;
+    z-index: 0;
+    pointer-events: none;
+}
+.orrery--footer .orrery-svg { width: 100%; height: 100%; display: block; }
+.orrery--footer .o-ai { transform-box: view-box; transform-origin: 240px 240px; }
+@media (prefers-reduced-motion: reduce) {
+    .orrery-svg .o-civic,
+    .orrery-svg .o-graticule,
+    .orrery-svg .o-ai { animation: none; }
+}
+@media (max-width: 768px) {
+    .soil-vein { opacity: .25; }
+    .orrery--footer { width: 460px; height: 460px; bottom: -206px; opacity: .4; }
+}
+.pillar-list {
+    list-style: none;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 8px 0 12px;
+}
+.pillar-list li {
+    border-left: 2px solid var(--gold-light);
+    padding: 0 0 22px 22px;
+    margin-bottom: 4px;
+}
+.pillar-list li:last-child { padding-bottom: 0; margin-bottom: 0; }
+.pillar-list .pillar-label {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+}
+.pillar-list p { font-size: 1.02rem; line-height: 1.75; margin: 0; }
+html:not(:has(#lang-en:checked)) .pillar-list p { font-size: 1.02rem; line-height: 1.85; }
+.colophon .colophon-note + .colophon-note { margin-top: 1.2em; }
+
+/* ── COLOPHON ── */
+.colophon {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.4);
+    padding: 48px 48px 56px;
+    text-align: center;
+    font-size: 0.82rem;
+    line-height: 1.8;
+}
+.colophon a { color: rgba(255,255,255,0.6); }
+.colophon a:hover { color: var(--gold-light); }
+.cc0-mark { font-family: var(--serif); font-size: 1.6rem; font-weight: 300; color: var(--gold); margin-bottom: 6px; }
+.colophon-note { max-width: 480px; margin: 0 auto; }
+
+/* ── DARK MODE (per-essay decoration overrides) ── */
+@media (prefers-color-scheme: dark) {
+    body::after { opacity: 0.028; }
+    .interlude--warm { border-color: rgba(255,255,255,0.06); }
+    .lang-toggle.scrolled { background: rgba(17,24,32,0.85); border-color: var(--border); color: var(--muted); }
+    .lang-toggle.scrolled:hover { color: var(--gold); border-color: var(--gold); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+    .hero-content { padding: 120px 40px 80px; }
+}
+@media (max-width: 768px) {
+    .hero-content { padding: 100px 28px 72px; }
+    .hero-lede { font-size: 1.02rem; }
+    .chapter { padding: 0 24px; }
+    .chapter-head { padding: 64px 0 36px; }
+    .chapter-body blockquote { padding-left: 18px; margin: 32px 0; }
+    .interlude { padding: 64px 24px; }
+    .divider { padding: 12px 24px; }
+    .closing { padding: 72px 24px; }
+    .closing-final { margin-top: 40px; padding-top: 36px; }
+    .colophon { padding: 36px 24px 44px; }
+    .lang-toggle { top: 16px; right: 16px; }
+    header.site { padding: 14px 24px 4px; }
+    .crumbs { gap: 0.7rem; font-size: 0.62rem; }
+}
+@media (max-width: 480px) {
+    .hero h1 { font-size: 2.6rem; }
+    html:not(:has(#lang-en:checked)) .hero h1 { font-size: 2.4rem; }
+    .hero-subtitle { font-size: 1.05rem; margin-bottom: 40px; }
+    .hero-label { font-size: 0.65rem; margin-bottom: 28px; }
+    .chapter-num { font-size: 2.4rem; }
+    .chapter-title { font-size: 1.4rem; }
+    .chapter-body p { font-size: 1rem; }
+    html:not(:has(#lang-en:checked)) .chapter-body p { font-size: 0.95rem; }
+    .interlude blockquote { font-size: 1.2rem; }
+    html:not(:has(#lang-en:checked)) .interlude blockquote { font-size: 1.1rem; }
+}
+
+/* ── REDUCED MOTION (per-essay decoration overrides) ── */
+@media (prefers-reduced-motion: reduce) {
+    .hero-label, .hero h1, .hero-subtitle, .hero-lede, .scroll-cue {
+        opacity: 1 !important; transform: none !important;
+    }
+}
+
+/* ── PRINT ── */
+@media print {
+    body::after, .progress, .scroll-cue, .soil-vein, .orrery--footer, .lang-toggle, header.site { display: none !important; }
+    .hero { min-height: 0; padding: 40px; }
+    .hero-content { padding: 0; }
+    .hero-label, .hero h1, .hero-subtitle, .hero-lede { opacity: 1; animation: none; }
+    .reveal { opacity: 1; transform: none; }
+    .closing { background: none; color: inherit; }
+    .closing .chapter-body, .closing .chapter-body p, .closing .chapter-body em, .closing .chapter-title { color: inherit !important; }
+    .colophon a { color: #7b5f34 !important; text-decoration: underline; }
+    .colophon { background: none; color: inherit; border-top: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="lang-en" hidden>
+<script>document.documentElement.classList.add('js');(function(){var c=document.getElementById('lang-en'),s=null;try{s=localStorage.getItem('lang');}catch(x){}if(s==='en-GB'||s==='en'){c.checked=true;document.documentElement.setAttribute('lang','en-GB');document.title='{{title_en}}';}})();</script>
+
+<label for="lang-en" class="lang-toggle" role="button" tabindex="0" aria-label="Switch language"><span lang="zh-TW">EN</span><span lang="en-GB">華文</span></label>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <a class="name" href="/">Audrey&nbsp;Tang <span class="cjk">唐鳳</span></a>
+</header>
+
+<header class="hero">
+    <div class="soil-vein" aria-hidden="true"><svg viewBox="0 0 1440 913" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="soil-glow" cx="50%" cy="55%" r="45%" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="var(--gold-light)" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="var(--ink)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect fill="url(#soil-glow)" width="1440" height="913"/>
+  <!-- Root veins -->
+  <path class="sv-root" d="M 720 913 C 680 750, 520 600, 400 500 S 200 350, 180 200"/>
+  <path class="sv-root" d="M 720 913 C 760 720, 900 580, 1050 480 S 1250 320, 1280 180"/>
+  <path class="sv-root" d="M 720 913 C 700 800, 650 700, 620 550 S 580 400, 610 250"/>
+  <!-- Fine veins -->
+  <path class="sv-line" d="M 400 500 C 340 440, 280 380, 240 320"/>
+  <path class="sv-line" d="M 400 500 C 450 460, 510 420, 550 360"/>
+  <path class="sv-line" d="M 1050 480 C 990 420, 930 360, 870 300"/>
+  <path class="sv-line" d="M 1050 480 C 1110 440, 1170 400, 1210 340"/>
+  <path class="sv-line" d="M 620 550 C 570 490, 520 430, 490 370"/>
+  <path class="sv-line" d="M 620 550 C 670 500, 720 450, 760 380"/>
+  <!-- Soil nodes -->
+  <circle class="sv-node" cx="400" cy="500" r="4"/>
+  <circle class="sv-node" cx="1050" cy="480" r="4"/>
+  <circle class="sv-node" cx="620" cy="550" r="3"/>
+  <circle class="sv-node" cx="240" cy="320" r="2.5"/>
+  <circle class="sv-node" cx="870" cy="300" r="2.5"/>
+  <circle class="sv-node" cx="490" cy="370" r="2"/>
+  <circle class="sv-node" cx="760" cy="380" r="2"/>
+  <circle class="sv-node" cx="550" cy="360" r="1.8"/>
+  <circle class="sv-node" cx="1210" cy="340" r="1.8"/>
+  </svg></div>
+
+    <div class="hero-content">
+        <p class="hero-subtitle">
+<span lang="en-GB">{{hero_subtitle_en}}</span>
+<span lang="zh-TW">{{hero_subtitle_zh}}</span>
+</p>
+        <h1 style="margin-top: -3rem; margin-bottom: 2rem">
+<span lang="en-GB">{{hero_title_en}}</span>
+<span lang="zh-TW">{{hero_title_zh}}</span>
+</h1>
+        <div class="hero-lede" lang="en-GB">
+{{hero_lede_en}}
+        </div>
+        <div class="hero-lede" lang="zh-TW">
+{{hero_lede_zh}}
+        </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span lang="en-GB">Read</span><span lang="zh-TW">閱讀</span></div>
+</header>
+
+<main>
+<aside class="interlude interlude--warm reveal">
+{{interlude_0_en}}
+{{interlude_0_zh}}
+</aside>
+
+<section class="chapter reveal">
+    <div class="chapter-head">
+        <span class="chapter-num">I</span>
+        <h2 class="chapter-title"><span lang="en-GB">The Migration</span><span lang="zh-TW">遷徙</span></h2>
+    </div>
+    <div class="chapter-body" lang="en-GB">
+{{chapter_1_en}}
+    </div>
+    <div class="chapter-body" lang="zh-TW">
+{{chapter_1_zh}}
+    </div>
+</section>
+
+<aside class="interlude interlude--dark reveal">
+{{interlude_1_en}}
+{{interlude_1_zh}}
+</aside>
+
+<section class="chapter reveal">
+    <div class="chapter-head">
+        <span class="chapter-num">II</span>
+        <h2 class="chapter-title"><span lang="en-GB">Redoubts</span><span lang="zh-TW">核心區</span></h2>
+    </div>
+    <div class="chapter-body" lang="en-GB">
+{{chapter_2_en}}
+    </div>
+    <div class="chapter-body" lang="zh-TW">
+{{chapter_2_zh}}
+    </div>
+</section>
+
+<div class="divider reveal"><div class="divider-mark"></div></div>
+
+<section class="chapter reveal">
+    <div class="chapter-head">
+        <span class="chapter-num">III</span>
+        <h2 class="chapter-title"><span lang="en-GB">The Wolves</span><span lang="zh-TW">狼群</span></h2>
+    </div>
+    <div class="chapter-body" lang="en-GB">
+{{chapter_3_en}}
+    </div>
+    <div class="chapter-body" lang="zh-TW">
+{{chapter_3_zh}}
+    </div>
+</section>
+
+<div class="divider reveal"><div class="divider-mark"></div></div>
+
+<section class="chapter reveal">
+    <div class="chapter-head">
+        <span class="chapter-num">IV</span>
+        <h2 class="chapter-title"><span lang="en-GB">Organising</span><span lang="zh-TW">組織起來</span></h2>
+    </div>
+    <div class="chapter-body" lang="en-GB">
+{{chapter_4_en}}
+    </div>
+    <div class="chapter-body" lang="zh-TW">
+{{chapter_4_zh}}
+    </div>
+</section>
+
+<section class="closing reveal">
+    <div class="chapter" style="padding: 0;">
+        <div class="chapter-head">
+            <span class="chapter-num">V</span>
+            <h2 class="chapter-title"><span lang="en-GB">The Handrail</span><span lang="zh-TW">扶手</span></h2>
+        </div>
+        <div class="chapter-body" lang="en-GB">
+{{chapter_5_en}}
+        </div>
+        <div class="chapter-body" lang="zh-TW">
+{{chapter_5_zh}}
+        </div>
+{{closing_final_en}}
+{{closing_final_zh}}
+    </div>
+</section>
+</main>
+
+<footer class="colophon">
+    <div class="orrery orrery--footer" aria-hidden="true"><svg class="orrery-svg" viewBox="0 0 480 480" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true" focusable="false">
+  <circle class="o-boundary" cx="240" cy="240" r="140"/>
+  <g class="o-graticule"><line x1="304" y1="240" x2="380" y2="240"/><line x1="295.4" y1="272" x2="361.2" y2="310"/><line x1="272" y1="295.4" x2="310" y2="361.2"/><line x1="240" y1="304" x2="240" y2="380"/><line x1="208" y1="295.4" x2="170" y2="361.2"/><line x1="184.6" y1="272" x2="118.8" y2="310"/><line x1="176" y1="240" x2="100" y2="240"/><line x1="184.6" y1="208" x2="118.8" y2="170"/><line x1="208" y1="184.6" x2="170" y2="118.8"/><line x1="240" y1="176" x2="240" y2="100"/><line x1="272" y1="184.6" x2="310" y2="118.8"/><line x1="295.4" y1="208" x2="361.2" y2="170"/></g>
+  <g class="o-civic">
+    <path class="o-civic-ring" d="M 401.8 150.3 A 185 185 0 1 1 329.7 78.2"/>
+    <g class="o-people"><circle cx="240" cy="55" r="1.30"/><circle cx="268.9" cy="57.3" r="1.92"/><circle cx="297.2" cy="64.1" r="2.54"/><circle cx="415.9" cy="182.8" r="2.85"/><circle cx="422.7" cy="211.1" r="1.76"/><circle cx="425" cy="240" r="2.38"/><circle cx="422.7" cy="268.9" r="1.30"/><circle cx="415.9" cy="297.2" r="1.92"/><circle cx="404.8" cy="324" r="2.54"/><circle cx="389.7" cy="348.7" r="1.45"/><circle cx="370.8" cy="370.8" r="2.07"/><circle cx="348.7" cy="389.7" r="2.69"/><circle cx="324" cy="404.8" r="1.61"/><circle cx="297.2" cy="415.9" r="2.23"/><circle cx="268.9" cy="422.7" r="2.85"/><circle cx="240" cy="425" r="1.76"/><circle cx="211.1" cy="422.7" r="2.38"/><circle cx="182.8" cy="415.9" r="1.30"/><circle cx="156" cy="404.8" r="1.92"/><circle cx="131.3" cy="389.7" r="2.54"/><circle cx="109.2" cy="370.8" r="1.45"/><circle cx="90.3" cy="348.7" r="2.07"/><circle cx="75.2" cy="324" r="2.69"/><circle cx="64.1" cy="297.2" r="1.61"/><circle cx="57.3" cy="268.9" r="2.23"/><circle cx="55" cy="240" r="2.85"/><circle cx="57.3" cy="211.1" r="1.76"/><circle cx="64.1" cy="182.8" r="2.38"/><circle cx="75.2" cy="156" r="1.30"/><circle cx="90.3" cy="131.3" r="1.92"/><circle cx="109.2" cy="109.2" r="2.54"/><circle cx="131.3" cy="90.3" r="1.45"/><circle cx="156" cy="75.2" r="2.07"/><circle cx="182.8" cy="64.1" r="2.69"/><circle cx="211.1" cy="57.3" r="1.61"/></g>
+    <circle class="o-civic-glint-halo" cx="370.8" cy="109.2" r="11"/>
+    <circle class="o-civic-glint" cx="370.8" cy="109.2" r="4.2"/>
+  </g>
+  <g class="o-ai">
+    <circle class="o-ai-ring" cx="240" cy="240" r="82"/>
+    <circle class="o-ai-disc" cx="240" cy="240" r="82"/>
+    <circle class="o-ai-planet" cx="240" cy="158" r="4.6"/>
+    <circle class="o-ai-halo" cx="240" cy="158" r="10"/>
+  </g>
+  <circle class="o-centre" cx="240" cy="240" r="2.6"/>
+</svg></div>
+    <p class="colophon-note" lang="en-GB"><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 Universal</a> &mdash; <span class="nowrap">no rights reserved.</span></p>
+    <p class="colophon-note" lang="zh-TW"><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 公眾領域貢獻宣告</a>——<span class="nowrap">拋棄所有權利。</span></p>
+</footer>
+
+<script>
+(function () {
+    var bar = document.querySelector('.progress');
+    var toggle = document.querySelector('.lang-toggle');
+    var hero = document.querySelector('.hero');
+    var heroH = hero ? hero.offsetHeight : 0;
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            requestAnimationFrame(function () {
+                var s = window.scrollY;
+                var h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (h > 0 ? Math.min(s / h * 100, 100) : 0) + '%';
+                toggle.classList.toggle('scrolled', s > heroH * 0.7);
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }, { passive: true });
+
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+    document.getElementById('lang-en').addEventListener('change', function () {
+        var en = this.checked;
+        document.documentElement.setAttribute('lang', en ? 'en-GB' : 'zh-TW');
+        document.title = en ? '{{title_en}}' : '{{title_zh}} · 唐鳳 Audrey Tang';
+        try { localStorage.setItem('lang', en ? 'en-GB' : 'zh-TW'); } catch (e) {}
+    });
+})();
+</script>
+
+</body>
+</html>

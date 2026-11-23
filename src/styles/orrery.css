@@ -181,7 +181,7 @@ footer .footer-inner { position: relative; z-index: 2; }
     text-decoration: none;
 }
 .care-map-boundary:hover { color: var(--cobalt); }
-html:has(#lang-zh:checked) .care-map-boundary {
+html:not(:has(#lang-en:checked)) .care-map-boundary {
     font-family: var(--cjk);
     font-size: 0.88rem;
     letter-spacing: 0.03em;
@@ -256,7 +256,7 @@ html:has(#lang-zh:checked) .care-map-boundary {
     white-space: nowrap;
     transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease);
 }
-html:has(#lang-zh:checked) .care-map-chip { font-family: var(--cjk); font-size: 0.84rem; font-weight: 600; }
+html:not(:has(#lang-en:checked)) .care-map-chip { font-family: var(--cjk); font-size: 0.84rem; font-weight: 600; }
 .care-map-chip-num {
     font-family: var(--mono);
     font-weight: 500;
@@ -308,7 +308,7 @@ html:has(#lang-zh:checked) .care-map-chip { font-family: var(--cjk); font-size: 
     color: var(--gold);
     margin-bottom: 8px;
 }
-html:has(#lang-zh:checked) .care-inspector-k { font-family: var(--cjk); font-size: 0.88rem; letter-spacing: 0.03em; }
+html:not(:has(#lang-en:checked)) .care-inspector-k { font-family: var(--cjk); font-size: 0.88rem; letter-spacing: 0.03em; }
 
 .care-map-copy p {
     margin: 0;
@@ -332,7 +332,7 @@ html:has(#lang-zh:checked) .care-inspector-k { font-family: var(--cjk); font-siz
     letter-spacing: 0.06em;
     text-transform: uppercase;
 }
-html:has(#lang-zh:checked) .care-map-legend { font-family: var(--cjk); font-size: 0.84rem; letter-spacing: 0.03em; }
+html:not(:has(#lang-en:checked)) .care-map-legend { font-family: var(--cjk); font-size: 0.84rem; letter-spacing: 0.03em; }
 .care-map-legend li { display: flex; align-items: center; gap: 8px; }
 .care-map-legend-mark { width: 22px; height: 2px; background: var(--care-p6); }
 .care-map-legend li:nth-child(1) .care-map-legend-mark {

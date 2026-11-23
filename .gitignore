@@ -2,10 +2,5 @@ node_modules
 .DS_Store
 .claude/
 .cursor/
-letter*html
 .weave/*
 !.weave/glyph-source.html
-*.swp
-*.swo
-*.orig
-*.rej

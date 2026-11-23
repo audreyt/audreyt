@@ -177,7 +177,7 @@ if (themeBtn) {
 }
 
 // Language toggle with scroll-anchor preservation
-const langCb = document.getElementById('lang-zh');
+const langCb = document.getElementById('lang-en');
 
 function currentAnchorTarget() {
     let best = null;
@@ -192,11 +192,17 @@ function currentAnchorTarget() {
 
 langCb.addEventListener('change', () => {
     const anchor = window.scrollY > 120 ? currentAnchorTarget() : null;
-    const isZh = langCb.checked;
-    const isEn = !isZh;
+    const isEn = langCb.checked;
     document.documentElement.setAttribute('lang', isEn ? 'en-GB' : 'zh-TW');
     document.title = isEn ? 'Audrey Tang \u00b7 Cyber Ambassador' : '\u5510\u9cf3 \u00b7 \u6578\u4f4d\u6cbb\u7406\u5927\u4f7f';
     try { localStorage.setItem('lang', isEn ? 'en-GB' : 'zh-TW'); } catch (e) {}
+    try {
+        const u = new URL(location.href);
+        if (u.searchParams.has('lang')) {
+            u.searchParams.delete('lang');
+            history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+    } catch (e) {}
     document.getElementById('lang-announce').textContent = isEn ? 'Language switched to English' : '語言已切換為華文';
     boxLinks();
     if (anchor) {

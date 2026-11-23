@@ -6,7 +6,15 @@
     "linkedom": "^0.18.12",
     "sharp": "^0.34.1"
   },
+  "scripts": {
+    "build:ai-pass": "bun tools/build-poetry.ts ai-pass",
+    "build:rewilding-the-web": "bun tools/build-poetry.ts rewilding-the-web",
+    "build:ours": "bun tools/build-poetry.ts ours",
+    "build:poetry": "bun tools/build-poetry.ts all"
+  },
   "devDependencies": {
-    "@types/bun": "1.3.14"
+    "@types/bun": "1.3.14",
+    "typescript": "^7.0.2",
+    "vscode-langservers-extracted": "^4.10.0"
   }
 }

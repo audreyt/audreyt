@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Civic Broadsheet
-description: Editorial, multilingual long-form site for Audrey Tang's speeches, essays, and testimonies. Cream paper, ink type, sparing gold, set in Spectral + Source Sans 3 with Iansui/Kaiti TC siblings for zh-TW and Noto Serif/Sans JP for ja.
+description: Editorial, multilingual long-form site for Audrey Tang's speeches, essays, and testimonies. Cream paper, ink type, sparing gold, set in Spectral + Source Sans 3 with sibling Iansui (zh-TW) and Noto Serif/Sans JP (ja).
 colors:
   primary: "#0f1923"
   secondary: "#5a6577"
@@ -183,11 +183,11 @@ components:
 
 # DESIGN.md — Civic Broadsheet
 
-Both the design system *and* the repo guide for `cyberambassador.tw` and its mirror `audreyt.org`. New essays, new speeches, and new components should land inside the conventions described here.
+Both the design system *and* the repo guide for `audreyt.org` and its sibling `cyberambassador.tw`. New essays, new speeches, and new components should land inside the conventions described here. The primary editorial side is `cyberambassador.tw` (en-GB default); commits are cherry-picked here, where the essay language default flips to zh-TW and OG URLs rewrite to `audreyt.org`. **Exception:** the woven index (`index.html`) defaults first-time visitors to en-GB regardless of this flip, except that `audreyt.org` honours a `zh*` device locale on first visit — see *Cross-site Sync* for the resolution order.
 
 ## Overview
 
-A literary broadsheet that happens to be a website. Long-form testimony and essays sit on cream paper, in a single literary serif (Spectral) that carries both display and body, with a single warm-metal accent (gold) used sparingly enough that it still reads as ceremonial. The CJK companion type stacks (Iansui for zh-TW, Noto Serif JP for ja, with a brush-script Kaiti TC reserved for emphasis) mirror the same gravitas in Mandarin and Japanese, so all three language modes feel like they were typeset by the same editorial hand rather than translated through a templating engine.
+A literary broadsheet that happens to be a website. Long-form testimony and essays sit on cream paper, in a contemporary editorial serif (Spectral), with a single warm-metal accent (gold) used sparingly enough that it still reads as ceremonial. The CJK companion faces — Iansui for zh-TW (with a brush-script Kaiti TC reserved for emphasis) and Noto Serif JP / Noto Sans JP for Japanese — mirror the same gravitas in Mandarin and Japanese, so all three language modes feel like they were typeset by the same editorial hand rather than translated through a templating engine.
 
 The atmosphere is *quiet civic*: generous whitespace, deliberate asymmetry, the occasional always-dark island (`hero`, `interlude--dark`, `closing`) used to mark a turn in argument the way a chapter break does in a printed essay. Animations are present but restrained — staggered `fadeUp` reveals on first paint, a slowly orbiting hero emblem, scroll-triggered `.reveal` for chapter blocks. No bouncing, no parallax theatrics. The work is the work; the chrome stays out of the way.
 
@@ -231,28 +231,23 @@ Stand-alone essay pages (`transparent-horse.html`, `collaborative-immune-system.
 
 ## Typography
 
-Two Latin faces and the CJK companion stacks share the page:
+Two Latin faces and three CJK faces share the page:
 
-- **Spectral** — the sole Latin face, doing display *and* body. Headlines, hero, pullquote, chapter title, name lockup, and paragraph copy. Weights 300 / 400 / 500 / 600 / 700 with italics at 400–600. Used at sizes from 1.02 rem (name lockup) up to a hero clamp ceiling of 6 rem.
-- **Source Sans 3** — utility sans. Navigation, eyebrow labels, breadcrumbs, lang toggle, scroll cue. Weights 400–600.
-- **Iansui** — the zh-TW companion for both display and body (`--serif-cjk`, `--cjk`), with PingFang TC / Microsoft JhengHei / Noto Sans TC fallbacks. Self-hosted subsets on the index; Google Fonts on stand-alone essays.
+- **Spectral** — the editorial voice. A contemporary serif used for both display *and* body: hero headlines, section titles, pullquotes, chapter titles, name lockup, award years, publication titles, and all long-form reading copy. Variable weights 300 / 400 / 500 / 600 / 700; italic at 400 / 500 / 600 / 700. Used at sizes from 1.02 rem (name lockup) up to a hero clamp ceiling of 6 rem. The page reads as typography on paper because the body is the same family as the display, not a competing sans.
+- **Source Sans 3** — the UI furniture. A humanist sans, weights 400 / 500 / 600, used only for small tracked-uppercase chrome: navigation links, eyebrow labels (`.hero-label`, `.section-label`), breadcrumbs, lang toggle, work/dialogue/essay metadata. Never used for long-form body copy — its job is to recede so the serif carries the page.
+- **Iansui** — Mandarin display and body counterpart. `--serif-cjk: 'Iansui', 'PingFang TC', 'Songti TC', Georgia, serif`; `--cjk: 'Iansui', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif`. Paired with Spectral at the same heading sizes so zh-TW mode looks typeset, not transliterated. The index preloads a critical-glyph subset (`iansui-critical.woff2`) and loads the rest (`iansui-index.woff2`) after first paint.
 - **Kaiti TC** (`'Kaiti TC', 'DFKai-SB', 'BiauKai', 'STKaiti'`) — a brush-script cursive reserved for `<em>` and `<blockquote>` in zh-TW mode. Substitutes for Latin italic emphasis, which Mandarin does not idiomatically take.
 - **Noto Serif JP / Noto Sans JP** — Japanese counterparts. Used on `collaborative-immune-system.html` and any other page that ships a ja mode. Bold (700) substitutes for italic emphasis.
 - The **reprint idiom** (`humanist-review.html`, see *Reprint Idiom*) carries its own stack — Noto Serif TC 400–900 for display and body, Spectral as Latin companion, Red Hat Mono for labels — because the host publication's identity leads there.
 
 ### Two-stage font loading (index only)
 
-The woven `index.html` serves fonts from **`/fonts/`** (cacheable WOFF2/TTF files at repo root). No Google Fonts on the homepage; CSP `font-src` is `'self'` only.
+The woven `index.html` ships fonts in two waves to eliminate FOIT/FOUT on the nav-logo. Fonts are self-hosted from `/fonts/*.woff2` (not base64-inlined); the CSP pins `font-src 'self'`:
 
-1. **Preloads (in `<head>`):** `spectral-700.woff2` (nav-logo) and the Iansui **critical** file (`iansui-critical.*` — extension comes from `src/fonts/iansui-index.meta.json`).
-2. **Stage 1 CSS (`base.css`):** Spectral 700 for `.nav-logo`, `font-display: block`, `url('/fonts/spectral-700.woff2')`.
-3. **Iansui (`iansui.css`):** two non-overlapping `@font-face` rules (critical + rest/index) with `unicode-range` woven from meta; `var(--cjk)` is `'Iansui', …` fallbacks.
-4. **Stage 2 (after `<nav>`, `fonts-stage2.css`):** Spectral 300/400/600, Source Sans 3, plus italic faces in `components.css` — all `url('/fonts/…')`.
-5. **`fonts-load.js`:** preloads the Iansui rest file after first paint.
+1. **Stage 1 (in `<head>`):** `<link rel="preload">` for `spectral-700.woff2` (the nav-logo weight) and `iansui-critical.woff2` (a critical-glyph Iansui subset covering the CJK characters in the hero/logo). A Stage-1 `@font-face` declares Spectral 700 with `font-display: block`; the Iansui `@font-face` rules (in `src/styles/iansui.css`, with `unicode-range` splits) are inlined via `{{style:iansui}}`.
+2. **Stage 2 (after `<nav>`):** `src/styles/fonts-stage2.css` declares the remaining `@font-face` rules — full Spectral (300 / 400 500 / 600), Source Sans 3 (400 600), and the Iansui rest-glyph subset (`iansui-index.woff2`, loaded by `src/scripts/fonts-load.js`). Spectral italic (400 500 / 600 700) is declared later in `components.css`. All reference `/fonts/*.woff2` URLs. Same families/weights as Stage 1, so the hand-off is invisible.
 
-Glyph harvest + subset build: `tools/glyph-harvest.ts` (linkedom DOM walk), `tools/build-iansui.ts` (GF `&text=` fetch; detects woff2 vs truetype), `tools/build-fonts.ts`. Manifest SHA-256 in `iansui-index.meta.json`; `weave.ts` substitutes `{{iansui-*}}` placeholders via `tools/iansui-format.ts` **before** CSP hash recompute.
-
-Stand-alone essay pages may still load display faces from Google Fonts where not yet migrated.
+Stand-alone essay pages load Spectral + Source Sans 3 + Iansui from Google Fonts (`<link>` to fonts.googleapis.com — `family=Spectral:ital,wght@…&family=Source+Sans+3:wght@…&family=Iansui`). The ja-mode essay also loads Noto Serif JP / Noto Sans JP. Acceptable because those pages are visited from links rather than referenced as a brand-anchored homepage.
 
 ### Typography levels
 
@@ -353,9 +348,8 @@ Fixed top bar. `backdrop-filter: blur(16px)` over `--nav-bg` (paper at 96% alpha
 
 Two variants depending on page:
 
-- **Index (`cyberambassador.tw`):** hidden `#lang-zh` — unchecked = EN, checked = 中文. EN print: `html:not(:has(#lang-zh:checked))` except `#publications`. **audreyt.org** index uses `#lang-en` (zh default); do not copy lang selectors across repos.
-- **Two-language essays:** hidden `#lang-zh` checkbox + label.
-- **Three-language essays (`collaborative-immune-system`):** radio triad `lang-en`, `lang-zh`, `lang-ja`.
+- **Two-language essays (`transparent-horse`, `good-enough-ancestor`):** single `<label>` linked to a hidden `<input type="checkbox" id="lang-zh">`. The label shows `華文` or `EN` depending on which language is active.
+- **Three-language essays (`collaborative-immune-system`):** three `<label>`s linked to a hidden `<input type="radio" name="lang">` triad (`lang-en`, `lang-zh`, `lang-ja`).
 
 Both variants are positioned `fixed; top: 24px; right: 24px;`, render against the hero on the dark background, and switch to a `scrolled` palette via JS once the user moves past the hero (`.lang-toggle.scrolled` swaps to paper background, muted text, with the same active highlighting in `gold`).
 
@@ -447,9 +441,18 @@ The reprint's CJK typesetting craft is idiom-independent and is now part of the 
 
 The selectors are inert on pages without the matching lang input, and every declaration is a progressive enhancement — unsupporting browsers render exactly as before. The index carries the same treatment in `src/styles/base.css` scoped to its long-prose lanes (`.bio-text`, `.section-narrow p`). Do not re-declare these rules in a per-essay block; the baseline owns them.
 
+### Second reprint: `noema-pace.html` (正體 / 简体 / 日本語)
+
+Landemore & Tang, *Noema*, 2026-09-23. Same skeleton, own identity: forest / amber / vermilion on stone paper, always-dark forest closing band, and a masthead plate generated by `tools/build-noema-pace-art.mjs` (a stag of exactly 1,000 dots, the assembly's size, dealt into three cohorts that CSS dims in turn). The script rewrites the `<!-- art:stag -->` / `<!-- art:seats -->` blocks in place; `tools/build-og-noema-pace.mjs` lifts the plate into `og-noema-pace.jpg`.
+
+- **Version switch:** every authored string ships three times, `lang="zh-Hant-TW"`, `lang="zh-Hans-CN"` and `lang="ja"`; `html.hans` / `html.ja` hide the other sets with `display: none`, so hidden versions are neither read aloud nor printed. The head script resolves `?lang=` → `localStorage['zh-script']` (`hant` / `hans` / `ja`) → `navigator.languages`: 日本語 when the device's first ja/zh tag is Japanese; 简体 only when the device lists zh / zh-CN / zh-Hans (or zh-SG / zh-MY) and no Traditional tag (zh-TW / zh-Hant / zh-HK / zh-MO); everyone else reads 正體. Labels read 正體 / 简体 / 日本語; on phones the header tightens and may drop the crumbs a row rather than overflow.
+- **Fonts per version:** justfont 蘭陽 has no Simplified glyphs, so the kit loads only when 正體 is shown; 简体 uses system SC stacks (Songti SC / PingFang SC, falling back to YaHei rather than SimSun). 日本語 uses system Mincho for body (Hiragino Mincho / Yu Mincho / Noto Serif JP) and Gothic for display (Hiragino Sans / Yu Gothic / Noto Sans JP), Klee for the signature. The jf kit requests glyphs for the textContent of every element whose computed face is a jf alias, hidden or not, so hidden 日本語 is forced to generic `serif`: the long blocks (pulls, finale, bios, colophon) stay out of the 正體 request, while the short spans inside jf-faced heads (h1, dek, TOC, h2, caption, author names) still ride along, about +16 KB of jf woff (measured 2026-09-24). Moving jf onto the 正體 spans would drop that, but the parents' system-font strut then grows 正體 line boxes, so it was not done. Self-hosted Spectral carries Latin only, via `unicode-range` that leaves CJK punctuation (“” —— ·) to the CJK face.
+- **日本語 typesetting:** translated from the English original, paragraphing mirrors the Chinese. Section numerals are 大字 (壱 弐 参 肆 伍 陸 漆 捌 玖 拾). `line-break: strict` and lining figures throughout; one-line heads take `palt`; the h1 breaks at `<wbr>` under `keep-all`, and the dek, pull quotes and colophon use `word-break: auto-phrase`. No manual spaces between kana/kanji and Latin — `text-autospace` supplies the 和欧間. The finale's `——` sits in `.dash` so letter-spacing doesn't split the vertical rule.
+- The vertical finale puts the signature at the lower left, after the text (落款 position).
+
 ### If reprints multiply
 
-At n = 1 the copy-skeleton approach wins. If a second reprint lands, extract the shared chrome into `src/styles/reprint.css` with its own sentinel pair (`/* reprint:base */ … /* /reprint:base */`) and teach pre-commit Phase 3 the second sentinel — the same mechanism as `essay.css`, no new machinery.
+At n = 2 (`humanist-review`, `noema-pace`) the pages share reader-aid chrome but diverge in tokens, fonts and script handling, so extraction is deferred. If a third reprint lands, extract the shared chrome into `src/styles/reprint.css` with its own sentinel pair (`/* reprint:base */ … /* /reprint:base */`) and teach pre-commit Phase 3 the second sentinel — the same mechanism as `essay.css`, no new machinery.
 ### `orrery` — the live instrument (index)
 
 Three mounts share one hand-written WebGL2 point-sprite renderer, `src/scripts/orrery-gl.js` (no library, no bundler — the geometry, the 4×4 maths, and both shaders are in the file):
@@ -536,8 +539,10 @@ README.md, README.zh-TW.md       ← content source of truth (en-GB / zh-TW) for
                                    delimited by <!-- section:X --> markers
 src/
 ├── index.template.html           ← skeleton with {{content:X}}, {{style:X}}, {{script:X}},
-│                                   {{font:X}}, {{svg:X}}, {{json-ld:X}} markers
+│                                   {{svg:X}}, {{json-ld:X}} + Iansui placeholder markers
 ├── thumbs.json                   ← dialogue thumbnail metadata
+├── svg/                          ← inline SVG markup
+├── fonts/                        ← base64-encoded WOFF2 source copies (.woff2.b64) + iansui-index.meta.json
 ├── styles/
 │   ├── base.css                  ← reset, tokens, LQIP, nav, Stage 1 Spectral
 │   ├── iansui.css                ← Iansui @font-face ({{iansui-*}} placeholders)
@@ -546,21 +551,21 @@ src/
 │   ├── orrery.css                ← orrery + care-map + loop-grammar; .is-live cutover
 │   ├── essay.css                 ← essay baseline (pre-commit Phase 3)
 │   └── noscript-reveal.css
-├── fonts/                        ← *.woff2.b64 inputs; iansui-index.meta.json
 └── scripts/
-    ├── lang-detect.js
+    ├── lang-detect.js            ← language detection (minified, runs in <head>)
     ├── fonts-load.js             ← preload Iansui rest
-    ├── image-probe.js
-    ├── image-upgrade.js
+    ├── image-probe.js            ← AVIF/WebP decode probe
+    ├── image-upgrade.js          ← noscript → real <img> upgrade, video poster, lang toggle
     ├── orrery-gl.js              ← WebGL2 point-sprite orrery (hero / care / footer)
     ├── motes.js                  ← Canvas 2D glow dust (hero / film beam / press / footer) + geothermal plates (pullquote)
-    └── structured-data.json
-fonts/                            ← committed WOFF2/TTF at /fonts/ (Latin + Iansui)
-tools/                            ← build-fonts, build-iansui, glyph-harvest, iansui-format/manifest, build-image-variants
+    └── structured-data.json      ← JSON-LD (schema.org Person)
+fonts/                            ← self-hosted WOFF2 served at /fonts/*.woff2 (Spectral, Source Sans 3, Iansui)
+tools/                            ← build-fonts, build-iansui, glyph-harvest, iansui-format/manifest, build-poetry, build-image-variants
 index.html                        ← GENERATED. Do not edit by hand.
 collaborative-immune-system.html  ← stand-alone essay (en/zh/ja), single-file
 good-enough-ancestor.html         ← stand-alone essay (en/zh), single-file
 humanist-review.html              ← stand-alone reprint (zh-TW), reprint idiom — outside essay:base weave
+noema-pace.html                   ← stand-alone reprint (正體 / 简体 / 日本語 switch), reprint idiom — outside essay:base weave
 transparent-horse.html            ← stand-alone essay (en/zh), single-file
 pi-ds4.html                       ← stand-alone redirect → pi.audreyt.org
 weave.ts                          ← homepage build script
@@ -592,14 +597,11 @@ The pre-commit hook (`pre-commit.ts`, symlinked from `.git/hooks/pre-commit`) ru
 | `{{style:NAME}}` | Content of `src/styles/NAME.css` |
 | `{{script:NAME}}` | Content of `src/scripts/NAME.js` |
 | `{{json-ld:NAME}}` | Content of `src/scripts/NAME.json` |
+| `{{font:NAME}}` | Raw base64 string from `src/fonts/NAME.woff2.b64` (legacy — index template currently serves fonts as `/fonts/*.woff2` URLs instead) |
 | `{{svg:NAME}}` | Content of `src/svg/NAME.svg` |
 | `{{content:NAME}}` | Rendered bilingual HTML from README section `<!-- section:NAME -->` |
 
-After markers resolve, `weave.ts` runs `substituteIansuiPlaceholders()` for `{{iansui-*}}` tokens (from `src/fonts/iansui-index.meta.json`). Index Latin/Iansui use `url('/fonts/…')` in CSS. Legacy `{{font:NAME}}` still expands `src/fonts/NAME.woff2.b64` if used.
-
-`weave.ts` flags: `--skip-font-check`, `--glyph-out=PATH`, `--check-fonts`. Iansui regen: *AGENTS.md*.
-
-`bun tools/build-fonts.ts` decodes Latin `.b64` → `fonts/`; `--regen` fetches Iansui subsets (network).
+The `{{font:}}` marker is still resolved by `weave.ts` but the current index template serves fonts as self-hosted `/fonts/*.woff2` URL references, so no `{{font:}}` markers are used. When it *is* used, it appears *inside* `@font-face` rules: `src: url('data:font/woff2;base64,{{font:spectral-700}}') format('woff2');`
 
 ## Editing Workflow
 
@@ -609,7 +611,7 @@ After markers resolve, `weave.ts` runs `substituteIansuiPlaceholders()` for `{{i
 | Index structural | `src/index.template.html` |
 | Index style | `src/styles/*.css` |
 | Index script | `src/scripts/*.js` |
-| Index font | `src/fonts/*.woff2.b64` (replace the encoded file) |
+| Index font | `fonts/*.woff2` at web root (replace the served file); `src/fonts/*.woff2.b64` is the base64 source copy |
 | Dialogue thumbnails | `src/thumbs.json` (keyed by YouTube video ID) |
 | Essay content | The essay's `.html` directly (single source of truth, multilingual via `<span lang="…">`) |
 | Essay style (shared) | `src/styles/essay.css` — color tokens, dark-mode block, typography, `@keyframes fadeUp`, `.reveal`, `header.site`. Inlined into each essay by pre-commit Phase 3. |
@@ -654,24 +656,39 @@ cwebp -q 75 assets/foo.jpg -o assets/foo.webp
 
 ### Adding a new essay page
 
+Essays are typically authored on `cyberambassador.tw` (en-GB first) and cherry-picked here. If you are authoring on this side first:
+
 1. Copy an existing essay (e.g. `transparent-horse.html`) as the starting skeleton — its CSS and `<head>` markup are the closest baseline. For a magazine reprint (single-language translation of an externally published piece), copy `humanist-review.html` instead — see *Reprint Idiom*.
-2. Update `<title>`, `<meta name="description">`, `og:*` tags. If the essay will live on `audreyt.org` too, leave `og:image` pointing at `https://cyberambassador.tw/…` here; the cherry-picked variant on `audreyt.org` will substitute `https://audreyt.org/…` itself.
+2. Update `<title>`, `<meta name="description">`, `og:*` tags. `og:image` points at `https://audreyt.org/…` here; the cherry-picked variant on `cyberambassador.tw` will substitute `https://cyberambassador.tw/…` itself.
 3. Write content directly inline. Use `<span lang="en-GB">…</span>` / `<span lang="zh-TW">…</span>` / `<span lang="ja">…</span>` for each language variant; the existing CSS `html:has(#lang-…:checked)` rules handle visibility.
 4. Add the `header.site` lockup (see *Components → site-header*).
 5. Confirm the hero, interlude--dark, and closing all read in **both** light and dark mode before committing. The `--ink` always-dark token catches most regressions; eyeballing dark mode catches the rest.
 
+### Bilingual `og:*` conventions
+
+Two established patterns for `og:title` / `meta[name=description]` / `og:description`:
+
+- **Prose essays, profile, index** (the majority case): all three tags stay in the page's primary locale — no cross-language gloss. `og:locale:alternate` alone signals a translation exists.
+- **Bilingual recital/poem pages** (`ai-pass.html`, `ours.html`, `rewilding-the-web.html`): `og:title` and `meta[name=description]` stay in the primary locale, but `og:description` deliberately carries a one-line gloss in the *alternate* locale — the poem's identity is "same content, two languages performed together," so the link preview should hint at that duality rather than just repeat the title's language.
+
+New essay pages default to the first pattern unless they are explicitly a bilingual recital/poem.
+
 ## Cross-site Sync
 
-`cyberambassador.tw` and `audreyt.org` mirror each other: the same essays, the same component conventions, with **opposite default languages** (`cyberambassador.tw` defaults to en-GB, `audreyt.org` defaults to zh-TW) and **per-domain OG URLs**.
+`cyberambassador.tw` and `audreyt.org` mirror each other: the same essays, the same component conventions, with **opposite default languages for stand-alone essays** (`cyberambassador.tw` defaults to en-GB, `audreyt.org` defaults to zh-TW) and **per-domain OG URLs**.
 
-**Never copy files directly**. Always cherry-pick the commit:
+**Index exception:** the woven index page (`index.html`) markup defaults to en-GB — `<html lang="en-GB">`, `#lang-en` checked by default in `src/index.template.html`. `src/scripts/lang-detect.js` then resolves the visitor-facing language at runtime: an explicit prior toggle choice (`localStorage.lang` = `'zh-TW'`/`'zh'`) always wins; with **no stored preference**, a `zh*` device locale (`navigator.language`) switches to zh-TW **on `audreyt.org` hostnames only** (gated by `/(^|\.)audreyt\.org$/.test(location.hostname)` — deliberate, so the same file cherry-picks to `cyberambassador.tw` unchanged, where first-time visitors stay en-GB regardless of locale). This does **not** apply to stand-alone essays, which keep the per-domain default above. SEO/social *text* metadata (`<title>`, `meta[name=description]`, `og:title`, `og:description`, `twitter:title`, `twitter:description`, `rel=canonical`) stays zh-TW on `audreyt.org` regardless of the visitor-facing default — only the visible content language and runtime `document.title`/`html[lang]` flip. `og:image`/`twitter:image` are the deliberate exception to this — see below.
+
+**Index `og:image` exception:** unlike essays (which keep per-domain OG image URLs — see above), `audreyt.org`'s index deliberately points `og:image`/`twitter:image` at `cyberambassador.tw`'s English-text portrait card (`https://cyberambassador.tw/og-image.jpg`) while `og:title`/`og:description`/`meta[name=description]` stay zh-TW. This is an intentional cross-language pairing (zh-TW text metadata + English-text preview image), not a bug and not a sync error — don't "fix" it back to a local zh-TW image or a per-domain URL.
+
+Edits typically originate on `cyberambassador.tw`. **Never copy files directly** — always cherry-pick:
 
 ```bash
-cd ../audreyt.org
+cd /Users/au/w/audreyt.org
 git fetch /Users/au/w/cyberambassador.tw main        # one-shot if you haven't fetched recently
 git cherry-pick <sha-from-cyberambassador.tw>
 ```
 
-When the essay does not yet exist on the other side, cherry-pick the full creation history (original `Add …` commit + any subsequent fixes), then the per-domain default-language commit, then any further structural commits. The per-domain language defaults and OG URLs are repo-specific patches that should not be cherry-picked across.
+When the essay does not yet exist on this side, cherry-pick the full creation history (original `Add …` commit + any subsequent fixes), then this side's per-domain default-language commit, then any further structural commits. The per-domain language defaults and OG URLs are repo-specific patches that should not be cherry-picked across.
 
-If the cherry-pick reports an `add/add` conflict, the file is already present under a different commit hash on the other side (cleanly cherry-picked earlier). Abort and re-pick only the new commits.
+If the cherry-pick reports an `add/add` conflict, the file is already present under a different commit hash on this side (cleanly cherry-picked earlier). Abort and re-pick only the new commits.

@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="zh-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Collaborative Immune System: From Digital Deliberation to Precision Legislation</title>
-<meta name="description" content="Audrey Tang's address before the LDP Headquarters on December 16, 2025. Rules written by citizen collaboration, transformed into precise legal obligations.">
-<meta property="og:title" content="Collaborative Immune System: From Digital Deliberation to Precision Legislation">
-<meta property="og:description" content="In a democracy, the strongest anti-fraud technology is not a filter. It is legitimacy. How citizen collaboration and precision legislation build a digital immune system against deepfakes and AI scams.">
-<meta property="og:image" content="https://cyberambassador.tw/og-collaborative-immune-system.jpg">
+<title>協作式免疫系統：從數位審議到精準立法</title>
+<meta name="description" content="唐鳳於 2025 年 12 月 16 日在日本自民黨總部的演講。公眾協作制定規則，轉化為精準的法律義務。">
+<meta property="og:title" content="協作式免疫系統：從數位審議到精準立法">
+<meta property="og:description" content="在民主社會中，最重要的防詐技術不是過濾器，而是「正當性」。如何透過公民對齊大會與精準立法，建立對抗深偽與 AI 詐騙的數位免疫系統。">
+<meta property="og:image" content="https://audreyt.org/og-collaborative-immune-system.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#0f1923" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
@@ -19,7 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Iansui&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Source+Sans+3:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Source+Sans+3:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&family=Iansui&display=swap" rel="stylesheet">
 <style>
 /* essay:base */
 /* ── essay.css ──────────────────────────────────────────────────────────
@@ -188,13 +191,13 @@ header.site {
     --sans-ja: 'Noto Sans JP', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
 }
 
-/* ── 3-WAY LANGUAGE TOGGLE MECHANICS ── */
-html:not(:has(#lang-zh:checked)):not(:has(#lang-ja:checked)) [lang="zh-TW"],
-html:not(:has(#lang-zh:checked)):not(:has(#lang-ja:checked)) [lang="ja"] {
+/* ── 3-WAY LANGUAGE TOGGLE MECHANICS (default: zh-TW) ── */
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) [lang="en-GB"],
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) [lang="ja"] {
     display: none !important;
 }
-html:has(#lang-zh:checked) [lang="en-GB"],
-html:has(#lang-zh:checked) [lang="ja"] {
+html:has(#lang-en:checked) [lang="zh-TW"],
+html:has(#lang-en:checked) [lang="ja"] {
     display: none !important;
 }
 html:has(#lang-ja:checked) [lang="en-GB"],
@@ -202,19 +205,19 @@ html:has(#lang-ja:checked) [lang="zh-TW"] {
     display: none !important;
 }
 
-/* ── CJK LANGUAGE SPECIFIC OVERRIDES ── */
-html:has(#lang-zh:checked) body { font-weight: 400; line-height: 1.9; }
-html:has(#lang-zh:checked) .hero h1 { font-family: var(--serif-cjk); letter-spacing: 0.04em; line-height: 1.15; font-size: clamp(2.8rem, 7vw, 5.5rem); }
-html:has(#lang-zh:checked) .hero-subtitle { font-style: normal; font-family: var(--cursive); letter-spacing: 0.05em; }
-html:has(#lang-zh:checked) .hero-lede { font-family: var(--cjk); font-weight: 400; line-height: 2; font-size: clamp(0.95rem, 1.6vw, 1.08rem); }
-html:has(#lang-zh:checked) .chapter-title { font-family: var(--serif-cjk); font-weight: 600; letter-spacing: 0.04em; }
-html:has(#lang-zh:checked) .chapter-body { line-height: 2; }
-html:has(#lang-zh:checked) .chapter-body p { font-size: 1.02rem; }
-html:has(#lang-zh:checked) .chapter-body em { font-style: normal; font-family: var(--cursive); }
-html:has(#lang-zh:checked) .chapter-body blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.8; }
-html:has(#lang-zh:checked) .interlude blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.7; font-size: clamp(1.25rem, 2.6vw, 1.9rem); }
-html:has(#lang-zh:checked) .closing-final { font-style: normal; font-family: var(--cursive); line-height: 1.8; font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
-html:has(#lang-zh:checked) .lang-toggle [for="lang-zh"] { font-weight: 700; color: var(--gold-light); }
+/* ── CJK LANGUAGE SPECIFIC OVERRIDES (default: zh-TW) ── */
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) body { font-weight: 400; line-height: 1.9; }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .hero h1 { font-family: var(--serif-cjk); letter-spacing: 0.04em; line-height: 1.15; font-size: clamp(2.8rem, 7vw, 5.5rem); }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .hero-subtitle { font-style: normal; font-family: var(--cursive); letter-spacing: 0.05em; }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .hero-lede { font-family: var(--cjk); font-weight: 400; line-height: 2; font-size: clamp(0.95rem, 1.6vw, 1.08rem); }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .chapter-title { font-family: var(--serif-cjk); font-weight: 600; letter-spacing: 0.04em; }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .chapter-body { line-height: 2; }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .chapter-body p { font-size: 1.02rem; }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .chapter-body em { font-style: normal; font-family: var(--cursive); }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .chapter-body blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.8; }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .interlude blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.7; font-size: clamp(1.25rem, 2.6vw, 1.9rem); }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .closing-final { font-style: normal; font-family: var(--cursive); line-height: 1.8; font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .lang-toggle [for="lang-zh"] { font-weight: 700; color: var(--gold-light); }
 
 html:has(#lang-ja:checked) body { font-weight: 400; line-height: 1.85; }
 html:has(#lang-ja:checked) .hero h1 { font-family: var(--serif-ja); letter-spacing: 0.03em; line-height: 1.2; font-size: clamp(2.8rem, 7vw, 5.2rem); }
@@ -511,7 +514,7 @@ html:has(#lang-ja:checked) .chapter-body strong { font-weight: 700; }
     margin: 44px 0 16px;
     line-height: 1.3;
 }
-html:has(#lang-zh:checked) .defense-heading { font-family: var(--serif-cjk); }
+html:not(:has(#lang-en:checked)):not(:has(#lang-ja:checked)) .defense-heading { font-family: var(--serif-cjk); }
 html:has(#lang-ja:checked) .defense-heading { font-family: var(--serif-ja); }
 
 /* ── IMAGE ILLUSTRATIONS ── */
@@ -770,8 +773,8 @@ html:has(#lang-ja:checked) .author .bio { font-family: var(--sans-ja); }
 <body>
 
 <!-- Hidden Inputs driving pure CSS language toggling -->
-<input type="radio" name="lang" id="lang-en" checked hidden>
-<input type="radio" name="lang" id="lang-zh" hidden>
+<input type="radio" name="lang" id="lang-en" hidden>
+<input type="radio" name="lang" id="lang-zh" checked hidden>
 <input type="radio" name="lang" id="lang-ja" hidden>
 
 <script>
@@ -779,14 +782,39 @@ document.documentElement.classList.add('js');
 (function(){
     var s = null;
     try { s = localStorage.getItem('lang'); } catch(e) {}
-    if (s === 'zh-TW') {
-        document.getElementById('lang-zh').checked = true;
-        document.documentElement.setAttribute('lang', 'zh-TW');
-        document.title = '協作式免疫系統：從數位審議到精準立法';
+    if (s === 'en-GB' || s === 'en') {
+        document.getElementById('lang-en').checked = true;
+        document.documentElement.setAttribute('lang', 'en-GB');
+        document.title = 'Collaborative Immune System: From Digital Deliberation to Precision Legislation';
     } else if (s === 'ja') {
         document.getElementById('lang-ja').checked = true;
         document.documentElement.setAttribute('lang', 'ja');
         document.title = '協働する免疫システム：デジタル熟議から精密な立法へ';
+    } else if (s === 'zh-TW') {
+        document.getElementById('lang-zh').checked = true;
+        document.documentElement.setAttribute('lang', 'zh-TW');
+        document.title = '協作式免疫系統：從數位審議到精準立法';
+    } else {
+        // Auto-detect browser language
+        var langs = navigator.languages || [];
+        var isZh = false, isJa = false;
+        for (var i = 0; i < langs.length; i++) {
+            if (langs[i].indexOf('zh') === 0) { isZh = true; break; }
+            if (langs[i].indexOf('ja') === 0) { isJa = true; break; }
+        }
+        if (isJa) {
+            document.getElementById('lang-ja').checked = true;
+            document.documentElement.setAttribute('lang', 'ja');
+            document.title = '協働する免疫システム：デジタル熟議から精密な立法へ';
+        } else if (!isZh) {
+            document.getElementById('lang-en').checked = true;
+            document.documentElement.setAttribute('lang', 'en-GB');
+            document.title = 'Collaborative Immune System: From Digital Deliberation to Precision Legislation';
+        } else {
+            document.getElementById('lang-zh').checked = true;
+            document.documentElement.setAttribute('lang', 'zh-TW');
+            document.title = '協作式免疫系統：從數位審議到精準立法';
+        }
     }
 })();
 </script>

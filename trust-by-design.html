@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="zh-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trust by Design — Keynote + Q&amp;A · Audrey Tang · FDC2026, Tokyo</title>
-<meta name="description" content="Trust by Design — Audrey Tang's complete FDC2026 keynote and conversation with Professor Jiro Kokuryo on accountability, public code, portability, agentic identity and democratic repair.">
+<title>信任始於設計——主題演講與完整問答 · 唐鳳 · FDC2026 東京</title>
+<meta name="description" content="信任始於設計——唐鳳於 FDC2026 東京的完整主題演講與國領二郎教授對談：溯源、暫停、課責、公共程式碼、代理身分與民主修復。">
 <meta name="author" content="Audrey Tang 唐鳳">
-<meta property="og:title" content="Trust by Design — Keynote + Q&amp;A">
-<meta property="og:description" content="A trustworthy system does not demand belief. It earns the right to be believed — including the complete live Q&amp;A.">
-<meta property="og:image" content="https://cyberambassador.tw/og-trust-by-design.jpg">
+<meta property="og:title" content="信任始於設計——主題演講與完整問答">
+<meta property="og:description" content="值得信任的系統，不要求相信；它掙得被相信的權利——含完整現場問答。">
+<meta property="og:image" content="https://audreyt.org/og-trust-by-design.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-07-28">
@@ -24,9 +24,9 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Trust by Design — Answering Doubt, Not Demanding Belief",
-  "description": "A 40-minute keynote and complete Q&A on provenance, the pause, accountability, agentic identity and democratic repair.",
-  "inLanguage": ["en-GB", "zh-TW", "ja"],
+  "headline": "信任始於設計——回應疑問，而非要求相信",
+  "description": "四十分鐘的主題演講與完整問答：溯源、暫停、課責、代理身分與民主修復。",
+  "inLanguage": ["zh-TW", "en-GB", "ja"],
   "datePublished": "2026-07-28",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -442,7 +442,7 @@ footer a { text-decoration-color: var(--stone); }
     .closer { background: none; color: var(--ink); border-top: 2px solid var(--ink); }
 }
 
-/* ── 3-way language toggle (en-GB / zh-TW / ja) ── */
+/* ── 3-way language toggle (default: zh-TW) ── */
 html:has(#lang-en:checked) [lang="zh-TW"], html:has(#lang-en:checked) [lang="ja"] { display: none !important; }
 html:has(#lang-zh:checked) [lang="en-GB"], html:has(#lang-zh:checked) [lang="ja"] { display: none !important; }
 html:has(#lang-ja:checked) [lang="en-GB"], html:has(#lang-ja:checked) [lang="zh-TW"] { display: none !important; }
@@ -492,8 +492,8 @@ html:has(#lang-zh:checked) .powers .p-grant, html:has(#lang-ja:checked) .powers 
 <script>document.documentElement.classList.add('js');</script>
 
 <!-- Hidden inputs driving pure CSS language toggling -->
-<input type="radio" name="lang" id="lang-en" checked hidden>
-<input type="radio" name="lang" id="lang-zh" hidden>
+<input type="radio" name="lang" id="lang-en" hidden>
+<input type="radio" name="lang" id="lang-zh" checked hidden>
 <input type="radio" name="lang" id="lang-ja" hidden>
 
 <script>

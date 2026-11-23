@@ -152,6 +152,20 @@ A retrospective from 2040 on how we waged peace and won. Not the story of how we
 
 ---
 
+<!-- section:POEMS -->
+## Poetry & Recitals: Bilingual Poems
+
+[Ours](/ours) — 2026
+A bilingual recital poem: I tend the listening that crosses divides — data as soil, not oil; the future grows where we keep tending it together.
+
+[Pass Pulled, Convene the Ensemble](/ai-pass) — 2026
+A bilingual poem adapted from the Business Weekly interview: after Fable 5 was pulled, model councils, different minds, and SiliconMind's data soil.
+
+[Rewilding the Web](/rewilding-the-web) — 2026
+A bilingual poem on network ecology and rewilding: the migration from Bluesky to W, redoubts, paths, and the wolves that rearrange the rivers.
+
+---
+
 <!-- section:PUBLICATIONS -->
 ## Published: Deep Thinking
 

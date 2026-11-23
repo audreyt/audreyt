@@ -66,10 +66,15 @@ function walkText(
 }
 
 function contextForText(el: Element): TextCtx {
+  // Stop before <html>: its `lang` is the visitor-facing default toggle state
+  // (see DESIGN.md#Cross-site Sync), not a signal about which glyphs render.
+  // Un-wrapped neutral text (years, "arXiv", accented co-author names, …) has
+  // no lang span of its own and is visible in BOTH modes — it must stay in
+  // the Iansui subset regardless of which language the index defaults to.
   let lang: string | null = null;
   let inCjk = false;
   let n: Element | null = el;
-  while (n) {
+  while (n && n.tagName !== "HTML") {
     if (!lang && n.getAttribute("lang")) lang = n.getAttribute("lang");
     if (n.classList?.contains("cjk")) inCjk = true;
     n = n.parentElement;
@@ -81,6 +86,7 @@ function shouldCollect(ctx: TextCtx): boolean {
   if (ctx.lang === "zh-TW") return true;
   if (ctx.lang === "en-GB" && ctx.inCjk) return true;
   if (ctx.inCjk && ctx.lang !== "en-GB") return true;
+  if (ctx.lang === null) return true;
   return false;
 }
 

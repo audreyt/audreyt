@@ -1,23 +1,23 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-html:has(#lang-zh:checked) [lang="en-GB"]:not(.cjk) { display: none; }
-html:not(:has(#lang-zh:checked)) [lang="zh-TW"]:not(.cjk) { display: none; }
+html:not(:has(#lang-en:checked)) [lang="en-GB"]:not(.cjk) { display: none; }
+html:has(#lang-en:checked) [lang="zh-TW"]:not(.cjk) { display: none; }
 .nowrap { white-space: nowrap; }
 
 /* zh-TW typography & progressive CJK typesetting craft */
-html:has(#lang-zh:checked) { hanging-punctuation: first allow-end last; }
-html:has(#lang-zh:checked) body { font-weight: 400; text-spacing-trim: trim-start; }
-html:has(#lang-zh:checked) em,
-html:has(#lang-zh:checked) blockquote {
+html:not(:has(#lang-en:checked)) { hanging-punctuation: first allow-end last; }
+html:not(:has(#lang-en:checked)) body { font-weight: 400; text-spacing-trim: trim-start; }
+html:not(:has(#lang-en:checked)) em,
+html:not(:has(#lang-en:checked)) blockquote {
     font-style: normal;
     font-family: var(--kai);
 }
 em, i { letter-spacing: 0; }
-html:has(#lang-zh:checked) .zh-dash { font-family: var(--cjk); }
-html:has(#lang-zh:checked) blockquote .zh-dash { font-family: inherit; }
-html:has(#lang-zh:checked) .bio-text p,
-html:has(#lang-zh:checked) .bg-prose p,
-html:has(#lang-zh:checked) .case-prose p {
+html:not(:has(#lang-en:checked)) .zh-dash { font-family: var(--cjk); }
+html:not(:has(#lang-en:checked)) blockquote .zh-dash { font-family: inherit; }
+html:not(:has(#lang-en:checked)) .bio-text p,
+html:not(:has(#lang-en:checked)) .bg-prose p,
+html:not(:has(#lang-en:checked)) .case-prose p {
     text-align: justify;
     text-justify: inter-ideograph;
     line-break: strict;
@@ -162,7 +162,7 @@ a {
     text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
     transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
-html:has(#lang-zh:checked) a {
+html:not(:has(#lang-en:checked)) a {
     text-underline-offset: 0.3em;
 }
 a:hover {
@@ -275,7 +275,7 @@ nav.scrolled {
     letter-spacing: 0.09em;
     text-transform: uppercase;
 }
-html:has(#lang-zh:checked) .nav-links {
+html:not(:has(#lang-en:checked)) .nav-links {
     font-family: var(--cjk);
     font-size: 0.86rem;
     letter-spacing: 0.04em;
@@ -421,7 +421,7 @@ html:has(#lang-zh:checked) .nav-links {
     color: var(--gold);
     margin-bottom: 16px;
 }
-html:has(#lang-zh:checked) .hero-label {
+html:not(:has(#lang-en:checked)) .hero-label {
     font-family: var(--cjk);
     font-size: 0.86rem;
     letter-spacing: 0.04em;
@@ -443,7 +443,7 @@ html:has(#lang-zh:checked) .hero-label {
     color: var(--cobalt);
     margin-bottom: 12px;
 }
-html:has(#lang-zh:checked) .hero-loop {
+html:not(:has(#lang-en:checked)) .hero-loop {
     font-family: var(--cjk);
     font-size: 0.86rem;
     letter-spacing: 0.05em;
@@ -500,7 +500,7 @@ html:has(#lang-zh:checked) .hero-loop {
     margin: 4px 0 26px;
     max-width: 36ch;
 }
-html:has(#lang-zh:checked) .hero-quote {
+html:not(:has(#lang-en:checked)) .hero-quote {
     font-family: var(--kai);
     font-style: normal;
     font-weight: 400;
@@ -523,7 +523,7 @@ html:has(#lang-zh:checked) .hero-quote {
     border-bottom: 1px solid var(--border);
     margin: 0;
 }
-html:has(#lang-zh:checked) .hero-subtitle p {
+html:not(:has(#lang-en:checked)) .hero-subtitle p {
     font-family: var(--cjk);
     font-size: 0.9rem;
     letter-spacing: 0.02em;
@@ -597,7 +597,7 @@ html:has(#lang-zh:checked) .hero-subtitle p {
     color: var(--slate);
     text-align: right;
 }
-html:has(#lang-zh:checked) .hero-orrery-cap {
+html:not(:has(#lang-en:checked)) .hero-orrery-cap {
     font-family: var(--cjk);
     font-size: 0.82rem;
     letter-spacing: 0.03em;
@@ -613,7 +613,7 @@ html:has(#lang-zh:checked) .hero-orrery-cap {
     white-space: nowrap;
 }
 .hero-scroll:hover { color: var(--cobalt); }
-html:has(#lang-zh:checked) .hero-scroll { font-family: var(--cjk); font-size: 0.86rem; letter-spacing: 0.04em; }
+html:not(:has(#lang-en:checked)) .hero-scroll { font-family: var(--cjk); font-size: 0.86rem; letter-spacing: 0.04em; }
 
 picture { display: block; }
 

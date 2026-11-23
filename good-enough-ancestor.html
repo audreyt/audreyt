@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="zh-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Good Enough Ancestor: Testimony Before the Senate of Canada</title>
-<meta name="description" content="Audrey Tang's testimony before the Standing Committee on Human Rights on April 27, 2026. AI is more than automation. It redistributes attention, authority and bargaining power. In a democracy, such redistribution must be visible, contestable and co-governed.">
-<meta property="og:title" content="A Good Enough Ancestor: Testimony Before the Senate of Canada">
-<meta property="og:description" content="No one should be automated out of agency. No community's knowledge, language or labour should be treated as raw material without consent. No worker should have to negotiate alone with a black box.">
-<meta property="og:image" content="https://cyberambassador.tw/og-senate-human-rights.jpg">
+<title>夠好的祖先：加拿大參議院人權委員會證詞</title>
+<meta name="description" content="唐鳳於 2026 年 4 月 27 日在加拿大參議院人權委員會的證詞。AI 不只是自動化。它重新分配注意力、權威與議價能力。在民主社會中，這樣的重新分配必須可見、可爭辯，並且共同治理。">
+<meta property="og:title" content="夠好的祖先：加拿大參議院人權委員會證詞">
+<meta property="og:description" content="不應有人因自動化而喪失自主能動性。任何社群的知識、語言或勞動，都不應在未經同意下被視為原料。任何工作者都不應被迫獨自與黑盒子談判。">
+<meta property="og:image" content="https://audreyt.org/og-senate-human-rights.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_GB">
 <meta name="theme-color" content="#0f1923" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="light dark">
@@ -19,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Iansui&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Source+Sans+3:wght@400;500;600&family=Iansui&display=swap" rel="stylesheet">
 <style>
 /* essay:base */
 /* ── essay.css ──────────────────────────────────────────────────────────
@@ -182,25 +184,25 @@ header.site {
 }
 /* /essay:base */
 
-/* ── 2-LANG TOGGLE MECHANICS ── */
-html:not(:has(#lang-zh:checked)) [lang="zh-TW"] { display: none; }
-html:has(#lang-zh:checked) [lang="en-GB"] { display: none; }
+/* ── 2-LANG TOGGLE MECHANICS (default: zh-TW) ── */
+html:not(:has(#lang-en:checked)) [lang="en-GB"] { display: none; }
+html:has(#lang-en:checked) [lang="zh-TW"] { display: none; }
 
-/* ── CJK OVERRIDES ── */
-html:has(#lang-zh:checked) body { font-weight: 400; line-height: 1.9; }
-html:has(#lang-zh:checked) .hero h1 { font-family: var(--serif-cjk); letter-spacing: 0.04em; line-height: 1.15; font-size: clamp(2.8rem, 7vw, 5.5rem); }
-html:has(#lang-zh:checked) .hero-subtitle { font-style: normal; font-family: var(--cursive); letter-spacing: 0.05em; }
-html:has(#lang-zh:checked) .hero-lede { font-family: var(--cjk); font-weight: 400; line-height: 2; font-size: clamp(0.95rem, 1.6vw, 1.08rem); }
-html:has(#lang-zh:checked) .chapter-title { font-family: var(--serif-cjk); font-weight: 600; letter-spacing: 0.04em; }
-html:has(#lang-zh:checked) .chapter-body { line-height: 2; }
-html:has(#lang-zh:checked) .chapter-body p { font-size: 1.02rem; }
-html:has(#lang-zh:checked) .chapter-body em { font-style: normal; font-family: var(--cursive); }
-html:has(#lang-zh:checked) .chapter-body blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.8; }
-html:has(#lang-zh:checked) .interlude blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.7; font-size: clamp(1.25rem, 2.6vw, 1.9rem); }
-html:has(#lang-zh:checked) .closing-final { font-style: normal; font-family: var(--cursive); line-height: 1.8; font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
-html:has(#lang-zh:checked) .ask { font-family: var(--cjk); font-style: normal; }
-html:has(#lang-zh:checked) .lang-toggle [lang="zh-TW"] { display: inline; }
-html:has(#lang-zh:checked) .lang-toggle [lang="en-GB"] { display: none; }
+/* ── CJK OVERRIDES (default: zh-TW) ── */
+html:not(:has(#lang-en:checked)) body { font-weight: 400; line-height: 1.9; }
+html:not(:has(#lang-en:checked)) .hero h1 { font-family: var(--serif-cjk); letter-spacing: 0.04em; line-height: 1.15; font-size: clamp(2.8rem, 7vw, 5.5rem); }
+html:not(:has(#lang-en:checked)) .hero-subtitle { font-style: normal; font-family: var(--cursive); letter-spacing: 0.05em; }
+html:not(:has(#lang-en:checked)) .hero-lede { font-family: var(--cjk); font-weight: 400; line-height: 2; font-size: clamp(0.95rem, 1.6vw, 1.08rem); }
+html:not(:has(#lang-en:checked)) .chapter-title { font-family: var(--serif-cjk); font-weight: 600; letter-spacing: 0.04em; }
+html:not(:has(#lang-en:checked)) .chapter-body { line-height: 2; }
+html:not(:has(#lang-en:checked)) .chapter-body p { font-size: 1.02rem; }
+html:not(:has(#lang-en:checked)) .chapter-body em { font-style: normal; font-family: var(--cursive); }
+html:not(:has(#lang-en:checked)) .chapter-body blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.8; }
+html:not(:has(#lang-en:checked)) .interlude blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.7; font-size: clamp(1.25rem, 2.6vw, 1.9rem); }
+html:not(:has(#lang-en:checked)) .closing-final { font-style: normal; font-family: var(--cursive); line-height: 1.8; font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
+html:not(:has(#lang-en:checked)) .ask { font-family: var(--cjk); font-style: normal; }
+html:has(#lang-en:checked) .lang-toggle [lang="en-GB"] { display: inline; }
+html:has(#lang-en:checked) .lang-toggle [lang="zh-TW"] { display: none; }
 
 /* ── LANG TOGGLE UI ── */
 .lang-toggle {
@@ -677,15 +679,15 @@ body::after {
 }
 @media (max-width: 480px) {
     .hero h1 { font-size: 2.5rem; }
-    html:has(#lang-zh:checked) .hero h1 { font-size: 2.3rem; }
+    html:not(:has(#lang-en:checked)) .hero h1 { font-size: 2.3rem; }
     .hero-subtitle { font-size: 1.02rem; margin-bottom: 40px; }
     .hero-label { font-size: 0.65rem; margin-bottom: 28px; letter-spacing: 0.18em; }
     .chapter-num { font-size: 2.4rem; }
     .chapter-title { font-size: 1.4rem; }
     .chapter-body p { font-size: 1rem; }
-    html:has(#lang-zh:checked) .chapter-body p { font-size: 0.95rem; }
+    html:not(:has(#lang-en:checked)) .chapter-body p { font-size: 0.95rem; }
     .interlude blockquote { font-size: 1.2rem; }
-    html:has(#lang-zh:checked) .interlude blockquote { font-size: 1.1rem; }
+    html:not(:has(#lang-en:checked)) .interlude blockquote { font-size: 1.1rem; }
     .chapter-illustration { margin-bottom: 28px; }
 }
 
@@ -700,17 +702,17 @@ body::after {
 .colophon { color: rgba(255,255,255,0.55); }
 .colophon a { color: rgba(255,255,255,0.72); }
 
-/* ── ZH SERIF BODY (Noto Serif TC, humanist-review port) ── */
-html:has(#lang-zh:checked) {
+/* ── ZH SERIF BODY (Noto Serif TC, humanist-review port; zh-TW is default here) ── */
+html:not(:has(#lang-en:checked)) {
     --serif: 'Spectral', 'Noto Serif TC', 'Songti TC', Georgia, serif;
     --serif-cjk: 'Noto Serif TC', 'Songti TC', 'PingFang TC', serif;
     --cjk: 'Noto Serif TC', 'Songti TC', 'PingFang TC', serif;
 }
-html:has(#lang-zh:checked) .hero h1 { font-weight: 700; }
-html:has(#lang-zh:checked) .chapter-title { font-weight: 700; }
-html:has(#lang-zh:checked) .chapter-body,
-html:has(#lang-zh:checked) .hero-lede { letter-spacing: 0.035em; }
-html:has(#lang-zh:checked) .chapter-body p { font-size: 1.1rem; line-height: 2.05; }
+html:not(:has(#lang-en:checked)) .hero h1 { font-weight: 700; }
+html:not(:has(#lang-en:checked)) .chapter-title { font-weight: 700; }
+html:not(:has(#lang-en:checked)) .chapter-body,
+html:not(:has(#lang-en:checked)) .hero-lede { letter-spacing: 0.035em; }
+html:not(:has(#lang-en:checked)) .chapter-body p { font-size: 1.1rem; line-height: 2.05; }
 
 /* ── CHAPTER RAIL (wide screens) ── */
 .rail { position: fixed; left: 30px; top: 50%; transform: translateY(-50%); z-index: 9990; }
@@ -730,7 +732,7 @@ html:has(#lang-zh:checked) .chapter-body p { font-size: 1.1rem; line-height: 2.0
 .rb-loc { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
 .rb-num { font-family: var(--sans); font-size: 0.64rem; font-weight: 500; letter-spacing: 0.18em; color: var(--gold); border: 1px solid var(--border); border-radius: 2px; padding: 1px 7px; flex: none; }
 .rb-title { font-family: var(--serif); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em; color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 14em; }
-html:has(#lang-zh:checked) .rb-title { font-family: var(--cjk); }
+html:not(:has(#lang-en:checked)) .rb-title { font-family: var(--cjk); }
 .rb-pct { font-family: var(--sans); font-size: 0.64rem; letter-spacing: 0.12em; color: var(--muted); flex: none; min-width: 3.1em; text-align: right; font-variant-numeric: tabular-nums; }
 .rb-btn { font-family: var(--sans); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer; flex: none; transition: color 0.25s, border-color 0.25s; }
 .rb-btn:hover { color: var(--gold); border-color: var(--gold); }
@@ -753,7 +755,7 @@ html:has(#lang-zh:checked) .rb-title { font-family: var(--cjk); }
 .author .label { font-family: var(--sans); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 12px; }
 .author .bio { font-family: var(--serif); font-size: 0.99rem; line-height: 2; letter-spacing: 0.03em; color: var(--muted); }
 .author .bio strong { color: var(--heading); font-weight: 600; }
-html:has(#lang-zh:checked) .author .bio { font-family: var(--cjk); }
+html:not(:has(#lang-en:checked)) .author .bio { font-family: var(--cjk); }
 @media (prefers-color-scheme: dark) {
     .author .signature { filter: invert(0.88) sepia(0.14); }
 }
@@ -786,10 +788,10 @@ html:has(#lang-zh:checked) .author .bio { font-family: var(--cjk); }
 </head>
 <body>
 
-<input type="checkbox" id="lang-zh" hidden>
-<script>document.documentElement.classList.add('js');(function(){var c=document.getElementById('lang-zh'),s=null,z;try{s=localStorage.getItem('lang');}catch(e){}z=s==='zh-TW';if(z){c.checked=true;document.documentElement.setAttribute('lang','zh-TW');document.title='夠好的祖先：加拿大參議院人權委員會證詞';}})();</script>
+<input type="checkbox" id="lang-en" hidden>
+<script>document.documentElement.classList.add('js');(function(){var c=document.getElementById('lang-en'),s=null,e;try{s=localStorage.getItem('lang');}catch(x){}e=s?s==='en':!(navigator.languages||[]).some(function(l){return l.indexOf('zh')===0;});if(e){c.checked=true;document.documentElement.setAttribute('lang','en-GB');document.title='A Good Enough Ancestor: Testimony Before the Senate of Canada';}})();</script>
 
-<label for="lang-zh" class="lang-toggle" role="button" tabindex="0" aria-label="Switch language"><span lang="en-GB">華文</span><span lang="zh-TW">EN</span></label>
+<label for="lang-en" class="lang-toggle" role="button" tabindex="0" aria-label="Switch language"><span lang="zh-TW">EN</span><span lang="en-GB">華文</span></label>
 
 <div class="progress" aria-hidden="true"></div>
 
@@ -1302,7 +1304,7 @@ html:has(#lang-zh:checked) .author .bio { font-family: var(--cjk); }
     var bar = document.querySelector('.progress');
     var toggle = document.querySelector('.lang-toggle');
     var heroH = document.querySelector('.hero').offsetHeight;
-    var zhBox = document.getElementById('lang-zh');
+    var enBox = document.getElementById('lang-en');
     var readbar = document.getElementById('readbar');
     var rbNum = document.getElementById('rbNum');
     var rbTitle = document.getElementById('rbTitle');
@@ -1337,7 +1339,7 @@ html:has(#lang-zh:checked) .author .bio { font-family: var(--cjk); }
         if (current < 0) return;
         var s = SECS[current];
         rbNum.textContent = s[1];
-        rbTitle.textContent = zhBox.checked ? s[3] : s[2];
+        rbTitle.textContent = enBox.checked ? s[2] : s[3];
         SECS.forEach(function (m, i) {
             var a = spyLinks[m[0]];
             if (!a) return;
@@ -1382,7 +1384,7 @@ html:has(#lang-zh:checked) .author .bio { font-family: var(--cjk); }
 
     var copyHTML = copyBtn.innerHTML;
     function copied(ok) {
-        copyBtn.textContent = ok ? (zhBox.checked ? '已複製 ✓' : 'Copied ✓') : (zhBox.checked ? '複製失敗' : 'Copy failed');
+        copyBtn.textContent = ok ? (!enBox.checked ? '已複製 ✓' : 'Copied ✓') : (!enBox.checked ? '複製失敗' : 'Copy failed');
         setTimeout(function () { copyBtn.innerHTML = copyHTML; }, 1800);
     }
     copyBtn.addEventListener('click', function () {
@@ -1392,11 +1394,11 @@ html:has(#lang-zh:checked) .author .bio { font-family: var(--cjk); }
         } else { copied(false); }
     });
 
-    zhBox.addEventListener('change', function () {
-        var zh = this.checked;
-        document.documentElement.setAttribute('lang', zh ? 'zh-TW' : 'en-GB');
-        document.title = zh ? '夠好的祖先：加拿大參議院人權委員會證詞' : 'A Good Enough Ancestor: Testimony Before the Senate of Canada';
-        try { localStorage.setItem('lang', zh ? 'zh-TW' : 'en'); } catch (e) {}
+    enBox.addEventListener('change', function () {
+        var en = this.checked;
+        document.documentElement.setAttribute('lang', en ? 'en-GB' : 'zh-TW');
+        document.title = en ? 'A Good Enough Ancestor: Testimony Before the Senate of Canada' : '夠好的祖先：加拿大參議院人權委員會證詞';
+        try { localStorage.setItem('lang', en ? 'en' : 'zh-TW'); } catch (e) {}
         renderLoc();
         measure();
     });

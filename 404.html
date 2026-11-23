@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 &middot; Audrey Tang &middot; 唐鳳</title>
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'sha256-GlBAKUGcBGYrjUIrtxbWIjFXTnOnh6y/PoCrJRpbE5Y='; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --paper: #f7f4ee;
+  --heading: #101720;
+  --text: #27323f;
+  --muted: #4a5565;
+  --border: #dcd5c7;
+  --cobalt: #1d4e89;
+  --gold: #785922;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e131a;
+    --heading: #eee8dc;
+    --text: #c8c3b8;
+    --muted: #a3b0c2;
+    --border: rgba(255, 255, 255, 0.14);
+    --cobalt: #72aef0;
+    --gold: #cfa95f;
+  }
+}
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 28px 20px;
+  background: var(--paper);
+  color: var(--text);
+  font-family: Georgia, 'Songti TC', serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  max-width: 560px;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 32px 0;
+}
+.code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+h1 {
+  font-weight: 400;
+  font-size: clamp(1.75rem, 4vw, 2.3rem);
+  line-height: 1.25;
+  color: var(--heading);
+  margin-bottom: 14px;
+}
+p {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.82rem;
+}
+a {
+  color: var(--cobalt);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+<main>
+  <div class="code">404 &middot; Page not found</div>
+  <h1>Nothing at this address<br>找不到這個頁面</h1>
+  <p>The link you followed may have moved or been retired. Return to the main monograph in English or Traditional Chinese.</p>
+  <p>這個連結可能已經移動或下線。請返回首頁繼續瀏覽英文或華文版本。</p>
+  <nav>
+    <a href="/">回到首頁（華文） &rarr;</a>
+    <a href="/?lang=en">Home (English) &rarr;</a>
+  </nav>
+</main>
+</body>
+</html>

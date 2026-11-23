@@ -232,6 +232,9 @@ const ESSAY_FILES = [
   "transparent-horse.html",
   "good-enough-ancestor.html",
   "collaborative-immune-system.html",
+  "ai-pass.html",
+  "ours.html",
+  "rewilding-the-web.html",
 ];
 const ESSAY_CSS_FILE = "src/styles/essay.css";
 const BEGIN_MARK = "/* essay:base */";

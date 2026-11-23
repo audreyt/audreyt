@@ -4,26 +4,18 @@ The design system **and** the operational guide for this repo live in **[DESIGN.
 
 ## How to work
 
-Finish the current request. An explicit user instruction in this conversation overrides this file and DESIGN.md, except: never copy files into `../audreyt.org/` (cherry-pick only), never edit generated `index.html`, never swap `--ink` in the dark `:root` block, never add Google Fonts to index CSP, and do not copy audreyt.org `#lang-en` selectors onto this index.
+Finish the current request. An explicit user instruction in this conversation overrides this file and DESIGN.md, except: never edit generated `index.html`, and never swap `--ink` in the dark `:root` block.
 
 Treat action requests as authorization to edit. Do not stop at a plan or an offer to continue. If missing information would materially change the outcome, ask before acting; otherwise proceed and finish the local work. Do not push, publish, or copy into another repo unless explicitly requested.
 
-Delegate independent slices in parallel when that would save time. Keep replies short. Verify only what the change can break (the weave, Iansui regen when index copy changed, or the touched essay). Do not add tests that restate the edit.
+Delegate independent slices in parallel when that would save time. Keep replies short. Verify only what the change can break (the weave, or the touched essay). Do not add tests that restate the edit.
 
 
 ## Must-know rules
 
-### Syncing to audreyt.org
+### Single source of truth (`audreyt.org`) & public CC0 mirror
 
-**Never** copy files directly to `../audreyt.org/`. Always cherry-pick commits:
-
-```bash
-cd ../audreyt.org
-git fetch /Users/au/w/cyberambassador.tw main   # if needed
-git cherry-pick <commit-hash>
-```
-
-If a cherry-pick reports `add/add` conflict, the file is already present under a different hash on the other side (cleanly cherry-picked earlier) — abort and re-pick only the new commits.
+`audreyt/audreyt.org` is the single source of truth for the homepage and public essays; `cyberambassador.tw` 301-redirects to `audreyt.org` (`/` → `/?lang=en`), with [functions/index.ts](functions/index.ts) serving English `<head>` metadata for `/?lang=en`. Pushing to `main` automatically mirrors allowlisted CC0 homepage/essay sources to public `audreyt/audreyt` via [.github/workflows/mirror-public.yml](.github/workflows/mirror-public.yml) and [tools/mirror-public.ts](tools/mirror-public.ts). Never bypass the allowlist or commit media/slides/drafts into the public mirror.
 
 ### `--ink` is always-dark
 
@@ -32,25 +24,6 @@ The CSS token `--ink` is a *literal* always-dark surface, not a semantic foregro
 ### `index.html` is generated
 
 Do not edit `index.html` directly. It is woven from `README.md` + `README.zh-TW.md` + `src/` by `bun weave.ts` (auto-runs in the pre-commit hook). Editing the generated artefact will be overwritten on the next commit and will also stale the CSP SHA-256 hashes.
-
-### Self-hosted index fonts (no Google Fonts on homepage)
-
-Woven `index.html` loads Latin faces and **Iansui** from cacheable `/fonts/*.woff2` (or `.ttf` if GF returns `truetype`). Do **not** add `fonts.googleapis.com` to index CSP `style-src` or `font-src`. Commit `fonts/` and `src/fonts/iansui-index.meta.json`.
-
-When zh/en copy on the index changes, regen Iansui subsets (network; not every commit):
-
-```bash
-bun weave.ts --skip-font-check --glyph-out=.weave/glyph-source.html
-bun tools/build-fonts.ts --regen
-bun weave.ts
-```
-
-`weave.ts` fails if glyph manifest mismatches unless `--skip-font-check`. Pre-commit only runs offline `bun tools/build-fonts.ts` (decode Latin from `src/fonts/*.b64`).
-
-### Index language toggle (`#lang-zh`)
-
-**cyberambassador.tw** index uses hidden `#lang-zh` only (unchecked = EN, checked = 中文). Screen/print CJK rules use `html:has(#lang-zh:checked)`; EN print tail uses `html:not(:has(#lang-zh:checked))` except `#publications` (zh print). **audreyt.org** uses `#lang-en` with zh default — do not copy lang selectors blindly across repos.
-
 
 ### Essays carry a `header.site` lockup
 

@@ -106,7 +106,7 @@
     color: var(--gold);
     margin-bottom: 12px;
 }
-html:has(#lang-zh:checked) .section-label {
+html:not(:has(#lang-en:checked)) .section-label {
     font-family: var(--cjk);
     font-size: 0.88rem;
     letter-spacing: 0.04em;
@@ -127,7 +127,7 @@ html:has(#lang-zh:checked) .section-label {
     margin-bottom: 24px;
     max-width: 24ch;
 }
-html:has(#lang-zh:checked) .section h2 {
+html:not(:has(#lang-en:checked)) .section h2 {
     font-weight: 400;
     letter-spacing: 0;
     max-width: none;
@@ -224,11 +224,11 @@ html:has(#lang-zh:checked) .section h2 {
     color: var(--slate);
     text-align: right;
 }
-html:has(#lang-zh:checked) .role-title {
+html:not(:has(#lang-en:checked)) .role-title {
     font-family: var(--cjk);
     font-weight: 600;
 }
-html:has(#lang-zh:checked) .role-org {
+html:not(:has(#lang-en:checked)) .role-org {
     font-family: var(--cjk);
     font-size: 0.9rem;
     padding-top: 0;
@@ -323,7 +323,7 @@ html:has(#lang-zh:checked) .role-org {
     color: var(--gold);
     margin-bottom: 10px;
 }
-html:has(#lang-zh:checked) .dialogue-body .meta { font-family: var(--cjk); font-size: 0.85rem; }
+html:not(:has(#lang-en:checked)) .dialogue-body .meta { font-family: var(--cjk); font-size: 0.85rem; }
 
 .dialogue-card--lead .dialogue-body h3 {
     font-family: var(--serif);
@@ -357,7 +357,7 @@ html:has(#lang-zh:checked) .dialogue-body .meta { font-family: var(--cjk); font-
     color: var(--cobalt);
 }
 .dialogue-card:hover .dialogue-cta { color: var(--gold); }
-html:has(#lang-zh:checked) .dialogue-cta { font-family: var(--cjk); font-size: 0.86rem; }
+html:not(:has(#lang-en:checked)) .dialogue-cta { font-family: var(--cjk); font-size: 0.86rem; }
 
 @media (max-width: 860px) {
     .dialogue-card--lead,
@@ -469,7 +469,7 @@ html:has(#lang-zh:checked) .dialogue-cta { font-family: var(--cjk); font-size: 0
     margin: 0 auto 20px;
     text-shadow: 0 0 26px rgba(11, 17, 24, 0.92);
 }
-html:has(#lang-zh:checked) .pullquote blockquote {
+html:not(:has(#lang-en:checked)) .pullquote blockquote {
     font-family: var(--kai);
     font-style: normal;
 }
@@ -668,7 +668,7 @@ html:has(#lang-zh:checked) .pullquote blockquote {
     color: var(--slate);
     margin: 0;
 }
-html:has(#lang-zh:checked) .case-metrics dd { font-family: var(--cjk); font-size: 0.86rem; }
+html:not(:has(#lang-en:checked)) .case-metrics dd { font-family: var(--cjk); font-size: 0.86rem; }
 .case-prose {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -699,7 +699,7 @@ html:has(#lang-zh:checked) .case-metrics dd { font-family: var(--cjk); font-size
     border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
     padding-bottom: 3px;
 }
-html:has(#lang-zh:checked) .work-link { font-family: var(--cjk); font-size: 0.92rem; }
+html:not(:has(#lang-en:checked)) .work-link { font-family: var(--cjk); font-size: 0.92rem; }
 
 @media (max-width: 960px) {
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -742,7 +742,7 @@ html:has(#lang-zh:checked) .work-link { font-family: var(--cjk); font-size: 0.92
     color: var(--gold-light);
     margin-bottom: 12px;
 }
-html:has(#lang-zh:checked) .chamber-kicker { font-family: var(--cjk); font-size: 0.86rem; letter-spacing: 0.04em; }
+html:not(:has(#lang-en:checked)) .chamber-kicker { font-family: var(--cjk); font-size: 0.86rem; letter-spacing: 0.04em; }
 .chamber-note p {
     font-family: var(--serif);
     font-size: clamp(1.2rem, 2vw, 1.55rem);
@@ -884,7 +884,7 @@ html:has(#lang-zh:checked) .chamber-kicker { font-family: var(--cjk); font-size:
     color: #fff;
     border-color: var(--gold-light);
 }
-html:has(#lang-zh:checked) .film-cta-k { font-family: var(--cjk); font-size: 0.94rem; letter-spacing: 0.08em; }
+html:not(:has(#lang-en:checked)) .film-cta-k { font-family: var(--cjk); font-size: 0.94rem; letter-spacing: 0.08em; }
 .film-cta-m {
     font-family: var(--mono);
     font-size: 0.7rem;
@@ -892,7 +892,7 @@ html:has(#lang-zh:checked) .film-cta-k { font-family: var(--cjk); font-size: 0.9
     text-transform: uppercase;
     color: rgba(245, 239, 226, 0.74);
 }
-html:has(#lang-zh:checked) .film-cta-m { font-family: var(--cjk); font-size: 0.84rem; letter-spacing: 0.03em; }
+html:not(:has(#lang-en:checked)) .film-cta-m { font-family: var(--cjk); font-size: 0.84rem; letter-spacing: 0.03em; }
 
 .film-meta { display: flex; justify-content: center; margin-top: 40px; text-align: left; }
 .film-quote {
@@ -908,7 +908,7 @@ html:has(#lang-zh:checked) .film-cta-m { font-family: var(--cjk); font-size: 0.8
     text-indent: -0.38em;
     hanging-punctuation: first;
 }
-html:has(#lang-zh:checked) .film-quote { font-family: var(--kai); font-style: normal; font-weight: 400; text-indent: 0; }
+html:not(:has(#lang-en:checked)) .film-quote { font-family: var(--kai); font-style: normal; font-weight: 400; text-indent: 0; }
 .film-quote cite {
     display: block;
     font-family: var(--mono);
@@ -1010,7 +1010,7 @@ html:has(#lang-zh:checked) .film-quote { font-family: var(--kai); font-style: no
     color: var(--gold);
     text-align: right;
 }
-html:has(#lang-zh:checked) .pub-venue { font-family: var(--cjk); font-size: 0.84rem; letter-spacing: 0.04em; }
+html:not(:has(#lang-en:checked)) .pub-venue { font-family: var(--cjk); font-size: 0.84rem; letter-spacing: 0.04em; }
 @media (max-width: 768px) {
     .pub-head { display: none; }
     .pub-list li {
@@ -1117,7 +1117,7 @@ html:has(#lang-zh:checked) .pub-venue { font-family: var(--cjk); font-size: 0.84
     text-transform: uppercase;
     color: var(--cobalt);
 }
-html:has(#lang-zh:checked) .essay-read { font-family: var(--cjk); font-size: 0.85rem; }
+html:not(:has(#lang-en:checked)) .essay-read { font-family: var(--cjk); font-size: 0.85rem; }
 @media (max-width: 900px) {
     .essay-grid { grid-template-columns: 1fr; }
     .essay-card { border-right: 0; padding: 24px 0; }
@@ -1170,7 +1170,7 @@ html:has(#lang-zh:checked) .essay-read { font-family: var(--cjk); font-size: 0.8
     color: var(--heading);
     margin-bottom: 10px;
 }
-html:has(#lang-zh:checked) .poem-card h3 { font-family: var(--cjk); font-style: normal; font-weight: 600; }
+html:not(:has(#lang-en:checked)) .poem-card h3 { font-family: var(--cjk); font-style: normal; font-weight: 600; }
 .poem-card:hover h3 { color: var(--cobalt); }
 .poem-card p {
     font-size: 0.96rem;
@@ -1185,7 +1185,7 @@ html:has(#lang-zh:checked) .poem-card h3 { font-family: var(--cjk); font-style: 
     letter-spacing: 0.08em;
     color: var(--cobalt);
 }
-html:has(#lang-zh:checked) .poem-cta { font-family: var(--cjk); font-size: 0.85rem; }
+html:not(:has(#lang-en:checked)) .poem-cta { font-family: var(--cjk); font-size: 0.85rem; }
 @media (max-width: 860px) {
     .poem-grid { grid-template-columns: 1fr; }
 }
@@ -1230,7 +1230,7 @@ html:has(#lang-zh:checked) .poem-cta { font-family: var(--cjk); font-size: 0.85r
     color: var(--heading);
     font-weight: 300;
 }
-html:has(#lang-zh:checked) .bg-prose .bg-drop::first-letter {
+html:not(:has(#lang-en:checked)) .bg-prose .bg-drop::first-letter {
     float: none;
     font-size: inherit;
     padding: 0;
@@ -1366,7 +1366,7 @@ footer .footer-name {
     text-transform: uppercase;
     color: rgba(245, 239, 226, 0.66);
 }
-html:has(#lang-zh:checked) .footer-colophon { font-family: var(--cjk); font-size: 0.84rem; letter-spacing: 0.03em; }
+html:not(:has(#lang-en:checked)) .footer-colophon { font-family: var(--cjk); font-size: 0.84rem; letter-spacing: 0.03em; }
 
 /* ─── CSS-ONLY LQIP (paths keyed by pre-commit.ts IMAGE_LQIP) ─── */
 .hero-portrait                                       { --lqip:   91555; }
