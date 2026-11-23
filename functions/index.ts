@@ -31,7 +31,7 @@ export async function onRequest(ctx: PagesContext): Promise<Response> {
   }
 
   return new HTMLRewriter()
-    .on("title", {
+    .on("head > title", {
       element(el) {
         el.setInnerContent(EN_TITLE);
       },
