@@ -460,7 +460,7 @@ Three mounts share one hand-written WebGL2 point-sprite renderer, `src/scripts/o
 | Mount | Attribute | Register |
 |:------|:----------|:---------|
 | Hero | `data-orrery="hero"` on `.orrery--hero` | light on ink — **additive** blend, brass ring + steel dust |
-| 6-Pack of Care dial | `data-orrery="care"` on `.care-map-dial` | ink on paper — **premultiplied over**, the cycle turning |
+| 6-Pack of Care dial | `data-orrery="care"` on `.care-map-stage` (inside `.care-map-dial`) | ink on paper — **premultiplied over**, the cycle turning |
 | Footer | `data-orrery="footer"` on `.orrery--footer` | the hero instrument at ¾ density, as a closing bookend |
 
 **Every particle is one orbit.** A single interleaved `STATIC_DRAW` buffer carries `(radius, θ₀, spin, pulse-gain)`, the two basis vectors of the particle's plane, an RGB, `(size, alpha, seed, flare)`, and a group index. The vertex shader integrates the orbit, so a frame is one `drawArrays` and the CPU only touches uniforms. ~4 300 points (hero), ~3 800 (care), ~3 200 (footer).

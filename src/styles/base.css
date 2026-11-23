@@ -633,6 +633,13 @@ picture { display: block; }
     .nav-controls { margin-left: auto; }
 }
 
+@media (max-width: 400px) {
+    .nav-content { gap: 10px; padding-inline: 14px; }
+    .nav-logo { gap: 7px; font-size: 1rem; }
+    .nav-controls { gap: 6px; }
+    .lang-toggle { padding: 0 7px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 }

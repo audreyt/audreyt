@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0e131a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6OP1IvgunyfSyyzOT8N03sU6k3j8Zfj9m9BPbxnJo5Q=' 'sha256-lskdTSrqRyP4LdjRriW37lMPfLDa6mJKLENxKpNLyr8=' 'sha256-4G7wnwQc6qvKDvB+Quf3SC5N+0WcBvc/riHtQRDvDX4=' 'sha256-iORyp6jSq7ZcKVK+8OHLv2i6yYSzWjo2WkylavW3TPQ=' 'sha256-fK4rVwfrffaP4/woqvGWHdrEhvMHs78sH8jjldjdo4c=' 'sha256-dqOhddL89/pdz2xARTEjH5ODQnNNmmDkJuqhZu6x52M='; style-src 'sha256-B42N66OUh9NNnbw53AU7H/eX4mYDDTwlNmyhKm+IJ5w=' 'sha256-Qwo9AGW0uObcI04PUeXg1vjYKJAnGqKykTRg8Q6dK5Y=' 'sha256-K3OU2YCvfVRWPEqlfeZU/SPxm/qtLsuJoaAow9W6yvQ=' 'sha256-j/kliy8b+EZW8T7/Jd+VPFrLs8Cy1rL0YblO5gz1Jqc=' 'sha256-eUhVlpZ4a6OjrnYqfKidXeoXo4kLEMLFjnXsAmtJcIY=' 'sha256-rzvcZclJ+WpV78+GDBAfZvJskh1xWx7BR0akG2r87dM='; img-src 'self'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"><!-- auto-rehashed by pre-commit book -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6OP1IvgunyfSyyzOT8N03sU6k3j8Zfj9m9BPbxnJo5Q=' 'sha256-lskdTSrqRyP4LdjRriW37lMPfLDa6mJKLENxKpNLyr8=' 'sha256-4G7wnwQc6qvKDvB+Quf3SC5N+0WcBvc/riHtQRDvDX4=' 'sha256-iORyp6jSq7ZcKVK+8OHLv2i6yYSzWjo2WkylavW3TPQ=' 'sha256-fK4rVwfrffaP4/woqvGWHdrEhvMHs78sH8jjldjdo4c=' 'sha256-dqOhddL89/pdz2xARTEjH5ODQnNNmmDkJuqhZu6x52M='; style-src 'sha256-jt8njBDn3nnU+NvDc/Byvg5HNF91Pd1fLlneei7F/Fk=' 'sha256-Qwo9AGW0uObcI04PUeXg1vjYKJAnGqKykTRg8Q6dK5Y=' 'sha256-K3OU2YCvfVRWPEqlfeZU/SPxm/qtLsuJoaAow9W6yvQ=' 'sha256-j/kliy8b+EZW8T7/Jd+VPFrLs8Cy1rL0YblO5gz1Jqc=' 'sha256-eUhVlpZ4a6OjrnYqfKidXeoXo4kLEMLFjnXsAmtJcIY=' 'sha256-ZB3WF8P86En93T1y2pD7L00jtKHYYZy2d2En9EjGwd8='; img-src 'self'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"><!-- auto-rehashed by pre-commit book -->
 <link rel="preload" href="/fonts/spectral-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/spectral-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/monaspace-argon-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -671,6 +671,13 @@ picture { display: block; }
     .hamburger { display: inline-flex; }
     .nav-content { justify-content: space-between; }
     .nav-controls { margin-left: auto; }
+}
+
+@media (max-width: 400px) {
+    .nav-content { gap: 10px; padding-inline: 14px; }
+    .nav-logo { gap: 7px; font-size: 1rem; }
+    .nav-controls { gap: 6px; }
+    .lang-toggle { padding: 0 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2337,9 +2344,9 @@ footer .orrery-svg .o-ai-planet { fill: #72aef0; }
     .orrery.is-live .o-ai,
     .orrery.is-live .o-centre { display: none; }
 
-    .care-map-dial.is-live .care-map-arc,
-    .care-map-dial.is-live .care-map-field,
-    .care-map-dial.is-live .care-map-centre { display: none; }
+    .care-map-stage.is-live .care-map-arc,
+    .care-map-stage.is-live .care-map-field,
+    .care-map-stage.is-live .care-map-centre { display: none; }
 }
 
 /* ─── Footer bookend orrery ─── */
@@ -2434,19 +2441,25 @@ html:not(:has(#lang-en:checked)) .care-map-boundary {
 }
 .care-map-body {
     display: grid;
-    grid-template-columns: minmax(360px, 1.08fr) minmax(0, 1fr);
+    grid-template-columns: minmax(476px, 1.12fr) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(32px, 5vw, 68px);
+    gap: clamp(28px, 4vw, 60px);
 }
 .care-map-dial {
     position: relative;
     isolation: isolate;
     aspect-ratio: 1;
-    width: min(calc(100% - 220px), 272px);
+    width: min(calc(100% - 268px), 272px);
     margin: 38px auto;
 }
+.care-map-stage {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 1;
+}
 .care-map-svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.care-map-dial .orrery-gl { z-index: 1; pointer-events: none; }
+.care-map-stage .orrery-gl { z-index: 1; pointer-events: none; }
 .care-map-dial > .care-map-chip { z-index: 2; }
 .care-map-rim {
     fill: none;
@@ -2484,8 +2497,6 @@ html:not(:has(#lang-en:checked)) .care-map-boundary {
 .care-map-arc--4 { stroke: var(--care-p4); }
 
 .care-map-chip {
-    position: absolute;
-    transform: translate(-50%, -50%);
     display: inline-flex;
     align-items: center;
     gap: 0.45em;
@@ -2499,7 +2510,6 @@ html:not(:has(#lang-en:checked)) .care-map-boundary {
     font-weight: 500;
     line-height: 1.1;
     text-decoration: none;
-    white-space: nowrap;
     transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease);
 }
 html:not(:has(#lang-en:checked)) .care-map-chip { font-family: var(--cjk); font-size: 0.84rem; font-weight: 600; }
@@ -2509,11 +2519,29 @@ html:not(:has(#lang-en:checked)) .care-map-chip { font-family: var(--cjk); font-
     color: var(--care-pack, var(--gold));
 }
 
-.care-map-dial > .care-map-chip:nth-of-type(1) { --care-pack: var(--care-p1); left: 50%; top: -8px; transform: translate(-50%, -100%); }
-.care-map-dial > .care-map-chip:nth-of-type(2) { --care-pack: var(--care-p2); left: calc(100% + 8px); top: 50%; transform: translate(0, -50%); }
-.care-map-dial > .care-map-chip:nth-of-type(3) { --care-pack: var(--care-p3); left: 50%; top: calc(100% + 8px); transform: translate(-50%, 0); }
-.care-map-dial > .care-map-chip:nth-of-type(4) { --care-pack: var(--care-p4); left: -8px; top: 50%; transform: translate(-100%, -50%); }
-.care-map-dial > .care-map-chip:nth-of-type(5) { --care-pack: var(--care-p5); left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.care-map-dial > .care-map-chip:nth-of-type(1) { --care-pack: var(--care-p1); }
+.care-map-dial > .care-map-chip:nth-of-type(2) { --care-pack: var(--care-p2); }
+.care-map-dial > .care-map-chip:nth-of-type(3) { --care-pack: var(--care-p3); }
+.care-map-dial > .care-map-chip:nth-of-type(4) { --care-pack: var(--care-p4); }
+.care-map-dial > .care-map-chip:nth-of-type(5) { --care-pack: var(--care-p5); }
+
+@media (min-width: 641px) {
+    .care-map-chip {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+    }
+    .care-map-dial > .care-map-chip:nth-of-type(1) { left: 50%; top: -8px; transform: translate(-50%, -100%); }
+    .care-map-dial > .care-map-chip:nth-of-type(2) { left: calc(100% + 8px); top: 50%; transform: translate(0, -50%); }
+    .care-map-dial > .care-map-chip:nth-of-type(3) { left: 50%; top: calc(100% + 8px); transform: translate(-50%, 0); }
+    .care-map-dial > .care-map-chip:nth-of-type(4) { left: -8px; top: 50%; transform: translate(-100%, -50%); }
+    .care-map-dial > .care-map-chip:nth-of-type(5) { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .care-map-dial > .care-map-chip:nth-of-type(1):is(:hover, :focus-visible) { transform: translate(-50%, -100%) scale(1.04); }
+    .care-map-dial > .care-map-chip:nth-of-type(2):is(:hover, :focus-visible) { transform: translate(0, -50%) scale(1.04); }
+    .care-map-dial > .care-map-chip:nth-of-type(3):is(:hover, :focus-visible) { transform: translate(-50%, 0) scale(1.04); }
+    .care-map-dial > .care-map-chip:nth-of-type(4):is(:hover, :focus-visible) { transform: translate(-100%, -50%) scale(1.04); }
+    .care-map-dial > .care-map-chip:nth-of-type(5):is(:hover, :focus-visible) { transform: translate(-50%, -50%) scale(1.04); }
+}
 
 .care-map-chip.is-lit,
 .care-map-chip:hover,
@@ -2522,11 +2550,6 @@ html:not(:has(#lang-en:checked)) .care-map-chip { font-family: var(--cjk); font-
     color: var(--cobalt);
     outline: none;
 }
-.care-map-dial > .care-map-chip:nth-of-type(1):is(:hover, :focus-visible) { transform: translate(-50%, -100%) scale(1.04); }
-.care-map-dial > .care-map-chip:nth-of-type(2):is(:hover, :focus-visible) { transform: translate(0, -50%) scale(1.04); }
-.care-map-dial > .care-map-chip:nth-of-type(3):is(:hover, :focus-visible) { transform: translate(-50%, 0) scale(1.04); }
-.care-map-dial > .care-map-chip:nth-of-type(4):is(:hover, :focus-visible) { transform: translate(-100%, -50%) scale(1.04); }
-.care-map-dial > .care-map-chip:nth-of-type(5):is(:hover, :focus-visible) { transform: translate(-50%, -50%) scale(1.04); }
 .care-map:has(.care-map-dial > .care-map-chip:nth-of-type(1):is(:hover, :focus-visible)) .care-map-arc--1,
 .care-map:has(.care-map-dial > .care-map-chip:nth-of-type(2):is(:hover, :focus-visible)) .care-map-arc--2,
 .care-map:has(.care-map-dial > .care-map-chip:nth-of-type(3):is(:hover, :focus-visible)) .care-map-arc--3,
@@ -2587,7 +2610,7 @@ html:not(:has(#lang-en:checked)) .care-map-legend { font-family: var(--cjk); fon
 .care-map-legend li:nth-child(2) .care-map-legend-mark { background: var(--care-p5); }
 .care-map-legend li:nth-child(3) .care-map-legend-mark { background: var(--care-p6); }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
     .care-map-body { grid-template-columns: 1fr; }
     .care-inspector { min-height: 0; }
 }
@@ -2601,18 +2624,23 @@ html:not(:has(#lang-en:checked)) .care-map-legend { font-family: var(--cjk); fon
         margin: 0;
         aspect-ratio: auto;
     }
-    .care-map-svg { grid-column: 1 / -1; width: min(70vw, 250px); height: auto; justify-self: center; }
+    .care-map-stage {
+        grid-column: 1 / -1;
+        width: min(70vw, 250px);
+        justify-self: center;
+        margin-bottom: 8px;
+    }
     .care-map-dial > .care-map-chip {
-        position: static;
-        transform: none;
         justify-content: center;
+        padding: 0.5em 0.65em;
         white-space: normal;
         text-align: center;
         line-height: 1.25;
         border: 1px solid var(--border);
         border-bottom-color: var(--care-pack, var(--gold));
     }
-    .care-map-dial > .care-map-chip:hover { transform: none; }
+    .care-map-dial > .care-map-chip.is-lit { border-color: var(--care-pack, var(--gold)); }
+    .care-map-dial > .care-map-chip:nth-of-type(5) { grid-column: 1 / -1; }
 }
 @media print {
     .care-map { break-inside: avoid; margin-top: 5mm !important; }
@@ -3103,19 +3131,21 @@ html:not(:has(#lang-en:checked)) .care-map-legend { font-family: var(--cjk); fon
     <div class="care-map" role="group" aria-labelledby="care-map-title-en care-map-title-zh">
         <div class="care-map-frame">
             <div class="care-map-body">
-                <div class="care-map-dial" data-orrery="care" aria-label="6-Pack of Care map">
-                    <svg class="care-map-svg" viewBox="0 0 620 620" aria-hidden="true" focusable="false">
-                        <circle class="care-map-rim" cx="310" cy="310" r="292"/>
-                        <line class="care-map-horizon" x1="82" y1="310" x2="538" y2="310"/>
-                        <path class="care-map-arc care-map-arc--1" pathLength="100" d="M 164.7 124 A 236 236 0 0 1 455.3 124"/>
-                        <path class="care-map-arc care-map-arc--2" pathLength="100" d="M 496 164.7 A 236 236 0 0 1 496 455.3"/>
-                        <path class="care-map-arc care-map-arc--3" pathLength="100" d="M 455.3 496 A 236 236 0 0 1 164.7 496"/>
-                        <path class="care-map-arc care-map-arc--4" pathLength="100" d="M 124 455.3 A 236 236 0 0 1 124 164.7"/>
-                        <line class="care-map-chord care-map-chord--13" x1="310" y1="90" x2="310" y2="530"/>
-                        <line class="care-map-chord care-map-chord--24" x1="530" y1="310" x2="90" y2="310"/>
-                        <circle class="care-map-field" cx="310" cy="310" r="172"/>
-                        <circle class="care-map-centre" cx="310" cy="310" r="5"/>
-                    </svg>
+                <div class="care-map-dial" aria-label="6-Pack of Care map">
+                    <div class="care-map-stage" data-orrery="care">
+                        <svg class="care-map-svg" viewBox="0 0 620 620" aria-hidden="true" focusable="false">
+                            <circle class="care-map-rim" cx="310" cy="310" r="292"/>
+                            <line class="care-map-horizon" x1="82" y1="310" x2="538" y2="310"/>
+                            <path class="care-map-arc care-map-arc--1" pathLength="100" d="M 164.7 124 A 236 236 0 0 1 455.3 124"/>
+                            <path class="care-map-arc care-map-arc--2" pathLength="100" d="M 496 164.7 A 236 236 0 0 1 496 455.3"/>
+                            <path class="care-map-arc care-map-arc--3" pathLength="100" d="M 455.3 496 A 236 236 0 0 1 164.7 496"/>
+                            <path class="care-map-arc care-map-arc--4" pathLength="100" d="M 124 455.3 A 236 236 0 0 1 124 164.7"/>
+                            <line class="care-map-chord care-map-chord--13" x1="310" y1="90" x2="310" y2="530"/>
+                            <line class="care-map-chord care-map-chord--24" x1="530" y1="310" x2="90" y2="310"/>
+                            <circle class="care-map-field" cx="310" cy="310" r="172"/>
+                            <circle class="care-map-centre" cx="310" cy="310" r="5"/>
+                        </svg>
+                    </div>
                     <a class="care-map-chip" href="#care-pack-1">
                         <span class="care-map-chip-num" aria-hidden="true">01</span>
                         <span lang="en-GB">Attentiveness</span>
