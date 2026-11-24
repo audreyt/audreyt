@@ -172,6 +172,7 @@ A bilingual poem on network ecology and rewilding: the migration from Bluesky to
 | Title | Co-authors | Venue | Year |
 |-------|------------|-------|------|
 | [How Malicious AI Swarms Can Threaten Democracy](https://www.science.org/doi/10.1126/science.adz1697) | With Maria Ressa, Nick Bostrom, Nicholas Christakis, et al. | Science | 2026 |
+| [The Accountable Agents Framework (AAF): A Blueprint for AI Agent IDs](https://www.accountableagents.ai/paper.pdf) | With Adam Khoja, Leo Wu, Wayne Chang et al. | Preprint | 2026 |
 | [Sunset Section 230 and Unleash the First Amendment](https://cacm.acm.org/opinion/sunset-section-230-and-unleash-the-first-amendment/) | With Jaron Lanier and Allison Stanger | CACM | 2026 |
 | [AI and the Future of Digital Public Squares](https://journals.sagepub.com/doi/10.1177/26339137261459441) | With Beth Goldberg, Divya Siddarth, Hélène Landemore et al. | Collective Intelligence | 2026 |
 | [AI Poses Risks to Democratic and Social Systems](https://zhijing-jin.com/d/2026-ai-risk.pdf) | With Yoshua Bengio, Stuart Russell, Zhijing Jin et al. | Preprint | 2026 |

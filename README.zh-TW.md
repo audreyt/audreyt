@@ -171,6 +171,7 @@ AI 不只是自動化。它重新分配注意力、權威與議價能力。在�
 | 標題 | 共同作者 | 刊物 | 年份 |
 |-------|------------|-------|------|
 | [How Malicious AI Swarms Can Threaten Democracy](https://www.science.org/doi/10.1126/science.adz1697) | 與 Maria Ressa、Nick Bostrom、Nicholas Christakis 等合著 | Science | 2026 |
+| [The Accountable Agents Framework (AAF): A Blueprint for AI Agent IDs](https://www.accountableagents.ai/paper.pdf) | 與 Adam Khoja、Leo Wu、Wayne Chang 等合著 | 預印本 | 2026 |
 | [Sunset Section 230 and Unleash the First Amendment](https://cacm.acm.org/opinion/sunset-section-230-and-unleash-the-first-amendment/) | 與 Jaron Lanier、Allison Stanger 合著 | CACM | 2026 |
 | [AI and the Future of Digital Public Squares](https://journals.sagepub.com/doi/10.1177/26339137261459441) | 與 Beth Goldberg、Divya Siddarth、Hélène Landemore 等合著 | Collective Intelligence | 2026 |
 | [AI Poses Risks to Democratic and Social Systems](https://zhijing-jin.com/d/2026-ai-risk.pdf) | 與 Yoshua Bengio、Stuart Russell、Zhijing Jin 等合著 | 預印本 | 2026 |
