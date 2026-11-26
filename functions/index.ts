@@ -5,9 +5,9 @@ interface PagesContext {
 
 const EN_TITLE = "Audrey Tang \u00b7 Cyber Ambassador";
 const EN_DESC =
-  "Taiwan's Cyber Ambassador and 2025 Right Livelihood Laureate. Oxford Senior Accelerator Fellow and 2026\u201327 Carnegie Distinguished Fellow at Columbia SIPA's Institute of Global Politics.";
+  "Taiwan's Cyber Ambassador and 2025 Right Livelihood Laureate. Oxford Distinguished Research Fellow and 2026\u201327 Carnegie Distinguished Fellow at Columbia SIPA's Institute of Global Politics.";
 const EN_OG_DESC =
-  "Right Livelihood Laureate \u00b7 2026\u201327 Carnegie Distinguished Fellow, Columbia SIPA \u00b7 Oxford Senior Accelerator Fellow";
+  "Right Livelihood Laureate \u00b7 2026\u201327 Carnegie Distinguished Fellow, Columbia SIPA \u00b7 Oxford Distinguished Research Fellow";
 
 export async function onRequest(ctx: PagesContext): Promise<Response> {
   if (ctx.request.method !== "GET" && ctx.request.method !== "HEAD") {
