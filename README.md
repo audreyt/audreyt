@@ -10,11 +10,11 @@ AI in the loop of humanity
 
 Right Livelihood Laureate
 
-Carnegie Distinguished Fellow,
-Columbia SIPA
-
 Distinguished Research Fellow,
 Oxford Institute for Ethics in AI
+
+Carnegie Distinguished Fellow,
+Columbia SIPA
 
 ---
 
