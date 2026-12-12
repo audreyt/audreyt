@@ -22,12 +22,13 @@
 <meta property="og:image:alt" content="Audrey Tang &middot; Cyber Ambassador portrait card">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta name="theme-color" content="#0e131a" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101928" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f9f7ef" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"><!-- auto-rehashed by pre-commit book -->
-<link rel="preload" href="/fonts/spectral-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/spectral-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/spectral-400i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/monaspace-argon-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/{{iansui-critical-file}}" as="font" type="{{iansui-font-mime}}" crossorigin>
 <link rel="canonical" href="https://audreyt.org/">
@@ -61,16 +62,21 @@
 <!-- ════════ MASTHEAD NAV ════════ -->
 <nav id="nav">
     <div class="nav-content">
-        <a href="#top" class="nav-logo active"><svg class="nav-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#o-mark"/></svg><span>Audrey Tang</span> <span class="cjk" lang="zh-TW">唐鳳</span></a>
+        <a href="#top" class="nav-logo active" aria-label="Audrey Tang · 唐鳳">{{svg:signature}}<span class="cjk" lang="zh-TW">唐鳳</span></a>
         <input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">
         <div class="nav-links" id="nav-links">
-            <a href="#about"><span lang="en-GB">Profile</span><span lang="zh-TW">簡介</span></a>
+            <a href="#essays"><span lang="en-GB">Writing</span><span lang="zh-TW">文集</span></a>
             <a href="#work"><span lang="en-GB">Civic AI</span><span lang="zh-TW">仁工智慧</span></a>
-            <a href="#publications"><span lang="en-GB">Published</span><span lang="zh-TW">著作</span></a>
-            <a href="https://audreyt.box/" class="nav-film" data-box-link><span lang="en-GB">Film</span><span lang="zh-TW">紀錄片</span></a>
+            <a href="https://audreyt.box/" class="nav-film" data-box-link><span lang="en-GB">Film</span><span lang="zh-TW">紀錄片</span> <span aria-hidden="true">&#8599;</span></a>
+            <a href="#dialogue"><span lang="en-GB">Talks</span><span lang="zh-TW">演講</span></a>
+            <a href="#about"><span lang="en-GB">About</span><span lang="zh-TW">關於</span></a>
             <a href="#connect"><span lang="en-GB">Connect</span><span lang="zh-TW">聯絡</span></a>
         </div>
         <div class="nav-controls">
+            <button type="button" class="index-trigger needs-js" aria-haspopup="dialog" aria-controls="site-index" aria-keyshortcuts="Meta+K Control+K" title="Search &amp; site index (&#8984;K)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <span class="sr-only" lang="en-GB">Search and site index</span><span class="sr-only" lang="zh-TW">搜尋與目錄</span>
+            </button>
             <button type="button" id="theme-btn" class="theme-toggle needs-js" aria-label="Switch colour scheme" title="Theme: Auto / Paper / Night">
                 <svg class="icon-auto" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg>
                 <svg class="icon-light" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
@@ -96,67 +102,179 @@
 {{style:orrery}}
 </style>
 
-<!-- ════════ DESKTOP FOLIO RAIL (scroll-spy) ════════ -->
-<aside class="folio-rail needs-js" aria-label="Page index">
+<dialog class="folio-rail" id="site-index" aria-labelledby="index-title">
+    <div class="index-top">
+        <label for="index-query" id="index-title"><span lang="en-GB">Search the site</span><span lang="zh-TW">站內搜尋</span></label>
+        <div class="index-top-end">
+            <kbd class="index-kbd" aria-hidden="true">&#8984;K</kbd>
+            <button type="button" class="search-close"><span aria-hidden="true">&times;</span><span class="sr-only" lang="en-GB">Close</span><span class="sr-only" lang="zh-TW">關閉</span></button>
+        </div>
+    </div>
+    <input id="index-query" type="search" autocomplete="off" autofocus>
+    <p class="index-status" role="status"></p>
     <ol>
-        <li><a href="#top" class="active"><span class="rail-num">00</span><span class="rail-dot"></span><span class="rail-name"><span lang="en-GB">Overview</span><span lang="zh-TW">序</span></span></a></li>
-        <li><a href="#about"><span class="rail-num">01</span><span class="rail-dot"></span><span class="rail-name"><span lang="en-GB">About</span><span lang="zh-TW">關於</span></span></a></li>
-        <li><a href="#dialogue"><span class="rail-num">02</span><span class="rail-dot"></span><span class="rail-name"><span lang="en-GB">Addresses</span><span lang="zh-TW">演講</span></span></a></li>
-        <li><a href="#recognition"><span class="rail-num">03</span><span class="rail-dot"></span><span class="rail-name"><span lang="en-GB">Honours</span><span lang="zh-TW">獲獎</span></span></a></li>
-        <li><a href="#work"><span class="rail-num">04</span><span class="rail-dot"></span><span class="rail-name"><span lang="en-GB">Civic AI</span><span lang="zh-TW">仁工智慧</span></span></a></li>
-        <li><a href="#film"><span class="rail-num">05</span><span class="rail-dot"></span><span class="rail-name"><span lang="en-GB">Film</span><span lang="zh-TW">紀錄片</span></span></a></li>
-        <li><a href="#publications"><span class="rail-num">06</span> <span class="rail-dot"></span> <span class="rail-name"><span lang="en-GB">Published</span><span lang="zh-TW">著作</span></span></a></li>
-        <li><a href="#essays"><span class="rail-num">07</span> <span class="rail-dot"></span> <span class="rail-name"><span lang="en-GB">Essays</span><span lang="zh-TW">文集</span></span></a></li>
-        <li><a href="#poems"><span class="rail-num">08</span> <span class="rail-dot"></span> <span class="rail-name"><span lang="en-GB">Poetry</span><span lang="zh-TW">詩歌</span></span></a></li>
-        <li><a href="#background"><span class="rail-num">09</span> <span class="rail-dot"></span> <span class="rail-name"><span lang="en-GB">Background</span><span lang="zh-TW">背景</span></span></a></li>
-        <li><a href="#connect"><span class="rail-num">10</span> <span class="rail-dot"></span> <span class="rail-name"><span lang="en-GB">Connect</span><span lang="zh-TW">聯絡</span></span></a></li>
+        <li><a href="#top" class="active"><span class="rail-num">00</span><span class="rail-name"><span lang="en-GB">Overview</span><span lang="zh-TW">序</span></span></a></li>
+        <li><a href="#focus"><span class="rail-num rail-num--focus" aria-hidden="true">&#10035;</span><span class="rail-name"><span lang="en-GB">In focus</span><span lang="zh-TW">精選作品</span></span></a></li>
+        <li><a href="#essays"><span class="rail-num">01</span><span class="rail-name"><span lang="en-GB">Essays</span><span lang="zh-TW">文集</span></span></a></li>
+        <li><a href="#poems"><span class="rail-num">02</span><span class="rail-name"><span lang="en-GB">Poetry</span><span lang="zh-TW">詩歌</span></span></a></li>
+        <li><a href="#publications"><span class="rail-num">03</span><span class="rail-name"><span lang="en-GB">Published</span><span lang="zh-TW">著作</span></span></a></li>
+        <li><a href="#work"><span class="rail-num">04</span><span class="rail-name"><span lang="en-GB">Civic AI</span><span lang="zh-TW">仁工智慧</span></span></a></li>
+        <li><a href="#film"><span class="rail-num">05</span><span class="rail-name"><span lang="en-GB">Film</span><span lang="zh-TW">紀錄片</span></span></a></li>
+        <li><a href="#dialogue"><span class="rail-num">06</span><span class="rail-name"><span lang="en-GB">Addresses</span><span lang="zh-TW">演講</span></span></a></li>
+        <li><a href="#about"><span class="rail-num">07</span><span class="rail-name"><span lang="en-GB">About</span><span lang="zh-TW">關於</span></span></a></li>
+        <li><a href="#recognition"><span class="rail-num">08</span><span class="rail-name"><span lang="en-GB">Honours</span><span lang="zh-TW">獲獎</span></span></a></li>
+        <li><a href="#background"><span class="rail-num">09</span><span class="rail-name"><span lang="en-GB">Background</span><span lang="zh-TW">背景</span></span></a></li>
+        <li><a href="#connect"><span class="rail-num">10</span><span class="rail-name"><span lang="en-GB">Connect</span><span lang="zh-TW">聯絡</span></span></a></li>
     </ol>
-</aside>
+    <ul class="index-results" hidden></ul>
+</dialog>
 
-<!-- ════════ MOVEMENT I · PRESENCE ════════ -->
 <header class="hero" id="top">
     <div class="hero-grid">
         <div class="hero-content">
-            <div class="hero-label">
-                <span class="hero-kicker"><span lang="en-GB">Cyber Ambassador</span><span lang="zh-TW">數位治理大使</span></span>
-                <svg class="flag-tw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="Taiwan flag"><title>Taiwan</title><defs><clipPath id="tw-c"><rect width="120" height="80" rx="13"/></clipPath><linearGradient id="tw-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="tw-v" cx="50%" cy="50%" r="70%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".18"/></radialGradient></defs><g clip-path="url(#tw-c)"><rect width="120" height="80" fill="#CF152D"/><rect width="60" height="40" fill="#003F87"/><path id="tw-a" fill="#fff" d="M30 5l4 15-4 15-4-15zM15 20l15 4 15-4-15-4z"/><use href="#tw-a" transform="rotate(30,30,20)"/><use href="#tw-a" transform="rotate(60,30,20)"/><circle cx="30" cy="20" r="8" fill="#fff" stroke="#003F87" stroke-width="1"/><rect width="120" height="80" fill="url(#tw-l)"/><rect width="120" height="80" fill="url(#tw-v)"/><rect x=".5" y=".5" width="119" height="79" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".8"/></g></svg>
-                <span lang="en-GB">Taiwan</span><span lang="zh-TW">中華民國（臺灣）</span>
-            </div>
+            <p class="hero-label"><span lang="en-GB">Taiwan&rsquo;s Cyber Ambassador</span><span lang="zh-TW">中華民國數位治理大使</span></p>
 {{content:HERO}}
+            <div class="hero-actions">
+                <a class="hero-scroll" href="#focus"><span lang="en-GB">Explore the work</span><span lang="zh-TW">探索作品</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+                </a>
+                <a href="#about"><span lang="en-GB">About &amp; roles</span><span lang="zh-TW">簡介與現職</span></a>
+            </div>
         </div>
-
-        <div class="hero-visual">
-            <figure class="hero-portrait-frame">
-                <div class="hero-portrait-picture">
-                    <noscript><img class="hero-portrait" src="assets/at-fallback.jpg"
-                         srcset="assets/at-480.jpg 480w, assets/at-800.jpg 800w, assets/at-1200.jpg 1200w"
-                         sizes="(max-width: 768px) 100vw, 48vw"
-                         alt="Audrey Tang seated and speaking, both hands raised mid-gesture, wearing a blue, black and white pleated outfit, framed by the grey steel beams of a modern building" title="Audrey Tang portrait by Eric Hsu" width="1200" height="741" fetchpriority="high" decoding="async"></noscript>
-                </div>
-                <figcaption class="plate-caption">
-                    <span class="plate-id">PL. 01</span>
-                    <span>Eric Hsu</span>
-                </figcaption>
-            </figure>
-        </div>
-    </div>
-    <div class="hero-foot">
-        <a href="#about" class="hero-scroll"><span lang="en-GB">Enter monograph &darr;</span><span lang="zh-TW">進入主文 &darr;</span></a>
-        <div class="hero-orrery-block">
-            <span class="hero-orrery-cap">
-                <span lang="en-GB">AI in the loop</span>
-                <span lang="zh-TW">AI 進入人類迴圈</span>
-            </span>
-            <div class="orrery orrery--hero" data-orrery="hero" aria-hidden="true">{{svg:orrery-footer}}</div>
-        </div>
+        <figure class="hero-visual">
+            <svg viewBox="0 0 800 672" class="atlas atlas-back" fill="none" stroke="currentColor" aria-hidden="true">
+                <ellipse cx="420" cy="335" rx="294" ry="292" stroke-dasharray="2 6"/>
+                <ellipse cx="419" cy="341" rx="383" ry="127" transform="rotate(-19 419 341)"/>
+                <circle cx="152" cy="221" r="5" fill="currentColor"/>
+                <path d="M141 382v34m-17-17h34M551 46v20m-10-10h20M773 387v18m-9-9h18"/>
+                <g fill="var(--sun)" stroke="none"><circle cx="75" cy="431" r="9"/><circle cx="691" cy="119" r="5"/></g>
+            </svg>
+            <img src="assets/audrey-tide.webp" srcset="assets/audrey-tide-small.webp 800w, assets/audrey-tide.webp 1400w" sizes="(max-width: 740px) 94vw, (max-width: 1350px) 52vw, 700px" alt="Audrey Tang above layers of blue mountains and a vermilion sun" width="1400" height="1176" fetchpriority="high">
+            <svg viewBox="0 0 800 672" class="atlas atlas-front" fill="none" aria-hidden="true">
+                <path d="M50 474C37 599 815 323 799 198" stroke="currentColor"/>
+                <path d="M117 508C332 507 742 320 755 270" stroke="#fff8df" stroke-width="1.2"/>
+                <circle cx="640" cy="355" r="6" fill="#fff8df"/>
+                <path fill="currentColor" d="M105 155q10 1 16 9 3-7 18-11-13 6-17 16-5-8-17-14m64-28q7 0 11 6 6-8 18-7-11 1-18 11-3-7-11-10M81 202q6-2 13 2 6-8 13-8-8 3-12 12-7-5-14-6"/>
+            </svg>
+            <figcaption><a href="#lb-0"><span class="plate-id" aria-hidden="true">PL. 01&ndash;04</span> <span lang="en-GB">&middot; Portraits</span><span lang="zh-TW">&#x30FB;肖像</span></a></figcaption>
+        </figure>
     </div>
 </header>
 
 <main id="main" tabindex="-1">
+<section class="selection" id="focus" aria-labelledby="selected-heading">
+    <div class="selection-head">
+        <h2 id="selected-heading"><span lang="en-GB">In focus</span><span lang="zh-TW">精選作品</span></h2>
+        <a href="#essays"><span lang="en-GB">More writing</span><span lang="zh-TW">更多文章</span> <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="selection-grid">
+        <a href="/good-enough-ancestor">
+            <div><img src="assets/print-ancestor.webp" alt="" width="792" height="465" loading="lazy"></div>
+            <span class="genre"><span lang="en-GB">Senate testimony</span><span lang="zh-TW">參議院證詞</span></span>
+            <h3><span lang="en-GB">A Good Enough Ancestor</span><span lang="zh-TW">夠好的祖先</span></h3>
+            <p lang="en-GB">Who gets to decide what we leave to future generations?</p>
+            <p lang="zh-TW">要留給後代子孫什麼，由誰決定？</p>
+        </a>
+        <a href="#work">
+            <div><img src="assets/print-care.webp" alt="" width="792" height="465" loading="lazy"></div>
+            <span class="genre"><span lang="en-GB">Current research</span><span lang="zh-TW">現階段研究</span></span>
+            <h3><span lang="en-GB">Civic AI &amp; the <span class="nowrap">6-Pack</span> of Care</span><span lang="zh-TW">仁工智慧與關懷六力</span></h3>
+            <p lang="en-GB">What do the people closest to pain notice that we&rsquo;re missing?</p>
+            <p lang="zh-TW">離痛苦最近的人，看見了什麼我們沒看見的事？</p>
+        </a>
+        <a href="/rewilding-the-web">
+            <div><img src="assets/print-rewilding.webp" alt="" width="792" height="465" loading="lazy"></div>
+            <span class="genre"><span lang="en-GB">Poetry &amp; recital</span><span lang="zh-TW">詩歌與朗誦</span></span>
+            <h3><span lang="en-GB">Rewilding the Web</span><span lang="zh-TW">野化網路</span></h3>
+            <p lang="en-GB">How can the return of wolves change the course of a river?</p>
+            <p lang="zh-TW">狼群回來，河流為什麼就改了道？</p>
+        </a>
+    </div>
+</section>
 
-<!-- ════════ BIO & PLATE 02 ════════ -->
+<section class="band-warm" id="essays">
+    <div class="section reveal">
+{{content:ESSAYS}}
+    </div>
+</section>
+
+<section class="section reveal" id="poems">
+{{content:POEMS}}
+</section>
+
+<div class="divider-arc">{{svg:divider-arc}}</div>
+
+<section class="section reveal" id="publications">
+{{content:PUBLICATIONS}}
+</section>
+
+<aside class="pullquote reveal" data-motes="geo">
+    <div class="people-arc">{{svg:people-arc}}</div>
+    <div class="pullquote-inner">
+{{content:PULLQUOTE}}
+    </div>
+</aside>
+
+<section class="section reveal" id="work">
+<div class="thesis">
+    <div class="orrery orrery--hero" data-orrery="hero" aria-hidden="true">{{svg:orrery-footer}}</div>
+    <p>{{content:THESIS}}</p>
+</div>
+{{content:CIVIC_AI}}
+</section>
+
+<section class="dark-chamber" id="film">
+    <div class="chamber-prelude reveal">
+        <div class="chamber-prelude-inner">
+            <figure class="plate plate--2 chamber-plate">
+                <a href="#lb-2" class="plate-link">
+                    <div class="plate-media">
+                        <noscript><img src="assets/kaii-chiang.jpg" srcset="assets/kaii-chiang-400.jpg 400w, assets/kaii-chiang.jpg 800w" sizes="(max-width: 768px) 100vw, 480px" alt="Audrey Tang in round glasses and a patchwork hat, one hand raised over their left eye, lit by moody studio light" width="800" height="600" loading="lazy"></noscript>
+                    </div>
+                </a>
+                <figcaption class="plate-caption">
+                    <span class="plate-id">PL. 03</span>
+                    <span>Kaii Chiang &middot; CC BY-NC-SA 4.0</span>
+                </figcaption>
+            </figure>
+            <div class="chamber-note">
+                <div class="chamber-kicker"><span lang="en-GB">Interlude &middot; Portrait Study</span><span lang="zh-TW">間奏・肖像紀實</span></div>
+                <p lang="en-GB">From the public square to the screening room: holding space for what outlasts a single term, a single platform, or a single voice.</p>
+                <p lang="zh-TW">從公共廣場走進放映廳：為比單一任期、單一平臺或單一聲音更長久的事物，留下一席空間。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="film" data-motes="beam">
+        <div class="film-inner">
+            <div class="film-head reveal">
+{{content:FILM_HEADER}}
+            </div>
+            <a class="film-door reveal" href="https://audreyt.box/" data-box-link>
+                <span class="film-screen">
+                    <span class="film-glow" aria-hidden="true"></span>
+                    <noscript><img src="assets/GEA-poster.jpg" alt="" width="900" height="422" loading="lazy" decoding="async"></noscript>
+                    <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17a.6.6 0 0 0 .9.5l14-8.5a.6.6 0 0 0 0-1L6.9 3a.6.6 0 0 0-.9.5z"/></svg></span>
+                </span>
+                <span class="film-cta">
+                    <span class="film-cta-k"><span lang="en-GB">Enter the screening room</span><span lang="zh-TW">進入放映廳</span></span>
+                    <span class="film-cta-m"><span lang="en-GB">21 min documentary &middot; seven lines in their own voices</span><span lang="zh-TW">21 分鐘紀錄片・七句話，原聲重現</span></span>
+                </span>
+            </a>
+            <div class="film-meta reveal">
+{{content:FILM_QUOTES}}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section reveal" id="dialogue">
+{{content:DIALOGUE}}
+</section>
+
 <section class="bio" id="about">
     <div class="section">
+        <div class="credentials">{{content:CREDENTIALS}}</div>
         <div class="bio-grid reveal">
 {{content:BIO}}
             <figure class="plate plate--1 bio-plate">
@@ -174,28 +292,10 @@
     </div>
 </section>
 
-<!-- ════════ SPOTLIGHT ADDRESSES ════════ -->
-<section class="section reveal" id="dialogue">
-{{content:DIALOGUE}}
-</section>
-
-<!-- ════════ MOVEMENT II · RESONANCE ════════ -->
-<div class="divider-arc">{{svg:divider-arc}}</div>
-
-<!-- ════════ RECOGNITION ════════ -->
 <section class="section reveal" id="recognition">
 {{content:RECOGNITION}}
 </section>
 
-<!-- ════════ GEOTHERMAL PULLQUOTE (ALWAYS DARK) ════════ -->
-<aside class="pullquote reveal" data-motes="geo">
-    <div class="people-arc">{{svg:people-arc}}</div>
-    <div class="pullquote-inner">
-{{content:PULLQUOTE}}
-    </div>
-</aside>
-
-<!-- ════════ FEATURED IN (ALWAYS DARK) ════════ -->
 <section class="featured-in reveal" aria-label="Featured in" data-motes="air">
     <div class="featured-inner">
         <span class="featured-label" lang="en-GB">Featured in</span>
@@ -230,74 +330,6 @@
     </div>
 </section>
 
-<!-- ════════ MOVEMENT III · PRACTICE & THRESHOLD ════════ -->
-<section class="section reveal" id="work">
-{{content:CIVIC_AI}}
-</section>
-
-<!-- ════════ DARK CHAMBER: PORTRAIT STUDY & SCREENING ROOM (ALWAYS DARK) ════════ -->
-<section class="dark-chamber" id="film">
-    <div class="chamber-prelude reveal">
-        <div class="chamber-prelude-inner">
-            <figure class="plate plate--2 chamber-plate">
-                <a href="#lb-2" class="plate-link">
-                    <div class="plate-media">
-                        <noscript><img src="assets/kaii-chiang.jpg" srcset="assets/kaii-chiang-400.jpg 400w, assets/kaii-chiang.jpg 800w" sizes="(max-width: 768px) 100vw, 480px" alt="Audrey Tang in round glasses and a patchwork hat, one hand raised over their left eye, lit by moody studio light" width="800" height="600" loading="lazy"></noscript>
-                    </div>
-                </a>
-                <figcaption class="plate-caption">
-                    <span class="plate-id">PL. 03</span>
-                    <span>Kaii Chiang &middot; CC BY-NC-SA 4.0</span>
-                </figcaption>
-            </figure>
-            <div class="chamber-note">
-                <div class="chamber-kicker"><span lang="en-GB">Portrait Study &middot; PL. 03</span><span lang="zh-TW">肖像紀實・PL. 03</span></div>
-                <p lang="en-GB">From the public square to the screening room: holding space for what outlasts a single term, a single platform, or a single voice.</p>
-                <p lang="zh-TW">從公共廣場走進放映廳：為比單一任期、單一平臺或單一聲音更長久的事物，留下一席空間。</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="film" data-motes="beam">
-        <div class="film-inner">
-            <div class="film-head reveal">
-{{content:FILM_HEADER}}
-            </div>
-            <a class="film-door reveal" href="https://audreyt.box/" data-box-link>
-                <span class="film-screen">
-                    <span class="film-glow" aria-hidden="true"></span>
-                    <noscript><img src="assets/GEA-poster.jpg" alt="" width="900" height="422" loading="lazy" decoding="async"></noscript>
-                    <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17a.6.6 0 0 0 .9.5l14-8.5a.6.6 0 0 0 0-1L6.9 3a.6.6 0 0 0-.9.5z"/></svg></span>
-                </span>
-                <span class="film-cta">
-                    <span class="film-cta-k"><span lang="en-GB">Enter the screening room</span><span lang="zh-TW">進入放映廳</span></span>
-                    <span class="film-cta-m"><span lang="en-GB">21 min documentary &middot; seven lines in their own voices</span><span lang="zh-TW">21 分鐘紀錄片・七句話，原聲重現</span></span>
-                </span>
-            </a>
-            <div class="film-meta reveal">
-{{content:FILM_QUOTES}}
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ════════ MOVEMENT IV · THE RECORD ════════ -->
-<section class="section reveal" id="publications">
-{{content:PUBLICATIONS}}
-</section>
-
-<section class="band-warm" id="essays">
-    <div class="section reveal">
-{{content:ESSAYS}}
-    </div>
-</section>
-
-<section class="section reveal" id="poems">
-{{content:POEMS}}
-</section>
-
-<div class="divider-arc">{{svg:divider-arc}}</div>
-
 <section class="section reveal" id="background">
 {{content:BACKGROUND}}
 </section>
@@ -324,27 +356,41 @@
 </section>
 
 <!-- ════════ PORTRAIT LIGHTBOXES ════════ -->
+<div class="lightbox" id="lb-0" role="dialog" aria-label="Photo: Eric Hsu">
+    <a href="#top" class="lb-backdrop" tabindex="-1" aria-hidden="true"></a>
+    <a href="#top" class="lb-close" aria-label="Close">&times;</a>
+    <figure>
+        <img class="hero-portrait" src="assets/at-fallback.webp" loading="lazy" decoding="async" alt="Audrey Tang seated and speaking, both hands raised mid-gesture, wearing a blue, black and white pleated outfit, framed by the grey steel beams of a modern building">
+        <figcaption>PL. 01 &middot; Eric Hsu</figcaption>
+    </figure>
+    <a href="#lb-1" class="lb-next" aria-label="Next portrait">&rarr;</a>
+</div>
 <div class="lightbox" id="lb-1" role="dialog" aria-label="Photo: Revista Poder">
+    <a href="#lb-0" class="lb-prev" aria-label="Previous portrait">&larr;</a>
+    <a href="#lb-2" class="lb-next" aria-label="Next portrait">&rarr;</a>
     <a href="#about" class="lb-backdrop" tabindex="-1" aria-hidden="true"></a>
     <a href="#about" class="lb-close" aria-label="Close">&times;</a>
     <figure>
-        <img src="assets/au-ey.jpg" alt="Audrey Tang in a dark blazer standing by a wood-framed window, greenery visible outside, with a calm gentle expression">
+        <img src="assets/au-ey.webp" loading="lazy" decoding="async" alt="Audrey Tang in a dark blazer standing by a wood-framed window, greenery visible outside, with a calm gentle expression">
         <figcaption>PL. 02 &middot; Revista Poder &middot; CC0</figcaption>
     </figure>
 </div>
 <div class="lightbox" id="lb-2" role="dialog" aria-label="Photo: Kaii Chiang">
+    <a href="#lb-1" class="lb-prev" aria-label="Previous portrait">&larr;</a>
+    <a href="#lb-3" class="lb-next" aria-label="Next portrait">&rarr;</a>
     <a href="#film" class="lb-backdrop" tabindex="-1" aria-hidden="true"></a>
     <a href="#film" class="lb-close" aria-label="Close">&times;</a>
     <figure>
-        <img src="assets/kaii-chiang.jpg" alt="Audrey Tang in round glasses and a patchwork hat, one hand raised over their left eye, lit by moody studio light">
+        <img src="assets/kaii-chiang.webp" loading="lazy" decoding="async" alt="Audrey Tang in round glasses and a patchwork hat, one hand raised over their left eye, lit by moody studio light">
         <figcaption>PL. 03 &middot; Kaii Chiang &middot; CC BY-NC-SA 4.0</figcaption>
     </figure>
 </div>
 <div class="lightbox" id="lb-3" role="dialog" aria-label="Photo: Camille McOuat">
+    <a href="#lb-2" class="lb-prev" aria-label="Previous portrait">&larr;</a>
     <a href="#connect" class="lb-backdrop" tabindex="-1" aria-hidden="true"></a>
     <a href="#connect" class="lb-close" aria-label="Close">&times;</a>
     <figure>
-        <img src="assets/au.jpg" alt="Audrey Tang gazing upward, wearing rimless glasses and a dark striped blazer, in a close-up portrait with soft lighting">
+        <img src="assets/au.webp" loading="lazy" decoding="async" alt="Audrey Tang gazing upward, wearing rimless glasses and a dark striped blazer, in a close-up portrait with soft lighting">
         <figcaption>PL. 04 &middot; Camille McOuat &middot; CC BY 4.0</figcaption>
     </figure>
 </div>
@@ -357,7 +403,9 @@
     <div class="footer-inner">
         <div class="footer-name">Audrey Tang &middot; <span class="cjk" lang="zh-TW">唐鳳</span></div>
 {{content:FOOTER}}
+        <p class="footer-colophon"><span lang="en-GB">Cover print adapted from a portrait by Camille McOuat</span><span lang="zh-TW">封面版畫改作自 Camille McOuat 攝影作品</span> · <a href="assets/au.jpg">CC BY 4.0</a></p>
         <p class="footer-colophon"><span lang="en-GB">Self-hosted typography &middot; Zero third-party scripts &middot; Strict CSP</span><span lang="zh-TW">全站字型自託管・零第三方追蹤・嚴格內容安全政策</span></p>
+        <p class="footer-colophon footer-top"><a href="#top"><span lang="en-GB">Back to top &uarr;</span><span lang="zh-TW">回到頁首 &uarr;</span></a></p>
     </div>
 </footer>
 

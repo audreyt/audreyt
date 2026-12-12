@@ -25,7 +25,7 @@ Audrey Tang is a civic hacker, co-author of [*Plurality: The Future of Collabora
 
 Taiwan's cyber ambassador, first digital minister and the world's first nonbinary cabinet minister, Tang was awarded the 2025 [Right Livelihood Award](https://rightlivelihood.org/the-change-makers/find-a-laureate/audrey-tang/) for “advancing the social use of digital technology to empower citizens, renew democracy and heal divides.”
 
-A child prodigy who practiced Taoism to manage a congenital heart condition, Tang opted for homeschooling and entrepreneurship at 14. A decade later, Tang was a leader in the free and open-source software communities, revitalising the Haskell and Perl languages.
+A child prodigy who practised Taoism to manage a congenital heart condition, Tang opted for homeschooling and entrepreneurship at 14. A decade later, Tang was a leader in the free and open-source software communities, revitalising the Haskell and Perl languages.
 
 ## Roles
 
@@ -48,7 +48,7 @@ A child prodigy who practiced Taoism to manage a congenital heart condition, Tan
 ---
 
 <!-- section:DIALOGUE -->
-## Spotlight Addresses: We the People Are Truly the Superintelligence
+## Spotlight Addresses: Addresses & Conversations
 
 [We the People Are Truly the Superintelligence](https://www.youtube.com/watch?v=fqvdaHWH7a0&t=5s) — Keynote and Fireside with Hala Hanna · Solve at MIT · May 2026
 Superintelligence is not built in a data centre; it is already in the room. On wildfire versus campfire platforms, turning data oil back into living soil, and the local Kami path to Civic AI.
@@ -114,9 +114,9 @@ These agents are modelled on **local Kami**: guardian spirits bound to a specifi
 
 #### Case Study · Taiwan, 2024: Deliberative Poll on Deepfake Regulation
 
-AI-generated scam ads impersonating Jensen Huang were costing Taiwanese citizens millions of dollars. 200,000 text messages went out to randomly selected numbers across Taiwan, asking one question: what should be done? From those who responded, 447 were chosen by lottery to mirror the country’s demographics. They deliberated in 44 virtual rooms. A [Trustworthy AI Dialogue Engine](https://taide.tw/en) synthesised their proposals the same day.
+AI-generated scam ads impersonating Nvidia CEO Jensen Huang were costing Taiwanese citizens millions of dollars. 200,000 text messages went out to randomly selected numbers across Taiwan, asking one question: what should be done? From those who responded, 447 were chosen by lottery to mirror the country’s demographics. They deliberated in 44 virtual rooms. A [Trustworthy AI Dialogue Engine](https://taide.tw/en) synthesised their proposals the same day.
 
-Three measures emerged — label unsigned ads as probable scams; hold platforms liable for losses from unsolicited deepfakes; slow down non-compliant services until they comply — actor-and-behavior regulation, not content moderation. 85% of the assembly agreed. The law passed with multiparty support. By mid-2026, impersonation ads on Taiwanese social media had fallen 98% from their 2024 peak.
+Three measures emerged — label unsigned ads as probable scams; hold platforms liable for losses from unsolicited deepfakes; slow down non-compliant services until they comply — actor-and-behaviour regulation, not content moderation. 85% of the assembly agreed. The law passed with multiparty support. By mid-2026, impersonation ads on Taiwanese social media had fallen 98% from their 2024 peak.
 
 Read the full framework at civic.ai →
 
@@ -139,7 +139,7 @@ Oscar and Emmy-winning director Cynthia Wade's documentary on democracy, mortali
 ## Essays & Testimonies: The Long Read
 
 [**AI and Democracy: The Right to Resist Optimization**](https://humanistreview.ai/issue-1/tang-ai-democracy-optimization/) — The Humanist Review · Issue 01 · July 2026
-The real danger of AI isn’t that machines imitate humans, but that humans adapt to machines. On agentic proxies, the feed, truth after photography, and the defense of unoptimized life.
+The real danger of AI isn’t that machines imitate humans, but that humans adapt to machines. On agentic proxies, the feed, truth after photography, and the defence of unoptimised life.
 
 [Collaborative Immune System](/collaborative-immune-system) — LDP Headquarters · Tokyo · December 2025
 How citizen collaboration and precision legislation build a digital immune system against deepfakes and AI scams. In a democracy, the strongest anti-fraud technology is not a filter — it is legitimacy.
@@ -156,13 +156,13 @@ A retrospective from 2040 on how we waged peace and won. Not the story of how we
 ## Poetry & Recitals: Bilingual Poems
 
 [Ours](/ours) — 2026
-A bilingual recital poem: I tend the listening that crosses divides — data as soil, not oil; the future grows where we keep tending it together.
+I tend the listening that crosses divides — data as soil, not oil; the future grows where we keep tending it together.
 
 [Pass Pulled, Convene the Ensemble](/ai-pass) — 2026
-A bilingual poem adapted from the Business Weekly interview: after Fable 5 was pulled, model councils, different minds, and SiliconMind's data soil.
+Adapted from a Business Weekly interview: after Fable 5 was pulled, model councils, different minds, and SiliconMind’s data soil.
 
 [Rewilding the Web](/rewilding-the-web) — 2026
-A bilingual poem on network ecology and rewilding: the migration from Bluesky to W, redoubts, paths, and the wolves that rearrange the rivers.
+Network ecology and rewilding: the migration from Bluesky to W, redoubts, paths, and the wolves that rearrange the rivers.
 
 ---
 
@@ -189,11 +189,11 @@ A bilingual poem on network ecology and rewilding: the migration from Bluesky to
 <!-- section:BACKGROUND -->
 ## Background: From Open Source to Open Government
 
-Tang is a driving force behind the creation of **g0v** (gov-zero), one of the largest civic technology communities in East Asia, and played a pivotal role in the **2014 Sunflower Movement**, facilitating digital consensus-building during the occupation of Taiwan's Legislature. By bringing live streaming and civic tech into the movement, Tang proved that radical transparency could transform governance from the bottom up.
+Tang made foundational contributions to open-source software — initiating over 100 projects on CPAN, leading the first working implementation of Perl 6 (now Raku) in Haskell, and creating EtherCalc with Dan Bricklin, the inventor of the electronic spreadsheet. Tang also served as a computational linguistics consultant to Apple (2010–2016), developing software used in Siri.
 
-As minister without portfolio responsible for Taiwan's digital affairs, Tang implemented radical transparency and participatory democracy platforms, including **Join.gov.tw** with millions of users. Tang's tenure saw public trust in Taiwan's government rise from single digits to over 70 percent, driven by innovations such as the real-time **Mask Map** and **1922 SMS** during COVID-19 and pioneering **prebunking** defenses against cyber interference in national elections. Tang took on the cyber ambassador role in 2024; the platforms, the methodology, and the legislation outlasted the tenure, which is what “complete the work and step back” was designed to mean in practice.
+From open source, Tang became a driving force behind **g0v** (gov-zero), one of the largest civic technology communities in East Asia, and played a pivotal role in the **2014 Sunflower Movement**, facilitating digital consensus-building during the occupation of Taiwan's Legislature. By bringing live streaming and civic tech into the movement, Tang proved that radical transparency could transform governance from the bottom up.
 
-Before government, Tang made foundational contributions to open-source software — initiating over 100 projects on CPAN, leading the first working implementation of Perl 6 (now Raku) in Haskell, and creating EtherCalc with Dan Bricklin, the inventor of the electronic spreadsheet. Tang also served as a computational linguistics consultant to Apple (2010–2016), developing software used in Siri.
+As minister without portfolio responsible for Taiwan's digital affairs, Tang implemented radical transparency and participatory democracy platforms, including **Join.gov.tw** with millions of users. Tang's tenure saw public trust in Taiwan's government rise from single digits to over 70 percent, driven by innovations such as the real-time **Mask Map** and **1922 SMS** during COVID-19 and pioneering **prebunking** defences against cyber interference in national elections. Tang took on the cyber ambassador role in 2024; the platforms, the methodology, and the legislation outlasted the tenure, which is what “complete the work and step back” was designed to mean in practice.
 
 Currently, Tang is developing **techno-communitarianism** — a synthesis of the Plurality framework with Glen Weyl, and Patrick Deneen’s communitarian critique of liberalism — as a theory of Civic AI that fosters rather than atomises community.
 

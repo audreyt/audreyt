@@ -13,8 +13,8 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:locale:alternate" content="en_GB">
-<meta name="theme-color" content="#0f1923" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101928" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f9f7ef" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -25,93 +25,132 @@
 <style>
 /* essay:base */
 /* ── essay.css ──────────────────────────────────────────────────────────
- * Shared baseline for stand-alone essay pages
+ * Shared baseline for stand-alone Broadsheet essays and poetry readers
  * (transparent-horse.html, collaborative-immune-system.html,
- *  good-enough-ancestor.html, and any future essay).
+ *  good-enough-ancestor.html, ai-pass.html, ours.html,
+ *  rewilding-the-web.html, and any future Broadsheet reader).
  *
- * Inlined into each essay's <style> block by pre-commit.ts on commit,
- * between the "essay:base" and "/essay:base" sentinel comments.
+ * Inlined into each essay's <style> block by pre-commit.ts on commit
+ * (and by tools/build-poetry.ts for poetry readers), between the
+ * "essay:base" and "/essay:base" sentinel comments.
  * Do not hand-edit the inlined copy in each essay; edit this file,
- * then `bun pre-commit.ts --force` (or just commit) to re-inline.
+ * then run `bun run build:poetry` and sync essay:base.
  *
  * Per-essay specifics stay inline AFTER the closing sentinel:
- * lang-toggle mechanics + UI (2-lang checkbox vs 3-lang radio),
- * CJK & ja overrides, hero decorations (year, emblem, crystal),
- * chapter/interlude/closing padding tweaks, print hide list.
+ * lang-toggle mechanics (2-lang checkbox vs 3-lang radio),
+ * per-page CJK / ja overrides, hero decorations (year, emblem, crystal,
+ * soil veins), chapter illustrations, print hide list.
  * ──────────────────────────────────────────────────────────────────── */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
+@font-face {
+    font-family: 'Outfit';
+    src: url('/fonts/outfit.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Monaspace Argon';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/monaspace-argon-400.woff2') format('woff2');
+}
+
 :root {
-    --ink: #0f1923;
-    --paper: #faf8f5;
-    --warm: #f4f1ec;
-    --surface: #fff;
-    --heading: #0f1923;
-    --gold: #7d6430;
-    --gold-light: #c9a961;
-    --teal: #2a7f8a;
-    --slate: #5a6577;
-    --text: #2c3e50;
-    --muted: #5f6a7d;
-    --border: #e0ddd7;
+    color-scheme: light dark;
+    scroll-padding-top: 84px;
+    --ink: #0b1425;
+    --ink-soft: #132039;
+    --seal: #c23a1c;
+    --sun: #f7532b;
+    --paper: light-dark(#f9f7ef, #101928);
+    --warm: light-dark(#f1ede1, #162235);
+    --surface: light-dark(#ffffff, #1b2940);
+    --heading: light-dark(#0b1425, #f5efe2);
+    --text: light-dark(#22313f, #d3d7df);
+    --muted: light-dark(#525f6d, #98a4b5);
+    --slate: light-dark(#394751, #bdc8d2);
+    --border: light-dark(#dcd7c9, rgba(245, 239, 226, 0.14));
+    --cobalt: light-dark(#184b90, #8cbfff);
+    --teal: var(--cobalt);
+    --gold-light: #ffa380;
+    --gold: light-dark(#b0361b, #ff9874);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --serif: 'Spectral', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-    --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --sans: 'Outfit', 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'Monaspace Argon', ui-monospace, 'SF Mono', Menlo, monospace;
     --serif-cjk: 'Iansui', 'PingFang TC', 'Songti TC', Georgia, serif;
     --cjk: 'Iansui', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
     --cursive: 'Kaiti TC', 'DFKai-SB', 'BiauKai', 'STKaiti', cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --paper: #111820;
-        --warm: #161e28;
-        --surface: #1c2535;
-        --heading: #e8e4dc;
-        --text: #b8b4ac;
-        --muted: #8a96a8;
-        --border: rgba(255,255,255,0.1);
-        --gold: #c9a961;
-        --teal: #4bc3d4;
-    }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root.theming body,
+:root.theming header,
+:root.theming section,
+:root.theming aside,
+:root.theming footer {
+    transition: background-color 0.32s ease, color 0.32s ease, border-color 0.32s ease;
 }
 
 html { scroll-behavior: smooth; }
+html:not(.js) .needs-js { display: none !important; }
 
 body {
     font-family: var(--serif);
     color: var(--text);
     background: var(--paper);
-    line-height: 1.7;
+    line-height: 1.72;
     font-weight: 400;
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+    background: color-mix(in srgb, var(--cobalt) 18%, transparent);
+    color: var(--heading);
+}
+
 /* ── CJK TYPESETTING (zh-TW / ja modes) ──
    Hanging punctuation, trimmed fullwidth openers, and justified
-   inter-ideograph long prose. zh is active when #lang-zh is checked
-   (explicit-toggle pages) OR when a #lang-en input exists unchecked with
-   no #lang-zh input (zh-default two-lang pages on audreyt.org) — so this
-   one file serves both repos. Selectors are inert on pages without the
-   matching lang input; every declaration is a progressive enhancement. */
+   inter-ideograph long prose (ragged-right preserved for poetry readers). */
 html:has(#lang-zh:checked),
 html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)),
 html:has(#lang-ja:checked) { hanging-punctuation: first allow-end last; }
 html:has(#lang-zh:checked) body,
 html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) body,
 html:has(#lang-ja:checked) body { text-spacing-trim: trim-start; }
-html:has(#lang-zh:checked) .chapter-body,
-html:has(#lang-zh:checked) .hero-lede,
-html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) .chapter-body,
-html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) .hero-lede { text-align: justify; text-justify: inter-ideograph; line-break: strict; letter-spacing: 0.03em; }
-html:has(#lang-ja:checked) .chapter-body,
-html:has(#lang-ja:checked) .hero-lede { text-align: justify; text-justify: inter-ideograph; line-break: strict; letter-spacing: 0.02em; }
+html:has(#lang-zh:checked) body:not(.reader-poetry) .chapter-body,
+html:has(#lang-zh:checked) body:not(.reader-poetry) .hero-lede,
+html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) body:not(.reader-poetry) .chapter-body,
+html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) body:not(.reader-poetry) .hero-lede { text-align: justify; text-justify: inter-ideograph; line-break: strict; letter-spacing: 0.03em; }
+html:has(#lang-ja:checked) body:not(.reader-poetry) .chapter-body,
+html:has(#lang-ja:checked) body:not(.reader-poetry) .hero-lede { text-align: justify; text-justify: inter-ideograph; line-break: strict; letter-spacing: 0.02em; }
+html:has(#lang-zh:checked) .reader-poetry .chapter-body,
+html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) .reader-poetry .chapter-body { line-break: strict; letter-spacing: 0.03em; }
+html:not(:has(#lang-en:checked)) body.reader-poetry {
+    --serif: 'Spectral', 'Iansui', 'Songti TC', Georgia, serif;
+}
 
-a { color: var(--teal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: color 0.2s; }
-a:hover { color: var(--gold); }
+a {
+    color: var(--cobalt);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+a:hover { color: var(--gold); text-decoration-color: currentColor; }
 
-:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+
+.nowrap { white-space: nowrap; }
 
 @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -121,7 +160,7 @@ a:hover { color: var(--gold); }
 .reveal {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
 }
 .reveal.visible {
     opacity: 1;
@@ -134,53 +173,521 @@ a:hover { color: var(--gold); }
     .divider-mark { animation: divider-orbit 36s linear infinite; }
 }
 
-/* ── SITE HEADER (links back to homepage, matching pi.audreyt.org / audreyt.box) ── */
+/* ── SITE HEADER (sticky masthead bar matching audreyt.org homepage) ── */
 header.site {
-    max-width: 860px;
+    position: sticky;
+    top: 0;
+    z-index: 600;
+    width: 100%;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+header.site .site-inner {
+    width: min(88%, 1280px);
+    min-height: 68px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 48px 6px;
-    opacity: 0;
-    animation: fadeUp 0.6s ease 0.2s forwards;
+    gap: 16px;
 }
-.name {
+header.site .name {
+    display: inline-flex;
+    align-items: center;
     font-family: var(--serif);
-    font-size: 1.02rem;
+    font-size: 1.24rem;
     font-weight: 600;
     color: var(--heading);
     text-decoration: none;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.025em;
     white-space: nowrap;
 }
-.name:hover { color: var(--gold); text-decoration: none; }
-.name .cjk {
-    font-family: var(--cjk);
-    font-size: 0.72em;
-    font-weight: 500;
-    opacity: 0.82;
-    margin-left: 4px;
+header.site .name::before {
+    content: '\2190';
+    margin-right: 11px;
+    color: var(--gold);
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    transition: transform 0.2s var(--ease);
 }
-.crumbs {
-    font-family: var(--sans);
-    font-size: 0.66rem;
+header.site .name:hover { color: var(--gold); text-decoration: none; }
+header.site .name:hover::before { transform: translateX(-3px); }
+header.site .name .cjk {
+    margin-left: 10px;
+    padding: 3px 2px;
+    writing-mode: vertical-rl;
+    font-family: var(--cjk);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: 0.07em;
+    background: var(--seal);
+    color: #fff;
+}
+header.site .crumbs {
+    font-family: var(--mono);
+    font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
     display: flex;
-    gap: 0.9rem;
+    gap: 0.85rem;
     align-items: center;
     white-space: nowrap;
+    margin-right: auto;
+    margin-left: 20px;
+    padding-left: 20px;
+    border-left: 1px solid var(--border);
 }
-.crumbs .cjk-tag { font-family: var(--cjk); letter-spacing: 0.05em; }
+header.site .crumbs .cjk-tag {
+    color: var(--gold);
+    letter-spacing: 0.08em;
+}
+html:has(#lang-zh:checked) header.site .crumbs,
+html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) header.site .crumbs {
+    font-family: var(--cjk);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+}
+header.site .site-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+header.site .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 0;
+    color: var(--heading);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+header.site .theme-toggle:hover { color: var(--gold); }
+header.site .theme-toggle svg { width: 19px; height: 19px; display: none; }
+header.site .theme-toggle[data-mode="auto"] .icon-auto,
+header.site .theme-toggle[data-mode="light"] .icon-light,
+header.site .theme-toggle[data-mode="dark"] .icon-dark { display: block; }
+
+/* ── SCREEN OVERRIDES (unified illustrated-index grammar) ── */
+@media screen {
+    body header.site .lang-toggle,
+    body header.site .lang-toggle.scrolled {
+        position: static;
+        top: auto;
+        right: auto;
+        z-index: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        min-height: 40px;
+        padding: 0 10px;
+        background: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        border: 1px solid transparent;
+        border-radius: 0;
+        color: var(--heading);
+        font-family: var(--sans);
+        font-size: 0.92rem;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        line-height: 1;
+        cursor: pointer;
+        user-select: none;
+        transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    body header.site .lang-toggle:hover,
+    body header.site .lang-toggle.scrolled:hover {
+        color: var(--gold);
+        border-color: var(--border);
+    }
+    body header.site .lang-toggle [lang="zh-TW"] {
+        font-family: var(--cjk);
+        font-weight: 600;
+    }
+    body header.site .lang-toggle:has(.lang-btn) {
+        padding: 2px;
+        border-color: var(--border);
+        background: color-mix(in srgb, var(--surface) 70%, transparent);
+    }
+    body header.site .lang-toggle .lang-btn {
+        padding: 7px 10px;
+        border-radius: 0;
+        font-family: var(--sans);
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--muted);
+        background: transparent;
+        transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    body header.site .lang-toggle .lang-btn:hover {
+        color: var(--heading);
+    }
+    html:has(#lang-en:checked) body header.site .lang-toggle [for="lang-en"],
+    html:has(#lang-zh:checked) body header.site .lang-toggle [for="lang-zh"],
+    html:has(#lang-ja:checked) body header.site .lang-toggle [for="lang-ja"] {
+        background: var(--warm);
+        color: var(--gold);
+        font-weight: 600;
+    }
+
+    /* ── HERO (always-dark chamber + horizon print) ── */
+    header.hero {
+        min-height: min(calc(100svh - 68px), 840px);
+        background: var(--ink) url('/assets/print-horizon.webp') center bottom / 100% clamp(110px, 11vw, 175px) no-repeat;
+    }
+    header.hero::before {
+        background:
+            radial-gradient(ellipse at 25% 38%, rgba(255, 163, 128, 0.07), transparent 55%),
+            radial-gradient(ellipse at 75% 62%, rgba(140, 191, 255, 0.04), transparent 50%);
+    }
+    header.hero .hero-year {
+        top: clamp(20px, 4.5vh, 52px);
+        bottom: auto;
+        right: clamp(14px, 3vw, 44px);
+        font-size: clamp(6.5rem, 14vw, 14rem);
+        color: color-mix(in srgb, var(--gold-light) 7%, transparent);
+        line-height: 0.88;
+    }
+    header.hero .hero-crystal,
+    header.hero .hero-emblem {
+        top: 42%;
+    }
+    header.hero .hero-content {
+        max-width: 900px;
+        padding: clamp(44px, 5vw, 72px) 6% clamp(132px, 12.5vw, 196px);
+    }
+    header.hero :is(.hero-label, h1, .hero-subtitle, .hero-lede, .scroll-cue) {
+        opacity: 1;
+        animation: none;
+        text-wrap: balance;
+    }
+    header.hero .hero-label {
+        font-family: var(--mono);
+        font-size: clamp(0.68rem, 0.88vw, 0.78rem);
+        letter-spacing: 0.16em;
+        margin-bottom: 18px;
+        line-height: 1.6;
+        color: var(--gold-light);
+    }
+    html:has(#lang-zh:checked) header.hero .hero-label,
+    html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) header.hero .hero-label {
+        font-family: var(--cjk);
+        font-size: 0.88rem;
+        letter-spacing: 0.08em;
+        text-transform: none;
+    }
+    header.hero h1 {
+        font-size: clamp(2.6rem, 6.2vw, 5rem);
+        letter-spacing: -0.025em;
+        line-height: 1.04;
+        margin-bottom: 14px;
+    }
+    html:has(#lang-zh:checked) header.hero h1,
+    html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) header.hero h1 {
+        font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+        letter-spacing: 0.03em;
+        line-height: 1.15;
+    }
+    header.hero .hero-subtitle {
+        font-size: clamp(1.08rem, 2vw, 1.45rem);
+        color: rgba(245, 239, 226, 0.78);
+        margin-bottom: 24px;
+    }
+    header.hero .hero-subtitle:has(+ h1) {
+        margin-bottom: 10px;
+    }
+    header.hero .hero-lede {
+        font-size: clamp(1rem, 1.35vw, 1.12rem);
+        line-height: 1.74;
+        color: rgba(245, 239, 226, 0.88);
+        max-width: 640px;
+        text-wrap: pretty;
+    }
+    header.hero .hero-lede p { margin-bottom: 0.95em; }
+    header.hero .hero-lede p:last-child { margin-bottom: 0; }
+    .reader-poetry header.hero .hero-lede {
+        text-align: center;
+        max-width: 560px;
+    }
+    header.hero .scroll-cue {
+        font-family: var(--mono);
+        color: #f5efe2;
+        bottom: 18px;
+        text-shadow: 0 1px 4px var(--ink);
+    }
+    header.hero .scroll-cue::after {
+        height: 28px;
+        background: rgba(245, 239, 226, 0.82);
+    }
+
+    /* ── BODY PROSE & POETRY RHYTHM ── */
+    .chapter .chapter-body p {
+        font-size: clamp(1.06rem, 1.35vw, 1.18rem);
+        line-height: 1.8;
+        text-wrap: pretty;
+    }
+    .reader-poetry .chapter .chapter-body {
+        max-width: 600px;
+    }
+    .reader-poetry .chapter .chapter-body p {
+        font-size: clamp(1.08rem, 1.4vw, 1.2rem);
+        line-height: 1.92;
+    }
+    .chapter .chapter-title {
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
+
+    /* ── CLOSING (always-dark chamber) ── */
+    section.closing > .chapter { padding: 0; }
+    section.closing .chapter-body,
+    section.closing .chapter-body p { color: rgba(245, 239, 226, 0.88); }
+    section.closing .chapter-body em { color: #ffffff; }
+    section.closing .ask { color: rgba(245, 239, 226, 0.72); }
+    section.closing .closing-final {
+        border-top-color: color-mix(in srgb, var(--gold-light) 28%, transparent);
+    }
+
+    /* ── AUTHOR BLOCK (theme-safe dark inversion) ── */
+    .author {
+        background: var(--warm);
+        border-top: 1px solid var(--border);
+        padding: clamp(52px, 6.5vw, 80px) 24px;
+    }
+    .author .inner {
+        max-width: 46rem;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(200px, 260px) 1fr;
+        gap: clamp(28px, 5vw, 52px);
+        align-items: center;
+    }
+    .author .author-mark {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: min(100%, 260px);
+        aspect-ratio: 1142 / 382;
+        justify-self: center;
+        text-decoration: none;
+    }
+    .author .signature {
+        display: block;
+        width: 100%;
+        height: auto;
+        opacity: 0.76;
+        transition: opacity 0.25s ease;
+    }
+    .author .author-mark:hover .signature,
+    .author .author-mark:focus-visible .signature { opacity: 1; }
+    .author .label {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        display: block;
+        margin-bottom: 12px;
+    }
+    html:has(#lang-zh:checked) .author .label,
+    html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) .author .label {
+        font-family: var(--cjk);
+        font-size: 0.84rem;
+        letter-spacing: 0.08em;
+        text-transform: none;
+    }
+    .author .bio {
+        font-family: var(--serif);
+        font-size: 0.99rem;
+        line-height: 1.9;
+        color: var(--muted);
+    }
+    .author .bio strong { color: var(--heading); font-weight: 600; }
+    html:has(#lang-zh:checked) .author .bio,
+    html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) .author .bio {
+        font-family: var(--cjk);
+        line-height: 2;
+        letter-spacing: 0.03em;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .author .signature {
+            filter: invert(0.92) sepia(0.08);
+        }
+    }
+    :root[data-theme="dark"] .author .signature {
+        filter: invert(0.92) sepia(0.08);
+    }
+
+    /* ── CONTINUE READING / INDEX SPREAD ── */
+    .reader-next {
+        background: var(--paper);
+        border-top: 1px solid var(--border);
+        padding: clamp(44px, 5.5vw, 68px) 6%;
+    }
+    .reader-next-inner {
+        max-width: 860px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        gap: clamp(24px, 4vw, 48px);
+        align-items: start;
+    }
+    .reader-next-col {
+        display: block;
+        text-decoration: none;
+        color: var(--heading);
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .reader-next-col:hover {
+        border-top-color: var(--gold);
+        color: var(--cobalt);
+        text-decoration: none;
+    }
+    .reader-next-kicker {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 8px;
+    }
+    html:has(#lang-zh:checked) .reader-next-kicker,
+    html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) .reader-next-kicker {
+        font-family: var(--cjk);
+        font-size: 0.82rem;
+        letter-spacing: 0.05em;
+        text-transform: none;
+    }
+    .reader-next-title {
+        display: block;
+        font-family: var(--serif);
+        font-size: clamp(1.18rem, 1.9vw, 1.42rem);
+        font-weight: 500;
+        line-height: 1.28;
+        letter-spacing: -0.015em;
+        color: var(--heading);
+        margin-bottom: 6px;
+        transition: color 0.2s ease;
+    }
+    html:has(#lang-zh:checked) .reader-next-title,
+    html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) .reader-next-title {
+        font-family: var(--serif-cjk);
+        letter-spacing: 0.02em;
+    }
+    .reader-next-col:hover .reader-next-title { color: var(--cobalt); }
+    .reader-next-desc {
+        display: block;
+        font-family: var(--serif);
+        font-size: 0.94rem;
+        line-height: 1.58;
+        color: var(--muted);
+    }
+    html:has(#lang-zh:checked) .reader-next-desc,
+    html:has(#lang-en):not(:has(#lang-en:checked)):not(:has(#lang-zh)) .reader-next-desc {
+        font-family: var(--cjk);
+    }
+
+    /* ── READER AIDS (sharper illustrated-index print grammar) ── */
+    .rail a b { font-family: var(--mono); }
+    .rail a:hover i, .rail a:focus-visible i, .rail a[aria-current="true"] i { background: var(--sun); }
+    .rail a[aria-current="true"] b { color: var(--gold); }
+    .readbar {
+        background: color-mix(in srgb, var(--surface) 90%, transparent);
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        box-shadow: 0 6px 20px rgba(11, 20, 37, 0.12);
+    }
+    .rb-num {
+        font-family: var(--mono);
+        border-radius: 0;
+        border-color: var(--border);
+        color: var(--gold);
+    }
+    .rb-pct { font-family: var(--mono); }
+    .rb-btn {
+        font-family: var(--mono);
+        border-radius: 0;
+        border-color: var(--border);
+    }
+    .totop {
+        width: 40px;
+        height: 40px;
+        border-radius: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--heading);
+        font-family: var(--mono);
+        box-shadow: 0 6px 20px rgba(11, 20, 37, 0.12);
+    }
+    .totop:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ── COLOPHON (always-dark chamber) ── */
+    footer.colophon {
+        background: var(--ink);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: rgba(245, 239, 226, 0.68);
+        padding: 52px 6% 138px;
+    }
+    footer.colophon .orrery--footer { bottom: -236px; width: 360px; height: 360px; }
+    footer.colophon .cc0-mark { color: var(--gold-light); border-color: color-mix(in srgb, var(--gold-light) 45%, transparent); border-radius: 0; }
+    footer.colophon a { color: var(--gold-light); }
+    footer.colophon a:hover { color: #fff; }
+
+    @media (max-width: 840px) {
+        header.site .crumbs { display: none; }
+        body header.site .lang-toggle .lang-btn { padding: 7px 8px; font-size: 0.76rem; }
+    }
+    @media (max-width: 680px) {
+        .reader-next-inner { grid-template-columns: 1fr; gap: 22px; }
+        .author .inner { grid-template-columns: 1fr; }
+        .author .author-mark { width: min(80vw, 240px); }
+    }
+    @media (max-width: 520px) {
+        header.site .site-inner { min-height: 58px; gap: 8px; }
+        header.site .name { font-size: 1.04rem; }
+        header.site .name::before { margin-right: 7px; font-size: 0.84rem; }
+        header.site .name .cjk { margin-left: 7px; font-size: 0.65rem; }
+        header.site .theme-toggle { width: 36px; height: 36px; }
+        body header.site .lang-toggle,
+        body header.site .lang-toggle.scrolled { min-height: 36px; padding: 0 7px; font-size: 0.84rem; }
+        body header.site .lang-toggle:has(.lang-btn) { padding: 1px; }
+        body header.site .lang-toggle .lang-btn { padding: 6px 6px; font-size: 0.72rem; }
+        header.hero { min-height: min(calc(100svh - 58px), 780px); }
+        header.hero .hero-year { display: none; }
+        header.hero h1 { overflow-wrap: anywhere; }
+    }
+    @media (max-width: 360px) {
+        html:has(#lang-ja) header.site .name .cjk { display: none; }
+    }
+}
+
+@media print {
+    header.site, .reader-next { display: none !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-group(root) { animation-duration: 220ms; }
+}
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1 !important; transform: none !important; }
-    header.site { opacity: 1 !important; }
 }
 /* /essay:base */
 
@@ -190,49 +697,17 @@ html:has(#lang-en:checked) [lang="zh-TW"] { display: none; }
 
 /* ── CJK OVERRIDES (default: zh-TW) ── */
 html:not(:has(#lang-en:checked)) body { font-weight: 400; line-height: 1.9; }
-html:not(:has(#lang-en:checked)) .hero h1 { font-family: var(--serif-cjk); letter-spacing: 0.04em; line-height: 1.15; font-size: clamp(2.8rem, 7vw, 5.5rem); }
+html:not(:has(#lang-en:checked)) .hero h1 { font-family: var(--serif-cjk); }
 html:not(:has(#lang-en:checked)) .hero-subtitle { font-style: normal; font-family: var(--cursive); letter-spacing: 0.05em; }
-html:not(:has(#lang-en:checked)) .hero-lede { font-family: var(--cjk); font-weight: 400; line-height: 2; font-size: clamp(0.95rem, 1.6vw, 1.08rem); }
-html:not(:has(#lang-en:checked)) .chapter-title { font-family: var(--serif-cjk); font-weight: 600; letter-spacing: 0.04em; }
+html:not(:has(#lang-en:checked)) .hero-lede { font-family: var(--cjk); font-weight: 400; line-height: 1.9; }
+html:not(:has(#lang-en:checked)) .chapter-title { font-family: var(--serif-cjk); font-weight: 700; letter-spacing: 0.04em; }
 html:not(:has(#lang-en:checked)) .chapter-body { line-height: 2; }
-html:not(:has(#lang-en:checked)) .chapter-body p { font-size: 1.02rem; }
 html:not(:has(#lang-en:checked)) .chapter-body em { font-style: normal; font-family: var(--cursive); }
 html:not(:has(#lang-en:checked)) .chapter-body blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.8; }
 html:not(:has(#lang-en:checked)) .interlude blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.7; font-size: clamp(1.25rem, 2.6vw, 1.9rem); }
 html:not(:has(#lang-en:checked)) .closing-final { font-style: normal; font-family: var(--cursive); line-height: 1.8; font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
 html:has(#lang-en:checked) .lang-toggle [lang="en-GB"] { display: inline; }
 html:has(#lang-en:checked) .lang-toggle [lang="zh-TW"] { display: none; }
-
-/* ── LANG TOGGLE UI ── */
-.lang-toggle {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 10002;
-    background: rgba(15,25,35,0.55);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 3px;
-    font-family: var(--sans);
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: rgba(255,255,255,0.7);
-    padding: 6px 12px;
-    cursor: pointer;
-    transition: color 0.2s, border-color 0.2s;
-    line-height: 1;
-    user-select: none;
-}
-.lang-toggle:hover { color: var(--gold-light); border-color: var(--gold-light); }
-.lang-toggle [lang="zh-TW"] { font-family: var(--cjk); font-weight: 700; }
-
-.lang-toggle.scrolled {
-    background: rgba(250,248,245,0.85);
-    border-color: var(--border);
-    color: var(--muted);
-}
-.lang-toggle.scrolled:hover { color: var(--gold); border-color: var(--gold); }
 
 /* ── GRAIN ── */
 body::after {
@@ -283,19 +758,11 @@ body::after {
     content: '';
     position: absolute;
     inset: 0;
-    background:
-        radial-gradient(ellipse at 25% 40%, rgba(201,169,97,0.06), transparent 55%),
-        radial-gradient(ellipse at 75% 70%, rgba(42,127,138,0.03), transparent 50%);
 }
 .hero-year {
     position: absolute;
-    right: -3%;
-    bottom: 2%;
     font-family: var(--serif);
-    font-size: clamp(14rem, 25vw, 32rem);
     font-weight: 300;
-    color: rgba(201,169,97,0.035);
-    line-height: 0.82;
     user-select: none;
     pointer-events: none;
     letter-spacing: -0.03em;
@@ -466,42 +933,28 @@ body::after {
     max-width: 640px;
     margin: 56px auto 0;
     line-height: 1.6;
-    border-top: 1px solid rgba(201,169,97,0.2);
+    border-top: 1px solid color-mix(in srgb, var(--gold-light) 28%, transparent);
     padding-top: 48px;
-}
-
-/* ── AUTHOR (signature + intro, humanist-review port) ── */
-.author { background: var(--warm); border-top: 1px solid var(--border); padding: clamp(56px, 7vw, 84px) 24px; }
-.author .inner { max-width: 46rem; margin: 0 auto; display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: clamp(28px, 5vw, 52px); align-items: center; }
-.author .author-mark { position: relative; display: grid; place-items: center; width: min(100%, 280px); aspect-ratio: 1142 / 382; justify-self: center; text-decoration: none; }
-.author .signature { display: block; width: 100%; height: auto; opacity: 0.7; transition: opacity 0.25s ease; }
-.author .author-mark:hover .signature, .author .author-mark:focus-visible .signature { opacity: 1; }
-.author .label { font-family: var(--sans); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 12px; }
-.author .bio { font-family: var(--serif); font-size: 0.99rem; line-height: 2; letter-spacing: 0.03em; color: var(--muted); }
-.author .bio strong { color: var(--heading); font-weight: 600; }
-html:has(#lang-zh:checked) .author .bio { font-family: var(--cjk); }
-@media (prefers-color-scheme: dark) {
-    .author .signature { filter: invert(0.88) sepia(0.14); }
-}
-@media (max-width: 600px) {
-    .author .inner { grid-template-columns: 1fr; }
-    .author .author-mark { width: min(82vw, 260px); }
 }
 
 /* ── COLOPHON ── */
 .colophon {
-    background: var(--ink);
-    border-top: 1px solid rgba(255,255,255,0.06);
-    color: rgba(255,255,255,0.4);
-    padding: 48px 48px 56px;
     text-align: center;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     line-height: 1.8;
 }
-.colophon a { color: rgba(255,255,255,0.6); }
-.colophon a:hover { color: var(--gold-light); }
-.cc0-mark { font-family: var(--serif); font-size: 1.6rem; font-weight: 300; color: var(--gold); margin-bottom: 6px; }
-.colophon-note { max-width: 480px; margin: 0 auto; }
+.cc0-mark {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border: 1px solid color-mix(in srgb, var(--gold-light) 45%, transparent);
+    padding: 3px 9px;
+    margin-bottom: 18px;
+}
+.colophon-note { max-width: 520px; margin: 0 auto; }
 
 /* ── FOOTER ORRERY ── */
 :root { --orrery-line: var(--gold); --orrery-bright: var(--gold-light); }
@@ -550,25 +1003,12 @@ html:has(#lang-zh:checked) .author .bio { font-family: var(--cjk); }
 @media (max-width: 768px) {
     .orrery--footer { width: 460px; height: 460px; bottom: -206px; opacity: .4; }
 }
-/* ── DARK MODE (per-essay decoration overrides) ── */
-@media (prefers-color-scheme: dark) {
-    body::after { opacity: 0.028; }
-    .hero-year { color: rgba(201,169,97,0.025); }
-    .interlude--warm { border-color: rgba(255,255,255,0.06); }
-    .lang-toggle.scrolled { background: rgba(17,24,32,0.85); border-color: var(--border); color: var(--muted); }
-    .lang-toggle.scrolled:hover { color: var(--gold); border-color: var(--gold); }
-}
-
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
-    .hero-content { padding: 120px 40px 80px; }
     .hero-crystal { right: 4%; width: clamp(120px, 18vw, 240px); }
 }
 @media (max-width: 768px) {
-    .hero-content { padding: 100px 28px 72px; }
-    .hero-lede { font-size: 1.02rem; }
     .hero-crystal { display: none; }
-    .hero-year { font-size: clamp(10rem, 30vw, 18rem); right: -5%; }
     .chapter { padding: 0 24px; }
     .chapter-head { padding: 64px 0 36px; }
     .chapter-body blockquote { padding-left: 18px; margin: 32px 0; }
@@ -576,22 +1016,12 @@ html:has(#lang-zh:checked) .author .bio { font-family: var(--cjk); }
     .divider { padding: 12px 24px; }
     .closing { padding: 72px 24px; }
     .closing-final { margin-top: 40px; padding-top: 36px; }
-    .colophon { padding: 36px 24px 44px; }
-    .lang-toggle { top: 16px; right: 16px; }
-    header.site { padding: 14px 24px 4px; }
-    .crumbs { gap: 0.7rem; font-size: 0.62rem; }
 }
 @media (max-width: 480px) {
-    .hero h1 { font-size: 2.6rem; }
-    html:not(:has(#lang-en:checked)) .hero h1 { font-size: 2.4rem; }
-    .hero-subtitle { font-size: 1.05rem; margin-bottom: 40px; }
-    .hero-label { font-size: 0.65rem; margin-bottom: 28px; }
     .chapter-num { font-size: 2.4rem; }
     .chapter-title { font-size: 1.4rem; }
-    .chapter-body p { font-size: 1rem; }
-    html:not(:has(#lang-en:checked)) .chapter-body p { font-size: 0.95rem; }
     .interlude blockquote { font-size: 1.2rem; }
-    html:not(:has(#lang-en:checked)) .interlude blockquote { font-size: 1.1rem; }
+    html:not(:has(#lang-en:checked)) .interlude blockquote { font-size: 1.15rem; }
 }
 
 /* ── REDUCED MOTION (per-essay decoration overrides) ── */
@@ -602,18 +1032,7 @@ html:has(#lang-zh:checked) .author .bio { font-family: var(--cjk); }
     .hero-crystal { transform: translateY(-55%) !important; }
 }
 
-/* ── LEGIBLE CONTRAST (humanist-review port) ── */
-:root { --text: #2a3644; }
-@media (prefers-color-scheme: dark) {
-    :root { --text: #c9c4bb; --muted: #96a1b2; }
-}
-.hero-lede { color: rgba(255,255,255,0.8); }
-.closing .chapter-body, .closing .chapter-body p { color: rgba(255,255,255,0.85); }
-.closing .chapter-body em { color: rgba(255,255,255,0.94); }
-.colophon { color: rgba(255,255,255,0.55); }
-.colophon a { color: rgba(255,255,255,0.72); }
-
-/* ── ZH SERIF BODY (Noto Serif TC, humanist-review port; zh-TW is default here) ── */
+/* ── ZH SERIF BODY (Noto Serif TC; zh-TW is default here) ── */
 html:not(:has(#lang-en:checked)) {
     --serif: 'Spectral', 'Noto Serif TC', 'Songti TC', Georgia, serif;
     --serif-cjk: 'Noto Serif TC', 'Songti TC', 'PingFang TC', serif;
@@ -631,30 +1050,30 @@ html:not(:has(#lang-en:checked)) .chapter-body p { font-size: 1.1rem; line-heigh
 .rail ol::before { content: ""; position: absolute; left: 3px; top: -6px; bottom: -6px; width: 1px; background: var(--border); }
 .rail a { position: relative; display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .rail a i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: 0.55; flex: none; transition: transform 0.3s ease, background 0.3s ease, opacity 0.3s ease; }
-.rail a b { font-family: var(--sans); font-weight: 500; font-size: 0.62rem; letter-spacing: 0.22em; color: var(--muted); opacity: 0; transform: translateX(-5px); transition: opacity 0.3s ease, transform 0.3s ease; }
-.rail a:hover i, .rail a:focus-visible i, .rail a[aria-current="true"] i { background: var(--gold); opacity: 1; transform: scale(1.45); }
+.rail a b { font-family: var(--mono); font-weight: 500; font-size: 0.64rem; letter-spacing: 0.16em; color: var(--muted); opacity: 0; transform: translateX(-5px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.rail a:hover i, .rail a:focus-visible i, .rail a[aria-current="true"] i { background: var(--sun); opacity: 1; transform: scale(1.45); }
 .rail a:hover b, .rail a:focus-visible b, .rail a[aria-current="true"] b { opacity: 1; transform: none; }
 .rail a[aria-current="true"] b { color: var(--gold); }
 @media (max-width: 1180px) { .rail { display: none; } }
 
-/* ── READBAR + TOTOP (JS-gated) ── */
-.readbar { position: fixed; bottom: 14px; left: 50%; transform: translate(-50%, -10px); z-index: 10001; display: flex; align-items: center; gap: 12px; padding: 7px 8px 7px 15px; max-width: min(93vw, 640px); background: color-mix(in srgb, var(--paper) 86%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid var(--border); border-radius: 999px; box-shadow: 0 10px 34px rgba(15,25,35,0.12); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s; }
+/* ── READBAR + TOTOP (JS-gated, sharp print grammar) ── */
+.readbar { position: fixed; bottom: 14px; left: 50%; transform: translate(-50%, -10px); z-index: 10001; display: flex; align-items: center; gap: 12px; padding: 7px 10px 7px 12px; max-width: min(93vw, 640px); background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid var(--border); border-radius: 2px; box-shadow: 0 6px 20px rgba(11,20,37,0.12); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s; }
 .readbar.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; }
 .rb-loc { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
-.rb-num { font-family: var(--sans); font-size: 0.64rem; font-weight: 500; letter-spacing: 0.18em; color: var(--gold); border: 1px solid var(--border); border-radius: 2px; padding: 1px 7px; flex: none; }
-.rb-title { font-family: var(--serif); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em; color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 14em; }
+.rb-num { font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.14em; color: var(--gold); border: 1px solid var(--border); border-radius: 0; padding: 1px 7px; flex: none; }
+.rb-title { font-family: var(--serif); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.03em; color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 14em; }
 html:not(:has(#lang-en:checked)) .rb-title { font-family: var(--cjk); }
-.rb-pct { font-family: var(--sans); font-size: 0.64rem; letter-spacing: 0.12em; color: var(--muted); flex: none; min-width: 3.1em; text-align: right; font-variant-numeric: tabular-nums; }
-.rb-btn { font-family: var(--sans); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer; flex: none; transition: color 0.25s, border-color 0.25s; }
+.rb-pct { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; color: var(--muted); flex: none; min-width: 3.1em; text-align: right; font-variant-numeric: tabular-nums; }
+.rb-btn { font-family: var(--mono); font-size: 0.64rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 0; padding: 4px 10px; cursor: pointer; flex: none; transition: color 0.25s, border-color 0.25s; }
 .rb-btn:hover { color: var(--gold); border-color: var(--gold); }
-.totop { position: fixed; right: 22px; bottom: 22px; z-index: 10001; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--paper); color: var(--muted); font-family: var(--sans); font-size: 1rem; line-height: 1; cursor: pointer; box-shadow: 0 8px 24px rgba(15,25,35,0.12); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s, color 0.25s, border-color 0.25s; }
+.totop { position: fixed; right: 22px; bottom: 22px; z-index: 10001; width: 40px; height: 40px; border-radius: 0; border: 1px solid var(--border); background: var(--surface); color: var(--heading); font-family: var(--mono); font-size: 0.96rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 20px rgba(11,20,37,0.12); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s, color 0.25s, border-color 0.25s; }
 .totop.on { opacity: 1; visibility: visible; transform: none; }
 .totop:hover { color: var(--gold); border-color: var(--gold); }
 @media (max-width: 680px) {
     .rb-title { display: none; }
     .rb-btn { display: none; }
     .readbar { gap: 10px; padding-left: 12px; }
-    .totop { bottom: 70px; }
+    .totop { bottom: 68px; }
 }
 
 /* ── LIVING CRYSTAL (opt-in motion, humanist-review port) ── */
@@ -688,9 +1107,26 @@ html:not(:has(#lang-en:checked)) .rb-title { font-family: var(--cjk); }
 <body>
 
 <input type="checkbox" id="lang-en" hidden>
-<script>document.documentElement.classList.add('js');(function(){var c=document.getElementById('lang-en'),s=null,e;try{s=localStorage.getItem('lang');}catch(x){}e=s?s==='en':!(navigator.languages||[]).some(function(l){return l.indexOf('zh')===0;});if(e){c.checked=true;document.documentElement.setAttribute('lang','en-GB');document.title='Transparent Horse: How We Waged Peace and Won';}})();</script>
-
-<label for="lang-en" class="lang-toggle" role="button" tabindex="0" aria-label="Switch language"><span lang="zh-TW">EN</span><span lang="en-GB">華文</span></label>
+<script>
+(function () {
+    const root = document.documentElement;
+    const requested = new URLSearchParams(location.search).get('lang');
+    let s = null;
+    try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+        s = localStorage.getItem('lang');
+    } catch (e) {}
+    if (requested === 'en' || requested === 'en-GB') s = 'en-GB';
+    if (requested === 'zh' || requested === 'zh-TW') s = 'zh-TW';
+    root.classList.add('js');
+    if (s === 'en-GB' || s === 'en' || (!s && !navigator.languages.some(l => l.startsWith('zh')))) {
+        document.getElementById('lang-en').checked = true;
+        root.lang = 'en-GB';
+        document.title = 'Transparent Horse: How We Waged Peace and Won';
+    }
+})();
+</script>
 
 <div class="progress" aria-hidden="true"></div>
 
@@ -715,25 +1151,35 @@ html:not(:has(#lang-en:checked)) .rb-title { font-family: var(--cjk); }
 <button class="totop" id="totop" type="button" aria-label="Back to top 回到頁首">↑</button>
 
 <header class="site">
-  <a class="name" href="/">Audrey&nbsp;Tang <span class="cjk">唐鳳</span></a>
-  <div class="crumbs">
-    <span>Transparent Horse</span>
-    <span class="cjk-tag"><span lang="zh-TW">故事</span><span lang="en-GB">Story</span></span>
-  </div>
+    <div class="site-inner">
+        <a class="name" href="/">Audrey&nbsp;Tang <span class="cjk">唐鳳</span></a>
+        <div class="crumbs">
+            <span><span lang="en-GB">Transparent Horse</span><span lang="zh-TW">透明之馬</span></span>
+            <span class="cjk-tag"><span lang="zh-TW">故事</span><span lang="en-GB">Story</span></span>
+        </div>
+        <div class="site-controls">
+            <button type="button" id="theme-btn" class="theme-toggle needs-js" aria-label="Switch colour scheme" title="Theme: Auto">
+                <svg class="icon-auto" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg>
+                <svg class="icon-light" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                <svg class="icon-dark" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.8 10.2A5.3 5.3 0 0 1 5.8 3.2a5.5 5.5 0 1 0 7 7z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            </button>
+            <label for="lang-en" class="lang-toggle" role="button" tabindex="0" aria-label="Switch language"><span lang="zh-TW">EN</span><span lang="en-GB">華文</span></label>
+        </div>
+    </div>
 </header>
 
 <!-- ════════ HERO ════════ -->
 <header class="hero">
     <div class="hero-year" aria-hidden="true">2040</div>
     <svg class="hero-crystal" viewBox="0 0 120 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="crystal-body">
-        <path d="M60 6 L108 50 L108 150 L60 194 L12 150 L12 50 Z" stroke="rgba(201,169,97,0.1)" stroke-width="0.6"/>
-        <path d="M60 6 L60 194" stroke="rgba(201,169,97,0.06)" stroke-width="0.4"/>
-        <path d="M12 50 L108 150" stroke="rgba(201,169,97,0.05)" stroke-width="0.4"/>
-        <path d="M108 50 L12 150" stroke="rgba(201,169,97,0.05)" stroke-width="0.4"/>
-        <path d="M12 100 L108 100" stroke="rgba(201,169,97,0.04)" stroke-width="0.3"/>
-        <path d="M36 28 L84 28" stroke="rgba(201,169,97,0.035)" stroke-width="0.3"/>
-        <path d="M36 172 L84 172" stroke="rgba(201,169,97,0.035)" stroke-width="0.3"/>
-        <path d="M60 6 L12 100 M60 6 L108 100 M60 194 L12 100 M60 194 L108 100" stroke="rgba(201,169,97,0.03)" stroke-width="0.3"/>
+        <path d="M60 6 L108 50 L108 150 L60 194 L12 150 L12 50 Z" stroke="rgba(255,163,128,0.14)" stroke-width="0.6"/>
+        <path d="M60 6 L60 194" stroke="rgba(255,163,128,0.09)" stroke-width="0.4"/>
+        <path d="M12 50 L108 150" stroke="rgba(255,163,128,0.07)" stroke-width="0.4"/>
+        <path d="M108 50 L12 150" stroke="rgba(255,163,128,0.07)" stroke-width="0.4"/>
+        <path d="M12 100 L108 100" stroke="rgba(255,163,128,0.06)" stroke-width="0.3"/>
+        <path d="M36 28 L84 28" stroke="rgba(255,163,128,0.05)" stroke-width="0.3"/>
+        <path d="M36 172 L84 172" stroke="rgba(255,163,128,0.05)" stroke-width="0.3"/>
+        <path d="M60 6 L12 100 M60 6 L108 100 M60 194 L12 100 M60 194 L108 100" stroke="rgba(255,163,128,0.045)" stroke-width="0.3"/>
     </g></svg>
     <div class="hero-content">
         <div class="hero-label"><span lang="en-GB">A Speculative History</span><span lang="zh-TW">思辨歷史</span><span class="dot">&middot;</span><span lang="en-GB">Public Domain</span><span lang="zh-TW">公共領域</span></div>
@@ -763,7 +1209,7 @@ html:not(:has(#lang-en:checked)) .rb-title { font-family: var(--cjk); }
 <section id="the-gate" class="chapter reveal">
     <div class="chapter-head">
         <span class="chapter-num">I</span>
-        <h2 class="chapter-title"><span lang="en-GB">The Gate</span><span lang="zh-TW">門</span></h2>
+        <h2 class="chapter-title"><span lang="en-GB">The Gate</span><span lang="zh-TW">城門</span></h2>
     </div>
     <div class="chapter-body" lang="en-GB">
         <p>The barrier was never talent or compute. Those arrived more or less on schedule, talent by 2028, compute shortly after. By 2031, any sufficiently funded lab could train a system that outperformed the best human expert in any single domain. The models were dazzling. They were also opaque, brittle in ways we could not predict, and increasingly difficult to steer once deployed in open-ended settings.</p>
@@ -909,7 +1355,7 @@ html:not(:has(#lang-en:checked)) .rb-title { font-family: var(--cjk); }
     </div>
     <div class="chapter-body" lang="en-GB">
         <p>This was peace in practice: less nobility than plumbing, less reconciliation than maintained interdependence.</p>
-        <p>We discovered, belatedly, that peace is waged on the back of logistics just like war. It has doctrine, reserves, rehearsals and lines of supply. The supply lines of peace were translation meshes, emergency manufacturing pools, interoperable payment rails, mutual-aid compacts between cities, open epidemiological dashboards, auditable scientific commons and standing crisis cells that could instantly assemble across borders. Earlier powers had invested immense ingenuity in mobilising men and mat&eacute;riel for battle. We invested comparable ingenuity in mobilising trust under conditions where trust could not never be taken for granted.</p>
+        <p>We discovered, belatedly, that peace is waged on the back of logistics just like war. It has doctrine, reserves, rehearsals and lines of supply. The supply lines of peace were translation meshes, emergency manufacturing pools, interoperable payment rails, mutual-aid compacts between cities, open epidemiological dashboards, auditable scientific commons and standing crisis cells that could instantly assemble across borders. Earlier powers had invested immense ingenuity in mobilising men and mat&eacute;riel for battle. We invested comparable ingenuity in mobilising trust under conditions where trust could never be taken for granted.</p>
         <p>There was nothing easy nor soft about this. Verification is not softness. Redundancy is not softness. Making it materially difficult for a water dispute to become an ethnic massacre is not softness. We did not transcend geopolitics by pretending interests aligned. We waged peace by making the costs of misperception visible early, the gains from cooperation tangible quickly and the machinery of repair faster than the machinery of retribution.</p>
         <p>This required a different kind of power. Insurance markets penalized concealment. Trade access rewarded transparent compliance. Public agencies had to disclose the decision and a reasoning chain robust enough to survive adversarial audit. Civil society groups could inspect the same evidentiary layers as ministries. Local knowledge could challenge state narratives. And when leaders obfuscated, they were no longer doing so from the safety of informational fog.</p>
         <p>And so prestige shifted.</p>
@@ -957,7 +1403,7 @@ html:not(:has(#lang-en:checked)) .rb-title { font-family: var(--cjk); }
 
 <!-- ════════ VIII ════════ -->
 <section id="year-2040" class="closing reveal">
-    <div class="chapter" style="padding: 0;">
+    <div class="chapter">
         <div class="chapter-head">
             <span class="chapter-num">VIII</span>
             <h2 class="chapter-title">2040</h2>
@@ -988,12 +1434,27 @@ html:not(:has(#lang-en:checked)) .rb-title { font-family: var(--cjk); }
             <img class="signature" src="assets/humanist-review-audrey-tang-signature.svg" alt="" width="1142" height="382" loading="lazy" decoding="async" aria-hidden="true">
         </a>
         <div>
-            <span class="label"><span lang="en-GB">Author&nbsp;&mdash;&nbsp;作者</span><span lang="zh-TW">Author&nbsp;&mdash;&nbsp;作者</span></span>
-            <p class="bio" lang="en-GB"><strong>Audrey Tang</strong> is Taiwan&rsquo;s Cyber Ambassador and the 2025 Right Livelihood laureate. As the inaugural Minister of Digital Affairs, she brought a deep civic-hacking background into public service. Now a Distinguished Research Fellow at Oxford&rsquo;s Institute for Ethics in AI, she co-authored <a href="https://www.plurality.net/" target="_blank" rel="noopener"><em>Plurality</em></a> with Glen&nbsp;Weyl and co-initiated the <a href="https://civic.ai/" target="_blank" rel="noopener">Civic&nbsp;AI</a> research programme with Caroline&nbsp;Emmer&nbsp;De&nbsp;Albuquerque&nbsp;Green.</p>
-            <p class="bio" lang="zh-TW"><strong>唐鳳</strong>是中華民國數位治理無任所大使、2025 年正命獎得主。曾任臺灣首任數位發展部長，將深厚的公民黑客背景帶入公職。現為牛津大學 AI 倫理研究院特聘研究員，與衛谷倫合著<a href="https://www.plurality.net/" hreflang="en" target="_blank" rel="noopener">《多元宇宙》</a>，並與 Caroline&nbsp;Emmer&nbsp;De&nbsp;Albuquerque&nbsp;Green 共同發起<a href="https://civic.ai/tw/" hreflang="en" target="_blank" rel="noopener">《仁工智慧》</a>研究計畫。</p>
+            <span class="label"><span lang="en-GB">Author</span><span lang="zh-TW">作者</span></span>
+            <p class="bio" lang="en-GB"><strong>Audrey Tang</strong> is Taiwan&rsquo;s Cyber Ambassador and the 2025 Right Livelihood laureate. As the inaugural Minister of Digital Affairs, she brought a deep civic-hacking background into public service. Now a Distinguished Research Fellow at Oxford&rsquo;s Institute for Ethics in AI, she co-authored <a href="https://www.plurality.net/" target="_blank" rel="noopener"><em>Plurality</em></a> with Glen&nbsp;Weyl and co-initiated the <a href="https://civic.ai/" target="_blank" rel="noopener">Civic&nbsp;AI</a> research programme with Caroline Emmer De Albuquerque Green.</p>
+            <p class="bio" lang="zh-TW"><strong>唐鳳</strong>是中華民國數位治理無任所大使、2025 年正命獎得主。曾任臺灣首任數位發展部長，將深厚的公民黑客背景帶入公職。現為牛津大學 AI 倫理研究院特聘研究員，與衛谷倫合著<a href="https://www.plurality.net/" hreflang="en" target="_blank" rel="noopener">《多元宇宙》</a>，並與 Caroline Emmer De Albuquerque Green 共同發起<a href="https://civic.ai/tw/" hreflang="en" target="_blank" rel="noopener">《仁工智慧》</a>研究計畫。</p>
         </div>
     </div>
 </section>
+
+<nav class="reader-next" aria-label="Continue reading 繼續閱讀">
+    <div class="reader-next-inner">
+        <a class="reader-next-col" href="/#essays">
+            <span class="reader-next-kicker"><span lang="en-GB">Index</span><span lang="zh-TW">目錄</span></span>
+            <span class="reader-next-title"><span lang="en-GB">&larr; Return to Writing</span><span lang="zh-TW">&larr; 返回文集目錄</span></span>
+            <span class="reader-next-desc"><span lang="en-GB">Browse all essays, recitals and Civic AI notes on audreyt.org.</span><span lang="zh-TW">回到首頁瀏覽全部長文、朗誦詩與仁工智慧筆記。</span></span>
+        </a>
+        <a class="reader-next-col" href="/rewilding-the-web">
+            <span class="reader-next-kicker"><span lang="en-GB">Continue reading &rarr;</span><span lang="zh-TW">繼續閱讀 &rarr;</span></span>
+            <span class="reader-next-title"><span lang="en-GB">Rewilding the Web</span><span lang="zh-TW">野化網路</span></span>
+            <span class="reader-next-desc"><span lang="en-GB">A bilingual recital on redoubts, paths and the wolves that return the river.</span><span lang="zh-TW">關於核心區、廊道與讓河流改道的狼群之雙語朗誦詩。</span></span>
+        </a>
+    </div>
+</nav>
 
 <footer class="colophon">
     <div class="orrery orrery--footer" aria-hidden="true"><svg class="orrery-svg" viewBox="0 0 480 480" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true" focusable="false">
@@ -1113,14 +1574,79 @@ html:not(:has(#lang-en:checked)) .rb-title { font-family: var(--cjk); }
         } else { copied(false); }
     });
 
+    var themeBtn = document.getElementById('theme-btn');
+    var mqThemeDark = window.matchMedia('(prefers-color-scheme: dark)');
+    function nextTheme() {
+        var cur = document.documentElement.getAttribute('data-theme');
+        var sys = mqThemeDark.matches ? 'dark' : 'light';
+        if (!cur) return sys === 'dark' ? 'light' : 'dark';
+        return cur === sys ? 'auto' : sys;
+    }
+    function syncThemeBtn() {
+        if (!themeBtn) return;
+        var mode = document.documentElement.getAttribute('data-theme') || 'auto';
+        var next = nextTheme();
+        var zh = document.documentElement.lang === 'zh-TW';
+        var names = zh ? { auto: '跟隨系統', dark: '深色', light: '淺色' } : { auto: 'system', dark: 'dark', light: 'light' };
+        var label = zh ? ('目前' + names[mode] + '，切換至' + names[next]) : ('Theme: ' + names[mode] + '. Switch to ' + names[next]);
+        themeBtn.setAttribute('data-mode', mode);
+        themeBtn.setAttribute('title', label);
+        themeBtn.setAttribute('aria-label', label);
+    }
+    if (themeBtn) {
+        mqThemeDark.addEventListener('change', syncThemeBtn);
+        syncThemeBtn();
+        themeBtn.addEventListener('click', function () {
+            var next = nextTheme();
+            var r = document.documentElement;
+            r.classList.add('theming');
+            clearTimeout(r._themeTimer);
+            r._themeTimer = setTimeout(function () { r.classList.remove('theming'); }, 360);
+            if (next === 'auto') {
+                r.removeAttribute('data-theme');
+                try { localStorage.removeItem('theme'); } catch (e) {}
+            } else {
+                r.setAttribute('data-theme', next);
+                try { localStorage.setItem('theme', next); } catch (e) {}
+            }
+            syncThemeBtn();
+        });
+    }
+
+    function syncNextLinks() {
+        var lang = enBox.checked ? 'en' : 'zh';
+        document.querySelectorAll('.reader-next a[href]').forEach(function (a) {
+            var u = new URL(a.getAttribute('href'), location.href);
+            u.searchParams.set('lang', lang);
+            a.setAttribute('href', u.pathname + u.search + u.hash);
+        });
+    }
+    syncNextLinks();
+
     enBox.addEventListener('change', function () {
         var en = this.checked;
         document.documentElement.setAttribute('lang', en ? 'en-GB' : 'zh-TW');
         document.title = en ? 'Transparent Horse: How We Waged Peace and Won' : '\u900f\u660e\u4e4b\u99ac\uff1a\u6211\u5011\u5982\u4f55\u7b56\u52d5\u548c\u5e73\u4e26\u7372\u52dd';
-        try { localStorage.setItem('lang', en ? 'en' : 'zh-TW'); } catch (e) {}
+        try { localStorage.setItem('lang', en ? 'en-GB' : 'zh-TW'); } catch (e) {}
+        const url = new URL(location.href);
+        if (url.searchParams.has('lang')) {
+            url.searchParams.delete('lang');
+            history.replaceState(null, '', url);
+        }
         renderLoc();
         measure();
+        syncThemeBtn();
+        syncNextLinks();
     });
+    if (toggle) {
+        toggle.addEventListener('keydown', function (e) {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                enBox.checked = !enBox.checked;
+                enBox.dispatchEvent(new Event('change'));
+            }
+        });
+    }
 })();
 </script>
 

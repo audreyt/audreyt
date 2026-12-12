@@ -53,7 +53,7 @@
 是最慢者的速度。  
 所以會慢。  
 
-但是能勝過諸葛亮。  
+但是能[勝過諸葛亮](https://sakana.ai/fugu-release/)。
 那為什麼不用？
 
 我和[哈拉瑞](https://archive.tw/2020-06-30-conversation-with-yuval-noah-harari)早就談過：  
@@ -163,7 +163,7 @@ The march moves
 at the slowest marcher’s speed.  
 So, it is slower.  
 
-But it can outthink Einstein.  
+But it can [outthink Einstein](https://sakana.ai/fugu-release/).
 So, why not?
 
 [Harari](https://archive.tw/2020-06-30-conversation-with-yuval-noah-harari) and I had said this:  

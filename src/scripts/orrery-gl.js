@@ -224,13 +224,13 @@
                 }
                 return {
                     blend: 'over',
-                    gain: 1.48,
-                    ring:   hue(m, 'var(--gold)', [0.52, 0.40, 0.17]),
-                    people: hue(m, 'var(--heading)', [0.06, 0.09, 0.12]),
-                    dust:   hue(m, 'var(--muted)', [0.35, 0.39, 0.45]),
-                    ai:     hue(m, 'var(--cobalt)', [0.11, 0.31, 0.54]),
-                    glint:  hue(m, 'var(--heading)', [0.06, 0.09, 0.12]),
-                    spark:  hue(m, 'var(--heading)', [0.06, 0.09, 0.12])
+                    gain: 1.95,
+                    ring:   hue(m, 'var(--gold)', [0.69, 0.21, 0.11]),
+                    people: hue(m, 'var(--heading)', [0.04, 0.08, 0.15]),
+                    dust:   hue(m, 'var(--slate)', [0.22, 0.28, 0.32]),
+                    ai:     hue(m, 'var(--cobalt)', [0.09, 0.29, 0.56]),
+                    glint:  hue(m, 'var(--heading)', [0.04, 0.08, 0.15]),
+                    spark:  hue(m, 'var(--heading)', [0.04, 0.08, 0.15])
                 };
             },
             build: function (pen, C) {
@@ -667,14 +667,29 @@
             });
         }
 
+        var packs = [];
+        for (var p = 1; p <= 6; p++) {
+            packs.push(root.querySelector('.care-map-dial > .care-map-chip[href="#care-pack-' + p + '"]'));
+        }
+        var litItems = root.parentNode.querySelectorAll('.work-grid > .work-item');
+
+        function syncLit(idx) {
+            for (var i = 0; i < 6; i++) {
+                if (packs[i]) packs[i].classList.toggle('is-lit', i === idx);
+                if (litItems[i]) litItems[i].classList.toggle('is-lit', i === idx);
+            }
+        }
+
         function apply() {
             var n = hovered >= 0 ? hovered : pinned;
             for (var i = 0; i < 7; i++) inst.group(i, 1);
             if (n < 0) {
                 inst.park(null);
+                syncLit(cycleArc);
                 syncInspector(cycleArc);
                 return;
             }
+            syncLit(n);
             syncInspector(n);
             if (n < 4) {
                 for (var j = 0; j < 4; j++) inst.group(j, j === n ? 1.85 : 0.42);
@@ -708,19 +723,13 @@
             item.addEventListener('pointerleave', function () { hovered = -1; apply(); });
         });
 
-        var packs = [];
-        for (var p = 1; p <= 4; p++) {
-            packs.push(root.querySelector('.care-map-dial > .care-map-chip[href="#care-pack-' + p + '"]'));
-        }
-        var litItems = root.parentNode.querySelectorAll('.work-grid > .work-item');
         inst.onArc = function (n) {
             if (mqMotion.matches) n = -1;
             cycleArc = n;
-            for (var i = 0; i < 4; i++) {
-                if (packs[i]) packs[i].classList.toggle('is-lit', i === n);
-                if (litItems[i]) litItems[i].classList.toggle('is-lit', i === n);
+            if (hovered < 0 && pinned < 0) {
+                syncLit(n);
+                syncInspector(n);
             }
-            if (hovered < 0 && pinned < 0) syncInspector(n);
         };
 
         function fromHash() {

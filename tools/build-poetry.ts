@@ -43,7 +43,7 @@ const configs: Record<string, PoemConfig> = {
   "ai-pass": {
     name: "ai-pass",
     pageTitleZh: "AI 通行證被收回，召集眾智",
-    pageTitleEn: "Pass pulled, Convene the ensemble.",
+    pageTitleEn: "Pass Pulled, Convene the Ensemble",
     titleZh: "召集眾智",
     titleEn: "Convene the ensemble.",
     subtitleZh: "AI 通行證被收回",
@@ -91,8 +91,8 @@ const configs: Record<string, PoemConfig> = {
             <p>${formatParagraph(blocks[2])}</p>`,
     getHeroLedeEn: (blocks) => `            <p>${formatParagraph(blocks[1])}</p>
             <p>${formatParagraph(blocks[2])}</p>`,
-    getInterlude0Zh: (blocks) => `    <blockquote lang="zh-TW">${blocks[25].replace(/。/g, "，").replace(/，\s*$/, "。").replace(/\s*\n\s*/g, "")}</blockquote>`,
-    getInterlude0En: (blocks) => `    <blockquote lang="en-GB">${blocks[25].replace(/\s*\n\s*/g, " ")}</blockquote>`,
+    getInterlude0Zh: (blocks) => `    <blockquote lang="zh-TW">${blocks[blocks.length - 1].replace(/。/g, "，").replace(/，\s*$/, "。").replace(/\s*\n\s*/g, "")}</blockquote>`,
+    getInterlude0En: (blocks) => `    <blockquote lang="en-GB">${blocks[blocks.length - 1].replace(/\s*\n\s*/g, " ")}</blockquote>`,
     getInterlude1Zh: (blocks) => `    <blockquote lang="zh-TW">${blocks[8].replace(/\s*\n\s*/g, "")}</blockquote>`,
     getInterlude1En: (blocks) => `    <blockquote lang="en-GB">${blocks[8].replace(/\s*\n\s*/g, " ")}</blockquote>`,
     getChapterBlocksZh: (blocks) => [
@@ -100,17 +100,17 @@ const configs: Record<string, PoemConfig> = {
       blocks.slice(9, 12),
       blocks.slice(12, 17),
       blocks.slice(17, 21),
-      blocks.slice(21, 25)
+      blocks.slice(21, -1)
     ],
     getChapterBlocksEn: (blocks) => [
       blocks.slice(3, 8),
       blocks.slice(9, 12),
       blocks.slice(12, 17),
       blocks.slice(17, 21),
-      blocks.slice(21, 25)
+      blocks.slice(21, -1)
     ],
-    getClosingFinalZh: (blocks) => `        <p class="closing-final" lang="zh-TW">${formatParagraph(blocks[25])}</p>`,
-    getClosingFinalEn: (blocks) => `        <p class="closing-final" lang="en-GB">${formatParagraph(blocks[25])}</p>`
+    getClosingFinalZh: (blocks) => `        <p class="closing-final" lang="zh-TW">${formatParagraph(blocks[blocks.length - 1])}</p>`,
+    getClosingFinalEn: (blocks) => `        <p class="closing-final" lang="en-GB">${formatParagraph(blocks[blocks.length - 1])}</p>`
   },
   "ours": {
     name: "ours",
@@ -118,7 +118,7 @@ const configs: Record<string, PoemConfig> = {
     pageTitleEn: "Ours",
     titleZh: "我們的",
     titleEn: "Ours",
-    descZh: "關於合作土壤的雙語詩：資料不是石油，而是眾人參與、信任共创的土壤；不是我的，不是你的，是我們的。",
+    descZh: "關於合作土壤的雙語詩：資料不是石油，而是眾人參與、信任共創的土壤；不是我的，不是你的，是我們的。",
     descEn: "A bilingual recital poem: I tend the listening that crosses divides — data as soil, not oil; the future grows where we keep tending it together; ours.",
     getHeroLedeZh: (blocks) => `            <p>${formatParagraph(blocks[1])}</p>`,
     getHeroLedeEn: (blocks) => `            <p>${formatParagraph(blocks[1])}</p>`,
@@ -211,7 +211,8 @@ function buildPoem(config: PoemConfig) {
   const closingFinalEn = config.getClosingFinalEn(enBlocks);
 
   // Substitution
-  let output = template;
+  const essayCss = readFileSync("src/styles/essay.css", "utf-8").trimEnd();
+  let output = template.replace("{{essay_css}}", () => essayCss);
   output = output.replace(/\{\{title_zh\}\}/g, config.pageTitleZh);
   output = output.replace(/\{\{title_en\}\}/g, config.pageTitleEn);
   output = output.replace(/\{\{desc_zh\}\}/g, descZh);

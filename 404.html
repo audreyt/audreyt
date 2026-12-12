@@ -4,64 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 &middot; Audrey Tang &middot; 唐鳳</title>
+<meta name="theme-color" content="#101928" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f9f7ef" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'sha256-GlBAKUGcBGYrjUIrtxbWIjFXTnOnh6y/PoCrJRpbE5Y='; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'sha256-mSACBBklFRdtvvczxs/JJzy6kWxWd/MqA8bAElBTZvY='; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --paper: #f7f4ee;
-  --heading: #101720;
-  --text: #27323f;
-  --muted: #4a5565;
-  --border: #dcd5c7;
-  --cobalt: #1d4e89;
-  --gold: #785922;
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/spectral-400.woff2') format('woff2');
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0e131a;
-    --heading: #eee8dc;
-    --text: #c8c3b8;
-    --muted: #a3b0c2;
-    --border: rgba(255, 255, 255, 0.14);
-    --cobalt: #72aef0;
-    --gold: #cfa95f;
-  }
+@font-face {
+  font-family: 'Monaspace Argon';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/monaspace-argon-400.woff2') format('woff2');
+}
+:root {
+  color-scheme: light dark;
+  --ink: #0b1425;
+  --seal: #c23a1c;
+  --sun: #f7532b;
+  --paper: light-dark(#f9f7ef, #101928);
+  --warm: light-dark(#f1ede1, #162235);
+  --heading: light-dark(#0b1425, #f5efe2);
+  --text: light-dark(#22313f, #d3d7df);
+  --muted: light-dark(#525f6d, #98a4b5);
+  --border: light-dark(#dcd7c9, rgba(245, 239, 226, 0.14));
+  --cobalt: light-dark(#184b90, #8cbfff);
+  --gold: light-dark(#b0361b, #ff9874);
+  --serif: 'Spectral', 'Songti TC', Georgia, serif;
+  --mono: 'Monaspace Argon', ui-monospace, 'SF Mono', Menlo, monospace;
 }
 body {
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 28px 20px;
+  padding: 28px 6%;
   background: var(--paper);
   color: var(--text);
-  font-family: Georgia, 'Songti TC', serif;
-  line-height: 1.7;
+  font-family: var(--serif);
+  font-synthesis: none;
+  line-height: 1.72;
   -webkit-font-smoothing: antialiased;
 }
+::selection {
+  background: color-mix(in srgb, var(--cobalt) 18%, transparent);
+  color: var(--heading);
+}
 main {
-  max-width: 560px;
+  max-width: 580px;
   width: 100%;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--heading);
   border-bottom: 1px solid var(--border);
   padding: 32px 0;
 }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--heading);
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.brand:hover { color: var(--gold); }
+.brand .cjk {
+  padding: 3px 2px;
+  writing-mode: vertical-rl;
+  background: var(--seal);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.07em;
+}
 .code {
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 12px;
 }
+.code::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--sun);
+}
 h1 {
   font-weight: 400;
-  font-size: clamp(1.75rem, 4vw, 2.3rem);
-  line-height: 1.25;
+  font-size: clamp(1.85rem, 4.2vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   color: var(--heading);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 p {
   margin-bottom: 12px;
@@ -70,31 +120,41 @@ p {
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  margin-top: 24px;
+  gap: 12px 28px;
+  margin-top: 26px;
   padding-top: 18px;
   border-top: 1px solid var(--border);
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-size: 0.82rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
 }
-a {
+nav a {
   color: var(--cobalt);
   text-decoration: none;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 2px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+  padding-bottom: 3px;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
-a:hover { color: var(--gold); }
+nav a:hover {
+  color: var(--gold);
+  border-color: currentColor;
+}
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 220ms; }
+}
 </style>
 </head>
 <body>
 <main>
+  <a class="brand" href="/">Audrey&nbsp;Tang <span class="cjk">唐鳳</span></a>
   <div class="code">404 &middot; Page not found</div>
   <h1>Nothing at this address<br>找不到這個頁面</h1>
-  <p>The link you followed may have moved or been retired. Return to the main monograph in English or Traditional Chinese.</p>
+  <p>The link you followed may have moved or been retired. Return to the illustrated index in English or Traditional Mandarin.</p>
   <p>這個連結可能已經移動或下線。請返回首頁繼續瀏覽英文或華文版本。</p>
-  <nav>
-    <a href="/">回到首頁（華文） &rarr;</a>
+  <nav aria-label="Return to index">
     <a href="/?lang=en">Home (English) &rarr;</a>
+    <a href="/?lang=zh-TW">回到首頁（華文） &rarr;</a>
   </nav>
 </main>
 </body>

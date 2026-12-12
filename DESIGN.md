@@ -1,90 +1,101 @@
 ---
 version: alpha
 name: Civic Broadsheet
-description: Editorial, multilingual long-form site for Audrey Tang's speeches, essays, and testimonies. Cream paper, ink type, sparing gold, set in Spectral + Source Sans 3 with sibling Iansui (zh-TW) and Noto Serif/Sans JP (ja).
+description: Illustrated-index homepage and multilingual long-form broadsheet & recital system for Audrey Tang. Warm cream paper, midnight ink chambers, cobalt links, terracotta/vermilion accents, and a cinnabar vertical seal, set in Spectral + Outfit + Monaspace Argon with Iansui, Noto Serif TC, Kaiti TC, and Noto Serif/Sans JP.
 colors:
-  primary: "#0f1923"
-  secondary: "#5a6577"
-  tertiary: "#7d6430"
-  neutral: "#faf8f5"
-  ink: "#0f1923"
-  slate: "#5a6577"
-  gold: "#7d6430"
-  gold-light: "#c9a961"
-  teal: "#2a7f8a"
-  paper: "#faf8f5"
-  warm: "#f4f1ec"
+  primary: "#0b1425"
+  secondary: "#394751"
+  tertiary: "#b0361b"
+  neutral: "#f9f7ef"
+  ink: "#0b1425"
+  ink-soft: "#132039"
+  seal: "#c23a1c"
+  sun: "#f7532b"
+  slate: "#394751"
+  gold: "#b0361b"
+  gold-light: "#ffa380"
+  cobalt: "#184b90"
+  teal: "#146572"
+  paper: "#f9f7ef"
+  warm: "#f1ede1"
   surface: "#ffffff"
-  text: "#2c3e50"
-  muted: "#5f6a7d"
-  border: "#e0ddd7"
+  heading: "#0b1425"
+  text: "#22313f"
+  muted: "#525f6d"
+  border: "#dcd7c9"
 typography:
   display-hero:
     fontFamily: Spectral
-    fontSize: 6rem
+    fontSize: 5rem
     fontWeight: 400
     lineHeight: 1.04
     letterSpacing: -0.025em
   display:
     fontFamily: Spectral
-    fontSize: 5rem
+    fontSize: 7.1875rem
     fontWeight: 400
-    lineHeight: 1.1
-    letterSpacing: -0.02em
+    lineHeight: 1.12
+    letterSpacing: -0.032em
   headline:
     fontFamily: Spectral
-    fontSize: 2.8rem
+    fontSize: 4.5rem
     fontWeight: 400
-    lineHeight: 1.25
-    letterSpacing: -0.01em
+    lineHeight: 1.1
+    letterSpacing: -0.03em
   chapter-title:
     fontFamily: Spectral
-    fontSize: 1.6rem
-    fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: 0em
+    fontSize: 2.4rem
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: -0.02em
   subtitle-italic:
     fontFamily: Spectral
-    fontSize: 1.55rem
+    fontSize: 1.45rem
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0.01em
   pullquote:
     fontFamily: Spectral
-    fontSize: 1.9rem
+    fontSize: 2.2rem
     fontWeight: 400
-    lineHeight: 1.7
-    letterSpacing: 0em
+    lineHeight: 1.5
+    letterSpacing: -0.01em
   lede:
     fontFamily: Spectral
-    fontSize: 1.2rem
+    fontSize: 1.12rem
     fontWeight: 400
-    lineHeight: 1.85
+    lineHeight: 1.74
   body-lg:
     fontFamily: Spectral
-    fontSize: 1.1rem
+    fontSize: 1.18rem
     fontWeight: 400
-    lineHeight: 1.85
+    lineHeight: 1.8
   body-md:
     fontFamily: Spectral
     fontSize: 1.05rem
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.76
   name-lockup:
     fontFamily: Spectral
-    fontSize: 1.02rem
+    fontSize: 1.24rem
     fontWeight: 600
     lineHeight: 1.2
-    letterSpacing: 0.01em
-  eyebrow:
-    fontFamily: Source Sans 3
-    fontSize: 0.75rem
+    letterSpacing: -0.025em
+  nav-ui:
+    fontFamily: Outfit
+    fontSize: 1rem
     fontWeight: 500
-    lineHeight: 1
-    letterSpacing: 0.2em
+    lineHeight: 1.3
+    letterSpacing: 0em
+  eyebrow:
+    fontFamily: Monaspace Argon
+    fontSize: 0.72rem
+    fontWeight: 500
+    lineHeight: 1.45
+    letterSpacing: 0.14em
   crumb:
-    fontFamily: Source Sans 3
-    fontSize: 0.66rem
+    fontFamily: Monaspace Argon
+    fontSize: 0.7rem
     fontWeight: 500
     lineHeight: 1
     letterSpacing: 0.1em
@@ -99,82 +110,87 @@ spacing:
   gutter: 24px
   margin-mobile: 24px
   margin-desktop: 80px
-  scroll-padding-top: 90px
+  scroll-padding-top: 86px
 rounded:
-  xs: 3px
-  sm: 4px
+  xs: 0px
+  sm: 2px
   full: 9999px
 components:
   nav:
-    backgroundColor: "#faf8f5"
-    textColor: "{colors.text}"
-    typography: "{typography.body-md}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.heading}"
+    typography: "{typography.nav-ui}"
     padding: 16px
   nav-link-hover:
     textColor: "{colors.gold}"
   hero:
     backgroundColor: "{colors.ink}"
     textColor: "#ffffff"
-    padding: 120px
+    padding: 72px
   hero-label:
     typography: "{typography.eyebrow}"
     textColor: "{colors.gold-light}"
-  lang-toggle:
-    backgroundColor: "rgba(15,25,35,0.65)"
+  seal-chop:
+    backgroundColor: "{colors.seal}"
     textColor: "#ffffff"
     rounded: "{rounded.xs}"
-    padding: 6px
-  lang-toggle-scrolled:
-    backgroundColor: "#faf8f5"
-    textColor: "{colors.muted}"
-    rounded: "{rounded.xs}"
+    padding: 3px
   site-header:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.text}"
-    padding: 18px
+    textColor: "{colors.heading}"
+    padding: 12px
   site-header-name:
     typography: "{typography.name-lockup}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.heading}"
   site-header-crumb:
     typography: "{typography.crumb}"
     textColor: "{colors.muted}"
+  lang-toggle:
+    backgroundColor: "transparent"
+    textColor: "{colors.heading}"
+    rounded: "{rounded.xs}"
+    padding: 10px
   chapter-title:
     typography: "{typography.chapter-title}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.heading}"
   pullquote:
     typography: "{typography.pullquote}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.heading}"
   interlude-warm:
     backgroundColor: "{colors.warm}"
     textColor: "{colors.text}"
-    padding: 88px
+    padding: 80px
   interlude-dark:
     backgroundColor: "{colors.ink}"
     textColor: "#ffffff"
-    padding: 88px
+    padding: 80px
   closing:
     backgroundColor: "{colors.ink}"
     textColor: "#ffffff"
-    padding: 100px
+    padding: 92px
+  reader-next:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.heading}"
+    padding: 56px
   colophon:
-    backgroundColor: "{colors.warm}"
-    textColor: "{colors.muted}"
-    padding: 72px
+    backgroundColor: "{colors.ink}"
+    textColor: "#ced6df"
+    padding: 52px
   link:
-    textColor: "{colors.teal}"
+    textColor: "{colors.cobalt}"
   link-hover:
     textColor: "{colors.gold}"
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.xs}"
   card-meta:
     textColor: "{colors.slate}"
     typography: "{typography.body-md}"
   skip-link:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
+    textColor: "{colors.heading}"
+    rounded: "{rounded.xs}"
     padding: 8px
   divider-hairline:
     backgroundColor: "{colors.border}"
@@ -183,506 +199,366 @@ components:
 
 # DESIGN.md — Civic Broadsheet
 
-Both the design system *and* the repo guide for `audreyt.org`, the single source of truth for the homepage and public essays. New essays, new speeches, and new components should land inside the conventions described here. `cyberambassador.tw` no longer serves its own copy: it 301-redirects to `audreyt.org`, and the public CC0 repo `audreyt/audreyt` is a downstream mirror of this one — see *Cross-site Sync*. Stand-alone essays default to zh-TW; the woven index (`index.html`) defaults first-time visitors to en-GB unless `?lang=` or a `zh*` device locale says otherwise — see *Cross-site Sync* for the resolution order.
+Both the design system *and* the repo guide for `audreyt.org`, the single source of truth for the illustrated-index homepage, stand-alone Broadsheet essays, and bilingual poetry recitals. New essays, speeches, poems, and components should land inside the conventions described here. `cyberambassador.tw` no longer serves its own copy: it 301-redirects to `audreyt.org`, and the public CC0 repo `audreyt/audreyt` is a downstream mirror of this one — see *Cross-site Sync*.
 
 ## Overview
 
-A literary broadsheet that happens to be a website. Long-form testimony and essays sit on cream paper, in a contemporary editorial serif (Spectral), with a single warm-metal accent (gold) used sparingly enough that it still reads as ceremonial. The CJK companion faces — Iansui for zh-TW (with a brush-script Kaiti TC reserved for emphasis) and Noto Serif JP / Noto Sans JP for Japanese — mirror the same gravitas in Mandarin and Japanese, so all three language modes feel like they were typeset by the same editorial hand rather than translated through a templating engine.
+An illustrated print monograph and literary broadsheet that happens to be a website. The homepage leads with an airy cream-paper **illustrated index** — Audrey's signature paired with a vertical cinnabar `唐鳳` seal, a woodblock-inspired mountain-and-tide portrait framed by orbital brass-and-ink linework, and three *In focus* prints opening directly into testimony, Civic AI, and poetry. Clicking into any stand-alone essay or recital turns the page inside the same publication via a shared sticky masthead bar, synchronized theme and language state, `@view-transition` cross-fades, and a shared `print-horizon.webp` midnight-ink chamber.
 
-The atmosphere is *quiet civic*: generous whitespace, deliberate asymmetry, the occasional always-dark island (`hero`, `interlude--dark`, `closing`) used to mark a turn in argument the way a chapter break does in a printed essay. Animations are present but restrained — staggered `fadeUp` reveals on first paint, a slowly orbiting hero emblem, scroll-triggered `.reveal` for chapter blocks. No bouncing, no parallax theatrics. The work is the work; the chrome stays out of the way.
+The atmosphere is *quiet civic print*: warm cream paper, deep indigo-midnight ink (`#0b1425`), architectural hairline rules instead of boxed cards, cobalt hyperlinks, restrained terracotta/vermilion highlights, and always-dark islands (`header.hero` on readers, `.pullquote`, `.dark-chamber`, `.interlude--dark`, `.closing`, `footer.colophon`) that mark narrative turns the way a dark plate or chapter break does in a printed book. CJK typography — Iansui for display/recitals, Noto Serif TC for long-form Broadsheet prose, Kaiti TC for emphasis and epigraphs, and Noto Serif/Sans JP for Japanese — ensures every language mode reads as typeset by the same editorial hand.
 
-The site has **no frameworks**, **no bundler**, and a **strict CSP** with SHA-256 hashes for every inline script and style. Page weight and decoding are budgeted carefully (`avif` → `webp` → `jpg` negotiation, two-stage font loading, CSS-only LQIP). Treat that minimalism as a feature: if a change adds a runtime dependency, it almost certainly does not belong here.
+The site has **no frameworks**, **no bundler**, and a **strict hash-only CSP** (`index.html` and `404.html`). Page weight and decoding are budgeted carefully (`avif` → `webp` → `jpg` negotiation, two-stage font loading, CSS-only LQIP). Treat that minimalism as a feature: if a change adds a runtime dependency, it almost certainly does not belong here.
 
 ## Colors
 
-The palette is rooted in a single warm neutral, a single deep neutral, and one accent. Everything else is a tuned utility tone.
+The palette pairs warm rag paper and deep midnight indigo with woodblock-inspired cobalt and vermilion accents, driven by CSS `light-dark()` so OS preference and explicit user overrides (`[data-theme="light"|"dark"]`) stay synchronized everywhere.
 
-- **Primary / Ink (#0f1923):** The page's voice — headlines, body type, and the *always-dark surface* used by `.hero`, `.interlude--dark`, and `.closing`. Never let dark mode swap this for the cream; those sections hard-code `color: #fff` and depend on this token staying dark.
-- **Secondary / Slate (#5a6577):** A cool quiet hue reserved for utility moments where `muted` is too dim and `text` is too warm. Used sparingly.
-- **Tertiary / Gold (#7d6430):** The sole interaction colour. Hover for navigation, anchors, and the name lockup. Strong on cream, dignified, never neon.
-- **Gold Light (#c9a961):** The companion accent for active states on dark surfaces — selected lang button, `.hero-label`, the `.cc0-mark` border, the dot in `.hero-label`.
-- **Teal (#2a7f8a):** Link colour. A blue-green with enough chroma to identify hyperlinks at a glance, faded to ~35% on the underline so the line reads as a hint rather than a stamp.
-- **Neutral / Paper (#faf8f5):** Page background. A warm off-white that softens the ink. Pure white is reserved for `surface` (cards) where a hard step up in lightness signals "this is a separate object."
-- **Warm (#f4f1ec):** The lifted band — `.bio`, `.interlude--warm`, `.colophon`. One tonal step warmer than paper, enough to register as its own surface without needing borders.
-- **Surface (#ffffff):** Card/skip-link surface. The only pure white in the system.
-- **Text (#2c3e50):** Body type. Slightly cooler than ink so paragraph copy reads as content, not headline.
-- **Muted (#5f6a7d):** Captions, crumbs, colophon copy, secondary metadata.
-- **Border (#e0ddd7):** Hairline rules. Warm enough to disappear into paper, dark enough to register when needed.
+- **Ink (`--ink: #0b1425`):** Always-dark midnight surface used by reader heroes, `.interlude--dark`, `.closing`, `.pullquote`, `.dark-chamber`, and dark colophons. **Never swap `--ink` in dark mode** — those chambers hard-code light/cream foregrounds and depend on `--ink` staying dark.
+- **Ink Soft (`--ink-soft: #132039`):** Lifted surface inside always-dark chambers.
+- **Seal (`--seal: #c23a1c`):** Deep cinnabar stamp red (5.36:1 contrast against `#fff`, WCAG AA). Used exclusively for the vertical `唐鳳` chop across `/` and all readers (`404.html` included), and high-contrast light-on-red states such as `.dialogue-card:hover .thumb::after`.
+- **Sun (`--sun: #f7532b`):** Bright vermilion reserved strictly for decorative strokes, nav hover underlines, eyebrow ticks, orbit accents, and scrollspy indicator dots — **never** behind small white text.
+- **Gold / Terracotta (`--gold: light-dark(#b0361b, #ff9874)`):** Primary editorial accent — section eyebrows, chapter numerals, hover states, and active controls.
+- **Gold Light (`--gold-light: #ffa380`):** Companion warm-peach accent on always-dark `--ink` surfaces (`.hero-label`, `.closing-final`, `.film-quote` left rule, dark colophon links, hero/footer SVGs). Replaces legacy brass `rgba(201,169,97,…)` values.
+- **Cobalt (`--cobalt: light-dark(#184b90, #8cbfff)`):** Primary hyperlink blue, with a ~38% opacity underline that sharpens to full colour on hover (`--gold`). In `essay.css`, `--teal` aliases `var(--cobalt)` for backwards compatibility with legacy essay rules.
+- **Teal (`--teal: light-dark(#146572, #74cfcb)` on index):** Secondary woodblock mineral hue used in the 6-Pack of Care system and homepage accents.
+- **Paper (`--paper: light-dark(#f9f7ef, #101928)`):** Page ground — warm cotton rag in light mode, deep indigo night in dark mode.
+- **Warm (`--warm: light-dark(#f1ede1, #162235)`):** Lifted editorial band (`.band-warm`, `.bio`, `.interlude--warm`, `.author`).
+- **Surface (`--surface: light-dark(#ffffff, #1b2940)`):** Crisp foreground surface for search inputs, `.readbar`, `.totop`, and `.skip-link`.
+- **Heading (`--heading: light-dark(#0b1425, #f5efe2)`):** Display and structural headings.
+- **Text (`--text: light-dark(#22313f, #d3d7df)`):** Long-form reading prose.
+- **Muted (`--muted: light-dark(#525f6d, #98a4b5)`):** Secondary copy, crumbs, colophon notes, captions.
+- **Slate (`--slate: light-dark(#394751, #bdc8d2)`):** Mid-contrast utility tone for metadata, captions, and light-mode orrery dust.
+- **Border (`--border: light-dark(#dcd7c9, rgba(245, 239, 226, 0.14))`):** Hairline structural rules.
 
-### Dark mode
+### Dark mode & shared theme persistence
 
-The site flips most tokens for `@media (prefers-color-scheme: dark)`, but with **one strict carve-out: `--ink` stays `#0f1923`**. `.hero / .interlude--dark / .closing` use `var(--ink)` as a literal "always-dark surface" name, not a semantic foreground colour, and their text is hard-coded `#fff`. Swapping `--ink` to cream in dark mode renders those sections as white-on-cream and is a regression. See *Do's and Don'ts*.
-
-Dark-mode replacements used by the index template (`src/styles/base.css`):
+Both `src/styles/base.css` (index) and `src/styles/essay.css` (all 6 readers) declare `color-scheme: light dark` on `:root` and override `:root[data-theme="light"] { color-scheme: light; }` / `:root[data-theme="dark"] { color-scheme: dark; }`. Every semantic colour uses CSS `light-dark(lightVal, darkVal)`.
 
 | Token | Light | Dark |
 |:------|:------|:-----|
-| paper | `#faf8f5` | `#111820` |
-| warm | `#f4f1ec` | `#161e28` |
-| surface | `#ffffff` | `#1c2535` |
-| heading | `#0f1923` | `#e8e4dc` |
-| text | `#2c3e50` | `#b8b4ac` |
-| muted | `#5f6a7d` | `#8a96a8` |
-| border | `#e0ddd7` | `rgba(255,255,255,0.1)` |
-| gold | `#7d6430` | `#c9a961` |
-| teal | `#2a7f8a` | `#4bc3d4` |
+| `--ink` *(invariant)* | `#0b1425` | `#0b1425` |
+| `--seal` *(invariant)* | `#c23a1c` | `#c23a1c` |
+| `--sun` *(invariant)* | `#f7532b` | `#f7532b` |
+| `--paper` | `#f9f7ef` | `#101928` |
+| `--warm` | `#f1ede1` | `#162235` |
+| `--surface` | `#ffffff` | `#1b2940` |
+| `--heading` | `#0b1425` | `#f5efe2` |
+| `--text` | `#22313f` | `#d3d7df` |
+| `--muted` | `#525f6d` | `#98a4b5` |
+| `--slate` | `#394751` | `#bdc8d2` |
+| `--border` | `#dcd7c9` | `rgba(245, 239, 226, 0.14)` |
+| `--cobalt` | `#184b90` | `#8cbfff` |
+| `--gold` | `#b0361b` | `#ff9874` |
+| `--gold-light` | `#ffa380` | `#ffa380` |
+| `--teal` *(index)* | `#146572` | `#74cfcb` |
 
-Stand-alone essay pages (`transparent-horse.html`, `collaborative-immune-system.html`, `good-enough-ancestor.html`) inline an equivalent dark map. **Do not include `--ink` or `--paper-dark-surface` swaps for `.hero / .interlude--dark / .closing`** — they are always-dark by design.
+The 3-state theme switcher (`#theme-btn` — Auto / Paper / Night) lives in the homepage `<nav>` and all 6 readers' `<header class="site">`. They share the single key `localStorage.theme` (`'light'` | `'dark'`, removed for `'auto'`), applying `root.dataset.theme` synchronously before first paint to prevent theme flash, cycling via `nextTheme()` (`auto` → opposite of OS → OS → `auto`) so the first click always visibly flips the theme, and briefly adding `:root.theming` on manual toggle for a smooth 0.32 s cross-fade. The two Reprint Idiom pages (`humanist-review.html`, `noema-pace.html`) retain their own self-contained `.themeBtn` script (reading and writing the same `localStorage.theme` key at the end of `<body>`, storing `'auto'`, and cycling `auto → light → dark`).
+
+**Never** write dark-mode colour overrides using bare `@media (prefers-color-scheme: dark)` without guarding `:root:not([data-theme="light"])` and pairing `:root[data-theme="dark"]` — otherwise manual Light/Dark switching breaks contrast (e.g. dark ink on dark paper or inverted signatures on cream). Prefer `light-dark()` wherever a colour property accepts it.
 
 ## Typography
 
-Two Latin faces and three CJK faces share the page:
+Three self-hosted Latin families and four CJK faces share the publication (`font-synthesis: none` throughout):
 
-- **Spectral** — the editorial voice. A contemporary serif used for both display *and* body: hero headlines, section titles, pullquotes, chapter titles, name lockup, award years, publication titles, and all long-form reading copy. Variable weights 300 / 400 / 500 / 600 / 700; italic at 400 / 500 / 600 / 700. Used at sizes from 1.02 rem (name lockup) up to a hero clamp ceiling of 6 rem. The page reads as typography on paper because the body is the same family as the display, not a competing sans.
-- **Source Sans 3** — the UI furniture. A humanist sans, weights 400 / 500 / 600, used only for small tracked-uppercase chrome: navigation links, eyebrow labels (`.hero-label`, `.section-label`), breadcrumbs, lang toggle, work/dialogue/essay metadata. Never used for long-form body copy — its job is to recede so the serif carries the page.
-- **Iansui** — Mandarin display and body counterpart. `--serif-cjk: 'Iansui', 'PingFang TC', 'Songti TC', Georgia, serif`; `--cjk: 'Iansui', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif`. Paired with Spectral at the same heading sizes so zh-TW mode looks typeset, not transliterated. The index preloads a critical-glyph subset (`iansui-critical.woff2`) and loads the rest (`iansui-index.woff2`) after first paint.
-- **Kaiti TC** (`'Kaiti TC', 'DFKai-SB', 'BiauKai', 'STKaiti'`) — a brush-script cursive reserved for `<em>` and `<blockquote>` in zh-TW mode. Substitutes for Latin italic emphasis, which Mandarin does not idiomatically take.
-- **Noto Serif JP / Noto Sans JP** — Japanese counterparts. Used on `collaborative-immune-system.html` and any other page that ships a ja mode. Bold (700) substitutes for italic emphasis.
-- The **reprint idiom** (`humanist-review.html`, see *Reprint Idiom*) carries its own stack — Noto Serif TC 400–900 for display and body, Spectral as Latin companion, Red Hat Mono for labels — because the host publication's identity leads there.
+- **Spectral** — editorial serif for display headlines, chapter titles, pullquotes, and all Latin long-form reading copy. Relaxed display tracking (`-0.032em` to `-0.02em`) lets serifs breathe.
+- **Outfit** (`/fonts/outfit.woff2`, variable 100–900) — geometric humanist sans for navigation links, controls, and clean UI actions across both `/` and all 6 readers (falling back to Source Sans 3 / system sans).
+- **Monaspace Argon** (`/fonts/monaspace-argon-400.woff2`) — editorial monospace for eyebrows, folio indices (`01`–`10`), `PL. 01–04` plate captions, breadcrumbs, `.readbar` numerals/percentages, `CC0` marks, and `404.html` chrome.
+- **Iansui** — Mandarin display, UI chrome, homepage body, and poetry recital face. Self-hosted in two subset waves on `/` (`iansui-critical.woff2` + `iansui-index.woff2`); loaded via Google Fonts on stand-alone readers.
+- **Noto Serif TC** — loaded via Google Fonts (`400;600;700`) on all three Broadsheet prose essays (`transparent-horse.html`, `good-enough-ancestor.html`, `collaborative-immune-system.html`) for zh-TW reading body (`1.1rem / 2.05`, `0.035em` tracking) and 700-weight headings.
+- **Kaiti TC** (`'Kaiti TC', 'DFKai-SB', 'BiauKai', 'STKaiti'`) — brush-script cursive for zh-TW emphasis (`<em>`), blockquotes, closing lines, and the homepage zh-TW hero quote.
+- **Noto Serif JP / Noto Sans JP** — Japanese display and body stack on `collaborative-immune-system.html` (bold 700 substitutes for italic emphasis).
+- **Reprint Idiom faces** — `humanist-review.html` and `noema-pace.html` carry their own host-magazine stacks (justfont 蘭陽明體/蘭陽黑體, system SC/JP Mincho, self-hosted Spectral Latin).
 
 ### Two-stage font loading (index only)
 
-The woven `index.html` ships fonts in two waves to eliminate FOIT/FOUT on the nav-logo. Fonts are self-hosted from `/fonts/*.woff2` (not base64-inlined); the CSP pins `font-src 'self'`:
+The woven `index.html` ships self-hosted `/fonts/*.woff2` in two waves (`font-src 'self'`):
 
-1. **Stage 1 (in `<head>`):** `<link rel="preload">` for `spectral-700.woff2` (the nav-logo weight) and `iansui-critical.woff2` (a critical-glyph Iansui subset covering the CJK characters in the hero/logo). A Stage-1 `@font-face` declares Spectral 700 with `font-display: block`; the Iansui `@font-face` rules (in `src/styles/iansui.css`, with `unicode-range` splits) are inlined via `{{style:iansui}}`.
-2. **Stage 2 (after `<nav>`):** `src/styles/fonts-stage2.css` declares the remaining `@font-face` rules — full Spectral (300 / 400 500 / 600), Source Sans 3 (400 600), and the Iansui rest-glyph subset (`iansui-index.woff2`, loaded by `src/scripts/fonts-load.js`). Spectral italic (400 500 / 600 700) is declared later in `components.css`. All reference `/fonts/*.woff2` URLs. Same families/weights as Stage 1, so the hand-off is invisible.
+1. **Stage 1 (in `<head>`):** `<link rel="preload">` for `spectral-400.woff2`, `spectral-400i.woff2`, `outfit.woff2`, `monaspace-argon-400.woff2`, and `iansui-critical.woff2`. `src/styles/base.css` declares Stage-1 Spectral (`300`, `400`, `400i`, `700` with Latin `unicode-range` so CJK punctuation stays in the CJK face), `Outfit`, and `Monaspace Argon`; `src/styles/iansui.css` declares the critical Iansui subset.
+2. **Stage 2 (after `<nav>`):** `src/styles/fonts-stage2.css` declares remaining Spectral weights (`500`, `600`, italic `500–700`) and `src/scripts/fonts-load.js` loads the rest-glyph Iansui subset (`iansui-index.woff2`).
 
-Stand-alone essay pages load Spectral + Source Sans 3 + Iansui from Google Fonts (`<link>` to fonts.googleapis.com — `family=Spectral:ital,wght@…&family=Source+Sans+3:wght@…&family=Iansui`). The ja-mode essay also loads Noto Serif JP / Noto Sans JP. Acceptable because those pages are visited from links rather than referenced as a brand-anchored homepage.
+Stand-alone readers self-host `Outfit` and `Monaspace Argon` from `/fonts/*.woff2` (via `essay.css`) and load `Spectral`, `Source Sans 3`, `Iansui` (plus `Noto Serif TC` on Broadsheet essays, and `Noto Serif/Sans JP` on the trilingual essay) from Google Fonts.
 
 ### Typography levels
 
 | Token | Usage |
 |:------|:------|
-| `display-hero` | Stand-alone essay hero (`<header class="hero"> h1`). Clamp ceiling 6 rem. |
-| `display` | Index hero. Clamp ceiling 5 rem. |
-| `headline` | `section h2`. |
-| `chapter-title` | Essay `.chapter-title`. |
-| `subtitle-italic` | `.hero-subtitle` on essays and index. |
-| `pullquote` | `.interlude blockquote`, `.chapter-body blockquote`. |
-| `lede` | `.hero-lede` on essays. |
-| `body-lg` | Essay `.chapter-body p` (1.1rem / 1.85). |
-| `body-md` | Index `.section p` and default body (1.05rem / 1.7). |
-| `name-lockup` | `header.site .name`. |
-| `eyebrow` | `.hero-label`, `.section-label`. Always `text-transform: uppercase`, ~0.2em tracking, paired with `gold` or `gold-light`. |
-| `crumb` | `header.site .crumbs`. Smaller, tighter tracking than `eyebrow`. |
+| `display` | Homepage hero `h1` (`min(7.94vw, 115px)`, `-0.032em`). |
+| `display-hero` | Reader `<header class="hero"> h1` (`clamp(2.6rem, 6.2vw, 5rem)`, `-0.025em`). |
+| `headline` | Homepage `.section h2` (`clamp(2.25rem, 4.25vw, 4.5rem)`, `-0.03em`). |
+| `chapter-title` | Reader `.chapter-title` (`clamp(1.6rem, 3vw, 2.4rem)`). |
+| `subtitle-italic` | Reader `.hero-subtitle` (`clamp(1.08rem, 2vw, 1.45rem)`). |
+| `pullquote` | `.interlude blockquote`, homepage `.pullquote blockquote`. |
+| `lede` | Reader `.hero-lede` (`clamp(1rem, 1.35vw, 1.12rem)`). |
+| `body-lg` | Reader `.chapter-body p` (`clamp(1.06rem, 1.35vw, 1.18rem)` prose; `clamp(1.08rem, 1.4vw, 1.2rem)` poetry). |
+| `body-md` | Homepage `.section p` (`1.05rem / 1.76`). |
+| `name-lockup` | `header.site .name` (`1.24rem`, 600). |
+| `nav-ui` | Homepage `<nav>` & reader controls (`Outfit`, `0.92–1rem`). |
+| `eyebrow` | `.hero-label`, `.section-label`, `.genre`, `.reader-next-kicker` (`Monaspace Argon`, uppercase, `0.115–0.16em`). |
+| `crumb` | `header.site .crumbs` (`Monaspace Argon`, `0.7rem`, switches to `--cjk` in zh-TW). |
 
-Font sizes are tokenised in `rem` for clarity, but in CSS they are wrapped in `clamp(min, viewport, max)` so the display sizes scale fluidly. The `rem` value in the YAML is the **upper bound (max)** of that clamp.
+### CJK typesetting & poetry boundary
 
-### CJK overrides per language
-
-The stand-alone essay pages contain blocks of the form `html:has(#lang-zh:checked) .hero h1 { font-family: var(--serif-cjk); ... }`. When you add a new typography rule, give it the matching `:has(#lang-zh:checked)` and `:has(#lang-ja:checked)` overrides; otherwise zh-TW and ja modes will fall back to the Latin face's CJK fallback (usable but not typeset).
+`src/styles/essay.css` (and `src/styles/base.css` on `/`) applies progressive CJK typesetting to long-form prose: `hanging-punctuation: first allow-end last`, `text-spacing-trim: trim-start`, `line-break: strict`, and `text-align: justify; text-justify: inter-ideograph` on `.chapter-body` / `.hero-lede`. Poetry readers carry `<body class="reader-poetry">` so `essay.css` explicitly preserves **ragged-right (`text-align: left`)** verse lines and centres the opening `.hero-lede` stanza under `<h1>`.
 
 ## Layout
 
-A single fluid column, breakpointed at 1024 / 768 / 480 px, with max-widths chosen for the *kind* of content rather than a universal grid:
+Fluid single-column editorial rhythm using `--measure: min(88%, 1280px)` for full-width mastheads, index bands, and reader `header.site .site-inner`, stepping down by content lane:
 
-- **1200 px** — `.nav-content`, `.section` (index hero, sectioned home page). The widest container.
-- **860 px** — `.chapter`, `header.site`. The reading lane of essays. Matches the breadcrumb lockup so navigation aligns with prose.
-- **800 px** — `.section-narrow`, `.interlude blockquote`.
-- **680 px** — `.chapter-body`, `.divider`, `.closing .chapter-body`. The body text lane.
-- **640 px** — `.hero-lede`. Slightly narrower than body so the opening paragraph centers visually under the hero h1.
-- **620 px** — `.hero-content` (index). Asymmetric: hero portrait occupies the right 65%, content the left 620 px.
-
-### Section padding scale
-
-Stand-alone essays use clamp-based padding throughout (no per-breakpoint overrides for most spacing). Index uses explicit breakpoints because the nav must compress at 1024 / 768.
-
-| Scale | Use |
-|:------|:----|
-| `xs: 4px` | Micro-rhythm (hero-label dot spacing, cc0-mark internal). |
-| `sm: 8px` | Inline gap, lang toggle internal padding (~6–10px). |
-| `md: 16px` | Default paragraph margin, gallery gap. |
-| `lg: 24px` | Mobile gutter; `header.site` mobile padding. |
-| `xl: 48px` | Standard horizontal page padding; `.chapter` padding. |
-| `2xl: 80px` | Desktop horizontal page padding; `.nav-content`, `.section`. |
-| `3xl: 120px` | Hero vertical breathing room. |
-
-Mobile breakpoints collapse the desktop scale: nav and section paddings drop from 80 → 48 → 24 px at 1024 / 768.
+- **1280 px (`--measure`)** — homepage `<nav>`, `.hero-grid`, `.selection`, `.section`, `.divider-arc`, and reader `header.site .site-inner`.
+- **900 px** — reader `.hero-content`.
+- **860 px** — `.chapter`, `.reader-next-inner`.
+- **680 px** — Broadsheet prose `.chapter-body`, `.divider`.
+- **640 px** — Broadsheet `.hero-lede`, `.closing-final`.
+- **600 px** — Poetry recital `.chapter-body` (`body.reader-poetry`); `560 px` centred poetry `.hero-lede`.
 
 ## Elevation & Depth
 
-The system is **predominantly flat**. Depth comes from tonal layering, not shadow:
+Predominantly flat, building hierarchy through tonal bands and hairline borders rather than drop shadows:
 
-- `paper` (background) → `warm` (`.bio`, `.colophon`, `.interlude--warm`) → `surface` (cards) is the tonal ladder.
-- The always-dark island (`ink` background) is the strongest "depth" signal — a section that is structurally below paper but ceremonially above.
+- `paper` → `warm` (`.band-warm`, `.bio`, `.interlude--warm`, `.author`) → `surface` (`.readbar`, `.totop`, inputs).
+- Always-dark `--ink` chambers (`.pullquote`, `.dark-chamber`, reader `header.hero`, `.interlude--dark`, `.closing`, `footer.colophon`) provide structural depth without cards.
 
-Real shadows are reserved for **state changes only**:
-
-- `nav.scrolled` — `box-shadow: 0 2px 16px rgba(0,0,0,0.06)` (hairline lift on scroll).
-- `.nav-links.open` (mobile dropdown) — `box-shadow: 0 8px 24px rgba(0,0,0,0.08)`.
-- `.lightbox` (gallery zoom) — heavier modal shadow.
-- Dark-mode `.image-illustration img` — `box-shadow: 0 10px 30px rgba(0,0,0,0.35)`.
-
-If a new component "needs a shadow," prefer adding a hairline border in `--border` or tonal step in `--warm` first.
+Shadows are reserved strictly for floating overlays and state elevation: `#site-index` dialog backdrop, `.readbar` & `.totop` (`0 6px 20px rgba(11, 20, 37, 0.12)`), `.lightbox`, and dark-mode `.image-illustration img`.
 
 ## Shapes
 
-Architectural sharpness throughout. Corner radii are deliberately minimal so the page reads as typography on paper rather than as a UI:
+Architectural sharpness throughout (`--radius-xs: 0`, `--radius-sm: 0`). Images, woodblock print mats, the vertical `唐鳳` chop, buttons, `.totop`, `.cc0-mark`, and language toggles are sharp-cornered. Intentional exceptions:
 
-- `xs: 3px` — `.lang-toggle`, `.cc0-mark`, hero `.lang-btn`.
-- `sm: 4px` — `.skip-link`, `.lang-toggle` (essays), `.image-illustration img`.
-- `full: 9999px` — none used.
-
-Hero portraits, illustration tiles, video posters, and gallery figures are all sharp-cornered. Do not introduce pill shapes or rounded buttons without strong justification.
+- `.hero-scroll` primary CTA on `/` (`border-radius: 100px` pill).
+- `.readbar` floating progress strip (`border-radius: 2px`).
+- Circular micro-indicators: `.rail a i` scrollspy dots, `.award-dot`, `.work-num::before`, and `.dialogue-card .thumb::after` play badge.
 
 ## Components
 
-Document each by its purpose and the tokens it draws on. New components should compose existing tokens before introducing literal values.
+### `nav` (homepage)
 
-### `nav` (index only)
+Sticky translucent top bar (`background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border)`). Left: inline signature SVG + vertical `--seal` `唐鳳` chop. Centre: links strictly in page reading order (`Writing | Civic AI | Film ↗ | Talks | About | Connect` / `文集 | 仁工智慧 | 紀錄片 ↗ | 演講 | 關於 | 聯絡`) with continuous scroll-spy underlining. Right: `#site-index` search trigger (`⌘K` shortcut), 3-state `#theme-btn` (Auto / Paper / Night), language toggle, and mobile menu toggle.
 
-Fixed top bar. `backdrop-filter: blur(16px)` over `--nav-bg` (paper at 96% alpha). Gains a hairline `border-bottom` and a soft shadow on scroll (`nav.scrolled`). Logo is `name-lockup` weight (700 subset). Links use `body-md`; hover is `gold`.
+### `hero` (homepage vs readers)
 
-### `hero` (always-dark)
+- **Homepage (`src/index.template.html`):** Light-paper two-column `.hero-grid` (49% / 51%). Left: vermilion-ticked eyebrow, Spectral `h1` (`Audrey Tang` / animated calligraphy nameplate SVG), italic/Kaiti hero quote, pill CTA (`Explore the work`) + secondary link (`About & roles`). Right: `assets/audrey-tide.webp` mountain-and-tide portrait layered between `.atlas-back` and `.atlas-front` orbital SVGs, captioned `PL. 01–04 · Portraits` linking into the 4-plate CSS `:target` lightbox.
+- **Stand-alone readers (`essay.css`):** Always-dark `--ink` chamber anchored at the bottom by `assets/print-horizon.webp` (the same horizon print used by the homepage's geothermal pullquote). Vertical budget (`min-height: min(calc(100svh - 68px), 840px)`) keeps eyebrow, `h1`, subtitle, lede, ridge art, and `READ ↓` composed inside a single desktop viewport. Decorative `.hero-year` watermarks sit high in the upper-right sky, clear of the ridge, and hide on narrow mobile viewports.
 
-`background: var(--ink)`, `color: #fff`, `min-height: 100svh`. Composed of:
+### `selection` — In Focus prints (homepage)
 
-- `.hero-label` — `eyebrow`, colour `gold-light`.
-- `h1` — `display-hero` (essays) or `display` (index).
-- `.hero-subtitle` — `subtitle-italic`, colour `rgba(255,255,255,0.6)`.
-- `.hero-lede` — `lede`, colour `rgba(255,255,255,0.72)`.
-- Decorative: `.hero-year` (huge clamp-sized gold-tinted year, ~3.5% opacity, bottom-right), `.hero-emblem` or `.hero-crystal` (SVG line drawing with a slowly orbiting child ring), `.hero-portrait` (index only, 65% right column).
-- Reveal sequence: `fadeUp` animation with staggered `animation-delay` (0.3 → 0.5 → 0.7 → 0.95 s). The `.hero-emblem`/`.hero-crystal` drifts in later (`driftIn` keyframe at 1.6 s).
+Three-column woodblock showcase (`print-ancestor.webp`, `print-care.webp`, `print-rewilding.webp`) framed in subtle museum mats (`--warm` fill, hairline `--border`), introducing Testimony, Civic AI, and Poetry with `Monaspace Argon` / `Iansui` genre eyebrows.
 
-### `lang-toggle`
+### `site-header` & controls (all 6 readers)
 
-Two variants depending on page:
-
-- **Two-language essays (`transparent-horse`, `good-enough-ancestor`):** single `<label>` linked to a hidden `<input type="checkbox" id="lang-zh">`. The label shows `華文` or `EN` depending on which language is active.
-- **Three-language essays (`collaborative-immune-system`):** three `<label>`s linked to a hidden `<input type="radio" name="lang">` triad (`lang-en`, `lang-zh`, `lang-ja`).
-
-Both variants are positioned `fixed; top: 24px; right: 24px;`, render against the hero on the dark background, and switch to a `scrolled` palette via JS once the user moves past the hero (`.lang-toggle.scrolled` swaps to paper background, muted text, with the same active highlighting in `gold`).
-
-### `site-header` (essays)
-
-Top-of-page breadcrumb lockup, links back to `/`. Pattern:
+Sticky full-bleed translucent top bar matching the homepage `<nav>` (`68px` desktop, `58px` mobile, hairline `border-bottom`):
 
 ```html
 <header class="site">
-  <a class="name" href="/">Audrey&nbsp;Tang <span class="cjk">唐鳳</span></a>
-  <div class="crumbs">
-    <span>Essay Title</span>
-    <span class="cjk-tag">
-      <span lang="en-GB">Testimony</span>
-      <span lang="zh-TW">證詞</span>
-      <span lang="ja">証言</span>     <!-- omit if essay is bilingual -->
-    </span>
-  </div>
+    <div class="site-inner">
+        <a class="name" href="/">Audrey&nbsp;Tang <span class="cjk">唐鳳</span></a>
+        <div class="crumbs">
+            <span><span lang="en-GB">Essay Title</span><span lang="zh-TW">篇名</span></span>
+            <span class="cjk-tag"><span lang="en-GB">Genre</span><span lang="zh-TW">體裁</span></span>
+        </div>
+        <div class="site-controls">
+            <button type="button" id="theme-btn" class="theme-toggle needs-js" ...>...</button>
+            <label for="lang-en" class="lang-toggle" role="button" tabindex="0" ...>...</label>
+        </div>
+    </div>
 </header>
 ```
 
-CSS in each essay file under `/* ── SITE HEADER (links back to homepage, matching pi.audreyt.org / audreyt.box) ── */`. The `name` uses `name-lockup` typography, the `crumbs` use `crumb`. The header is `max-width: 860px` to align with `.chapter`. It is hidden in print and given a tighter mobile padding at the 768 px breakpoint.
+- `header.site .name` leads with a terracotta `←` arrow and ends with the vertical `--seal` `唐鳳` chop.
+- `.crumbs` renders beside a hairline vertical divider (`Monaspace Argon` in EN, `--cjk` in zh-TW, `--sans-ja` in ja) and hides below `840px`.
+- `.site-controls` houses the shared 3-state `#theme-btn` and language toggle (2-lang checkbox `<label>` or 3-lang radio group on `collaborative-immune-system.html`). All toggles handle `Enter` and `Space` keydown events.
 
-### `chapter`, `chapter-head`, `chapter-body`
+### `chapter`, `interlude`, `closing` (readers)
 
-Essay narrative block. `.chapter` is 860 px max, padded by `xl`. `.chapter-head` carries the `chapter-num` (large script numeral in serif 300 weight) and `chapter-title` (semibold serif). `.chapter-body` is 680 px max, body type at `body-lg`.
+- `.chapter` (`860px` max) with centred `.chapter-num` (`var(--gold)`) and `.chapter-title`. `.chapter-body` (`680px` prose; `600px` poetry) with Kaiti emphasis in zh-TW (bold in ja) and left-ruled blockquotes.
+- `.interlude--warm` (`--warm` + top/bottom hairlines) and `.interlude--dark` (`--ink` + `--gold-light` pullquote).
+- `.closing` (`--ink`, always-dark) with `.closing > .chapter { padding: 0; }` in CSS (zero inline `style="..."` attributes) and `.closing-final` separated by a `color-mix(in srgb, var(--gold-light) 28%, transparent)` rule.
 
-`em` inside `.chapter-body` is **italic in en/ja, brush-script in zh-TW** (`font-family: var(--cursive); font-style: normal`). Blockquotes follow the same substitution.
+### `author`, `reader-next` & `colophon` (readers)
 
-### `pullquote` / `interlude`
+- **`.author` (Broadsheet essays):** `--warm` band with Audrey's signature SVG linked to `/` and localized bio (EN / ZH-TW / JA). Signature dark-mode inversion is gated cleanly on `:root:not([data-theme="light"])` + `:root[data-theme="dark"]`.
+- **`.reader-next` (all 6 readers):** Cardless hairline-ruled two-column spread on `--paper` right above `footer.colophon`. Left column returns to `/#essays` or `/#poems`; right column links to the next piece in the curated 6-reader cycle (*Good Enough Ancestor* → *Collaborative Immune System* → *Transparent Horse* → *Rewilding the Web* → *Pass Pulled, Convene the Ensemble* → *Ours* → *Good Enough Ancestor*), localized in EN / ZH-TW / JA. Print-hidden.
+- **`footer.colophon`:** Always-dark `--ink` chamber with rotating footer orrery SVG, sharp `Monaspace Argon` `CC0` badge, and localized provenance + CC0 1.0 dedication.
 
-`.interlude` is a full-bleed band between chapters, padded `88px lg`. Two variants:
+### Cardless ledgers & Dark Chamber (homepage)
 
-- `.interlude--warm` — `warm` background, hairline borders top and bottom. For reflective beats inside the narrative.
-- `.interlude--dark` — `ink` background, white text. For tonal-shift moments. **Treats `--ink` as always-dark; see *Do's and Don'ts*.**
+The redesigned index replaces boxed cards with hairline-ruled editorial spreads: `.essay-bar` + `.essay-card--featured` (vermilion left bar visible in both EN and zh-TW), dynamic bibliography (`12 publications · 2024–2026`), `.credentials` three-pillar dossier strip above `.bio-grid` + `.bio-roles`, `.awards-ledger`, `.work-grid` + `.case-study`, and `.dark-chamber` (Portrait Study `PL. 03` prelude + projector-beam door to `audreyt.box`).
 
-The blockquote inside is `pullquote` typography, italic in Latin, Kaiti in zh-TW, bold in ja.
+### Reader aids (Broadsheet essays)
 
-### `closing`
+Standard across all three Broadsheet essays (JS-gated, no-JS safe, print-hidden):
 
-The final dark island at the end of each essay. `ink` background, white text, `100px lg` padding. Often paired with `.closing-final` (a centred italic sign-off in `pullquote` typography).
+- **`.rail`** — fixed left scrollspy dots (`≥1180px`) with `var(--sun)` active dot and `Monaspace Argon` numeral labels.
+- **`.readbar`** — sharp `2px`-radius frosted floating bar on `--surface` showing numeral chip, language-following section title, tabular-nums read %, and `Copy link` anchor button.
+- **`.totop`** — sharp `40×40px` hairline square back-to-top button (`var(--surface)`, `var(--mono)`), honouring reduced motion.
+- **`.divider-mark`** — tiny orbiting orrery dot between chapters (`essay.css`, motion opt-in).
+- **Living hero SVGs** — subtle breathe/orbit/glint animations (`prefers-reduced-motion: no-preference`), harmonized in `--gold-light` peach-vermilion strokes.
 
-### `colophon`
+### Cross-page transitions
 
-Page-foot metadata block. `warm` background, `muted` text, `eyebrow` `cc0-mark` (gold border, uppercase). Carries the licence statement and the publication date.
+All primary pages (`index.html`, all 6 readers, `404.html`, `humanist-review.html`, and `noema-pace.html`) opt into smooth cross-document view transitions when motion is allowed:
 
-### `card` (index)
+```css
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-group(root) { animation-duration: 220ms; }
+}
+```
 
-Used by `.award-card`, `.case-study`, `.work-item`, `.featured-outlet`. All flat: `surface` or `warm` background, hairline `border`, minimal padding, hover lifts colour or border to `gold` rather than introducing shadow.
+## Reprint Idiom (`humanist-review.html` & `noema-pace.html`)
 
-### `link`
+Magazine reprints are self-contained translations of pieces published elsewhere where the host publication's identity leads the design. They live **outside** the `essay:base` weave (no sentinel comments, own palette/typography/chrome), while sharing three site-wide continuity contracts: `<header class="site">` linking back to `/`, `localStorage.theme` synchronization, and `@view-transition { navigation: auto; }`.
 
-`color: teal; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);` Hover transitions colour to `gold` over 0.2s.
+- **`humanist-review.html` (zh-TW):** Coral / peach / plum palette, justfont 蘭陽明體 & 蘭陽黑體, halftone butterfly plate, TOC grid, plum vertical-rl finale.
+- **`noema-pace.html` (30 languages):** Forest / amber / vermilion on stone paper, 1,000-dot cohort stag plate (`tools/build-noema-pace-art.mjs`), dynamic 30-language selector (`?lang=` → `localStorage['noema-lang']` → legacy `zh-script` → `navigator.languages` → `zh-TW`), lazy-loaded justfont kit for `zh-TW` only, RTL & script-specific typography support.
 
-## Reprint Idiom (humanist-review.html)
+At `n = 2`, shared reprint chrome remains inline per file; if a third reprint lands, extract `src/styles/reprint.css` with a second sentinel pair in `pre-commit.ts`.
 
-`humanist-review.html` introduces a second, deliberately separate page idiom: the **magazine reprint** — a single-language zh-TW translation of a piece published elsewhere, where the host publication's identity (not Civic Broadsheet's) leads the design. It is fully self-contained and lives **outside** the `essay:base` weave: no sentinel comments, its own tokens, its own chrome. To build the next reprint, copy `humanist-review.html` as the skeleton — this section is the map; the file is the template.
-
-### Publication-specific (do not port into Broadsheet essays)
-
-- Palette: coral / peach / plum on warm paper (`--coral`, `--peach`, `--plum`, `--cream`, `--shell`) — The Humanist Review's identity, not ours.
-- Type: justfont 蘭陽明體 (Light/Bold) for body/emphasis, 蘭陽黑體 (Bold/Heavy) for display and headings, system monospace for labels.
-- The plum always-dark closing band and the vertical-rl finale with Kaiti signature.
-- `em` rendered as 著重號 text-emphasis dots — in the reprint's coral. Broadsheet essays choose per page between Kaiti substitution (`good-enough-ancestor`, `collaborative-immune-system`) and gold 著重號 (`transparent-horse`); pick ONE per page, never both.
-
-### Reader aids (now standard on Broadsheet essays)
-
-Originally reprint chrome; per Audrey's 2026-07-21 steer, the reader-aid set is now ported into every Broadsheet essay in the house skin (gold/ink tokens, Source Sans 3 labels). The per-essay `<script>` holds a `SECS` array (`[id, numeral, EN title, zh title(, ja title)]`); the rail and readbar key off it, and the lang-change handler calls `renderLoc()` so titles follow the toggle. All JS-gated and no-JS safe; everything below is print-hidden.
-
-- **rail** — fixed left scrollspy dots with numeral labels (≥1180 px only); every chapter `<section>` carries an `id`.
-- **readbar** — floating bottom pill: numeral chip + language-following section title, tabular-nums read %, copy-link (anchors to the current section). Appears past the hero.
-- **totop** — round back-to-top button, honours reduced motion.
-- **legible contrast** — light `--text` `#2a3644`; dark `--text` `#c9c4bb`, `--muted` `#96a1b2`; `hero-lede` 0.8 / closing body 0.85 / colophon 0.55 white alphas.
-- **zh serif body** — zh mode swaps `--serif`/`--serif-cjk`/`--cjk` to `'Noto Serif TC', 'Songti TC', …` (the `--serif` override is REQUIRED — Han glyphs fall through the body's `--serif` before ever reaching `--cjk`), 700 headings, body 1.1rem/2.05 at 0.035em.
-- **author block** — signature SVG (`assets/humanist-review-audrey-tang-signature.svg`) linked to `/`, warm band, bilingual/trilingual bio, dark-mode `filter: invert(0.88) sepia(0.14)`; `reveal`-gated before the colophon.
-- **favicon** — every essay carries the same three `<link rel="icon">`/`apple-touch-icon` lines as the index and the reprint.
-- **divider-mark orbit** — the tiny orrery dot between chapters rotates (36 s linear, `@media (prefers-reduced-motion: no-preference)`); lives in `essay.css` baseline.
-- **living hero SVG** — each essay's hero decoration gets a slow breathe + staggered glint set, strictly motion-opt-in (transparent-horse's crystal is the reference).
-
-Still reprint-only (not ported): TOC grid, three-mode theme switcher (Broadsheet stays media-query dark), plink/`:target` flash, ghost numerals, JSON-LD `translationOfWork`.
-
-### Ported back into the Broadsheet: CJK typesetting
-
-The reprint's CJK typesetting craft is idiom-independent and is now part of the shared baseline, not per-essay CSS. It lives in `src/styles/essay.css` under `/* ── CJK TYPESETTING (zh-TW / ja modes) ── */` and is inlined into every essay by pre-commit Phase 3 — new essays inherit it automatically:
-
-- `hanging-punctuation: first allow-end last` on the `:has(#lang-zh:checked)` / `:has(#lang-ja:checked)` root (Safari-only for now).
-- `text-spacing-trim: trim-start` on `body` (Chromium 123+).
-- `.chapter-body` / `.hero-lede`: `text-align: justify; text-justify: inter-ideograph; line-break: strict`, with `letter-spacing: 0.03em` (zh-TW) / `0.02em` (ja).
-
-The selectors are inert on pages without the matching lang input, and every declaration is a progressive enhancement — unsupporting browsers render exactly as before. The index carries the same treatment in `src/styles/base.css` scoped to its long-prose lanes (`.bio-text`, `.section-narrow p`). Do not re-declare these rules in a per-essay block; the baseline owns them.
-
-### Second reprint: `noema-pace.html` (正體 / 简体 / 日本語)
-
-Landemore & Tang, *Noema*, 2026-09-23. Same skeleton, own identity: forest / amber / vermilion on stone paper, always-dark forest closing band, and a masthead plate generated by `tools/build-noema-pace-art.mjs` (a stag of exactly 1,000 dots, the assembly's size, dealt into three cohorts that CSS dims in turn). The script rewrites the `<!-- art:stag -->` / `<!-- art:seats -->` blocks in place; `tools/build-og-noema-pace.mjs` lifts the plate into `og-noema-pace.jpg`.
-
-- **Version switch:** every authored string ships three times, `lang="zh-Hant-TW"`, `lang="zh-Hans-CN"` and `lang="ja"`; `html.hans` / `html.ja` hide the other sets with `display: none`, so hidden versions are neither read aloud nor printed. The head script resolves `?lang=` → `localStorage['zh-script']` (`hant` / `hans` / `ja`) → `navigator.languages`: 日本語 when the device's first ja/zh tag is Japanese; 简体 only when the device lists zh / zh-CN / zh-Hans (or zh-SG / zh-MY) and no Traditional tag (zh-TW / zh-Hant / zh-HK / zh-MO); everyone else reads 正體. Labels read 正體 / 简体 / 日本語; on phones the header tightens and may drop the crumbs a row rather than overflow.
-- **Fonts per version:** justfont 蘭陽 has no Simplified glyphs, so the kit loads only when 正體 is shown; 简体 uses system SC stacks (Songti SC / PingFang SC, falling back to YaHei rather than SimSun). 日本語 uses system Mincho for body (Hiragino Mincho / Yu Mincho / Noto Serif JP) and Gothic for display (Hiragino Sans / Yu Gothic / Noto Sans JP), Klee for the signature. The jf kit requests glyphs for the textContent of every element whose computed face is a jf alias, hidden or not, so hidden 日本語 is forced to generic `serif`: the long blocks (pulls, finale, bios, colophon) stay out of the 正體 request, while the short spans inside jf-faced heads (h1, dek, TOC, h2, caption, author names) still ride along, about +16 KB of jf woff (measured 2026-09-24). Moving jf onto the 正體 spans would drop that, but the parents' system-font strut then grows 正體 line boxes, so it was not done. Self-hosted Spectral carries Latin only, via `unicode-range` that leaves CJK punctuation (“” —— ·) to the CJK face.
-- **日本語 typesetting:** translated from the English original, paragraphing mirrors the Chinese. Section numerals are 大字 (壱 弐 参 肆 伍 陸 漆 捌 玖 拾). `line-break: strict` and lining figures throughout; one-line heads take `palt`; the h1 breaks at `<wbr>` under `keep-all`, and the dek, pull quotes and colophon use `word-break: auto-phrase`. No manual spaces between kana/kanji and Latin — `text-autospace` supplies the 和欧間. The finale's `——` sits in `.dash` so letter-spacing doesn't split the vertical rule.
-- The vertical finale puts the signature at the lower left, after the text (落款 position).
-
-### If reprints multiply
-
-At n = 2 (`humanist-review`, `noema-pace`) the pages share reader-aid chrome but diverge in tokens, fonts and script handling, so extraction is deferred. If a third reprint lands, extract the shared chrome into `src/styles/reprint.css` with its own sentinel pair (`/* reprint:base */ … /* /reprint:base */`) and teach pre-commit Phase 3 the second sentinel — the same mechanism as `essay.css`, no new machinery.
 ### `orrery` — the live instrument (index)
 
-Three mounts share one hand-written WebGL2 point-sprite renderer, `src/scripts/orrery-gl.js` (no library, no bundler — the geometry, the 4×4 maths, and both shaders are in the file):
+Three mounts share one hand-written WebGL2 point-sprite renderer, `src/scripts/orrery-gl.js` (no library, no bundler):
 
 | Mount | Attribute | Register |
 |:------|:----------|:---------|
-| Hero | `data-orrery="hero"` on `.orrery--hero` | light on ink — **additive** blend, brass ring + steel dust |
+| Work thesis medallion | `data-orrery="hero"` on `.orrery--hero` | ink on paper (boosted `gain: 1.95` + `--slate` dust for cream legibility) / luminous on night |
 | 6-Pack of Care dial | `data-orrery="care"` on `.care-map-stage` (inside `.care-map-dial`) | ink on paper — **premultiplied over**, the cycle turning |
-| Footer | `data-orrery="footer"` on `.orrery--footer` | the hero instrument at ¾ density, as a closing bookend |
+| Footer | `data-orrery="footer"` on `.orrery--footer` | light on `--ink`, ¾ density closing bookend |
 
-**Every particle is one orbit.** A single interleaved `STATIC_DRAW` buffer carries `(radius, θ₀, spin, pulse-gain)`, the two basis vectors of the particle's plane, an RGB, `(size, alpha, seed, flare)`, and a group index. The vertex shader integrates the orbit, so a frame is one `drawArrays` and the CPU only touches uniforms. ~4 300 points (hero), ~3 800 (care), ~3 200 (footer).
-
-**Design decisions worth keeping:**
-
-- The civic great circle stays **flat and circular** — it is the favicon mark, and an ellipse would break the brand read. Depth comes from the two armillary bands and the tilted AI orbit, whose planet genuinely passes behind the civic plane once every 48 s.
-- **The civic ring is inscribed to the left edge of the frame: `R === cx === 410`.** This is load-bearing geometry, not a look. The hero lockup lives in a *fixed* 80 px gutter, but the orrery is `slice`-scaled, so as the window widens the ring grows while the type does not — at the original `R = 362` the left arc swung up through "CYBER AMBASSADOR" at every width (measured: it needed 371 at 1280 px, rising to 383 at 3440 px, asymptotic to `cx`). With `R = cx` the arc's centre line lands on viewBox `x = 0`, so it can never enter the gutter, and clearance *grows* with width (40 px at 1280, 65 px at 3440). `R` lives in `tools/build-orrery-hero.mjs` (every other radius there is the original hand-tuned drawing scaled by `K = R/362`) and is mirrored by `unit` in `heroSpec`. **Change one and you must change the other**, then re-run `bun tools/build-orrery-hero.mjs`, which nothing else invokes.
-- Type still carries its own veil. The AI orbit and the dust shell legitimately pass behind the lockup, so `.hero-content` defines `--hero-veil` / `--hero-veil-soft` (both derived from `--ink`) and every lockup line takes a soft `text-shadow` from them. Invisible against plain ink; it simply lets anything crossing read as *behind* the type. Print strips `text-shadow` wholesale, so it costs nothing there.
-- The crack (open upper-right, −68°…−22°, "that's how the light gets in") is baked at build time: particles inside it are never emitted, and their edges are alpha-feathered.
-- `u_flow` is a travelling light. Ring particles carry a pulse gain; the shader brightens them by `exp(-Δθ · u_tail)` behind the head. Group **7** takes its angle from `u_flow` instead of its own clock, so the care comet's head is a real bead on the ring rather than a gradient.
-- The care dial's four arcs stay **registered with their chips** — this is a diagram before it is a picture. Only the tilt (≈0) and a whisper of pointer parallax give it dimension.
-- The diagram narrates itself. `draw()` reports which arc the head has entered (`onArc`); JS toggles `.is-lit` on that pack's chip and its card index. Tint only — no shadow, no movement — because the loop repeats every few seconds; suppressed entirely under reduced motion. Hovering or focusing a chip (or its card) parks the head on that quadrant, blooms its arc and dims the rest; `#care-pack-N` in the URL pins the same state.
-- Colour is never hard-coded. `hue()` resolves any CSS expression (`var()`, `color-mix()`) against the mount through a probe element, so token edits and scheme flips carry through; `prefers-color-scheme` changes rebuild the buffer in place.
-
-Tokens live in `orrery.css`'s `:root`: `--orrery-line` / `--orrery-bright` for the instrument, `--care-p1`…`--care-p6` for the six packs, and `--care-spark` — the colour the travelling light drives toward, written as one `color-mix(in srgb, var(--heading) 55%, var(--gold))` so it is dense ink on paper and warm near-white on ink without a media query. `--care-p2` is deliberately *not* bare `--gold-light`: pale gold cannot hold a stroke on cream, so it is pulled 30% toward `--gold`.
-
-**Projection is derived from the SVG it replaces.** `layout()` re-runs the same `viewBox` + `preserveAspectRatio` (`slice` / `meet`) arithmetic, so world radius 1.0 lands exactly on the SVG's ring radius. That is why the hero's `AI · IN · THE · LOOP · OF · HUMANITY` arc-set caption still aligns, and why responsive transforms must be applied to `.orrery-svg` **and** `.orrery-gl` together (see the 768 px and 1024 px blocks in `orrery.css`).
-
-**Fallback contract.** The SVG under each mount is the source of truth. JS adds `.is-live` *only after a context is acquired*; `@media screen` then retires the strata the GPU took over (`.o-civic`, `.o-graticule`, `.o-boundary`, `.o-ai`, `.o-centre`; `.care-map-arc`, `.care-map-field`, `.care-map-centre`). No JS, no WebGL2, print, or a lost context → the engraving comes straight back. Context loss is **not** recovered: GL objects are gone, so the instrument retires for good rather than leaving a blank canvas.
-
-**Motion budget.** `prefers-reduced-motion: reduce` draws exactly one still frame and never starts a rAF (resize and scheme changes redraw that frame). `IntersectionObserver` skips off-screen instruments; `visibilitychange` stops the loop. DPR capped at 2. `gl_PointSize` is clamped to `ALIASED_POINT_SIZE_RANGE` with energy compensation, so halos do not silently thin out on drivers that cap at 63 px.
+- The 6-Pack of Care uses six distinct WCAG-AA woodblock hues in `orrery.css` (`--care-p1..p6`: vermilion, ochre, teal, cobalt, pine, indigo-plum) across both light and dark schemes, with bi-directional `.is-lit` synchronization across all six chips and `#care-pack-1..6` cards, Pack 5/6 SVG fallbacks, and a `1080px` single-column breakpoint so chip labels never collide with the dial rim.
+- `hue()` resolves CSS `var()` / `color-mix()` dynamically via a probe element, rebuilding buffers on scheme changes; `.is-live` retires SVG strata under `@media screen` only, preserving full engraving fallback for print, no-JS, no-WebGL2, and lost contexts. `prefers-reduced-motion: reduce` draws one still frame.
 
 ### `motes` — the air of the dark islands (index)
 
-`src/scripts/motes.js` brings the screening room's particle idiom home. It is Canvas 2D and dependency-free, and uses the same glow sprites on the same light ramp as the screening room at [audreyt.box](https://audreyt.box/): sea teal → steel → cream → gold → ember → rose, each sprite a soft disc with a white-hot core. Mounts declare themselves:
-
-| Mount | Attribute | What it draws |
-|:------|:----------|:--------------|
-| Hero, press band, footer | `data-motes="air"` | Dust drifting in the dark. Nearer motes are larger, brighter, and slide a little against the scroll. |
-| Film band | `data-motes="beam"` | The same dust, lit only where it crosses the projector's cone (`.film::before`) on its way to the poster. |
-| Pullquote | `data-motes="geo"` | The geothermal interlude (below). |
-
-**The geothermal interlude.**
-- "The crashing plates turned into positive energy for renewal" is drawn literally. Two plates of luminous strata creep towards a seam. Squeezed there, their layers fold up into a ridge (as the Central Range was raised where two plates meet under Taiwan) and warm from steel to gold.
-- At the crest the pressure leaves as embers, which cool to cream as they climb towards the quote. A particle that reaches the seam is reborn at the outer edge.
-- The energy (ember rate, creep) peaks as the band crosses the middle of the window.
-- The band is always dark and runs straight into the press band, so the logos sit on bedrock. The divider arc that used to precede it is gone.
-
-**Contract.**
-- The canvas is inserted only once it has a context, and the mount then gains `.is-live`.
-- Only the geo mount retires anything: `.pullquote.is-live .people-arc` (screen only). With no JS, no canvas or in print, the people-arc stands in, recoloured gold for ink.
-- Canvas at z 1, content at z 2.
-- Each mount draws only while on screen and the tab is visible, at ~30 fps. Reduced motion gets one still frame.
-- DPR is capped at 2, and counts drop by ~40% at ≤ 768 px.
-
-**The film band is a door, not a player.** The homepage no longer embeds the trailer. The poster sits on a screen under the projector beam, and the whole preview (screen plus the solid gold "Enter the screening room" call to action) is one link to [audreyt.box](https://audreyt.box/), where the film plays. The screening room keeps its own domain so that `cyberambassador.tw` links to the same place. The nav carries a `Film · 影片` link there too, marked with a single glowing mote (`.nav-film::before`). Both links carry `data-box-link`, and `image-upgrade.js` appends `?lang=en|zh` from the current toggle, so the room opens in the reader's language.
+`src/scripts/motes.js` renders dependency-free Canvas 2D glow sprites (`data-motes="air"` on press/footer, `"beam"` on the film projector cone, `"geo"` on the geothermal ridge pullquote rising from `print-horizon.webp`). Mounts gain `.is-live` only after acquiring a 2D context, draw at ~30 fps only when visible, cap DPR at 2, and render one still frame under reduced motion. The film band is a door (`data-box-link` appending `?lang=en|zh`) to [audreyt.box](https://audreyt.box/).
 
 ## Do's and Don'ts
 
 The non-negotiable rules. Most originate from past incidents.
 
-- **Do** treat `--ink` as a literal "always-dark surface" token. **Never** swap it in the dark-mode `:root` block; `.hero / .interlude--dark / .closing` use it as a background and depend on it staying dark. (Regression history: 2026-05 white-on-white hero.)
-- **Do** add the `header.site` lockup to every new essay page (see *Components → site-header*). It is the only way a reader gets back to `/` on stand-alone pages.
-- **Do** add new inline `<script>` and `<style>` blocks via the weave pipeline (`bun weave.ts`) so their SHA-256 hashes are recomputed in the CSP `<meta>`. **Don't** edit `index.html` directly — it is a generated artefact, and your hand edits will be overwritten.
-- **Do** use the `<noscript><img …></noscript>` + upgrade-script pattern for every new image. The JPG inside `<noscript>` is the single source of truth; AVIF / WebP are decoded probes-then-upgrades. **Don't** ship multiple `<source>` markup tags or `loading="lazy"` polyfills.
-- **Do** keep new CSS values inside the existing token vocabulary (`var(--ink)`, `var(--gold)`, the typography clamps already used). **Don't** introduce a literal hex or unique font stack without first checking whether an existing token covers the intent.
-- **Do** localise new strings into all three modes (en-GB, zh-TW, and ja if the page is trilingual). Use `<span lang="en-GB">…</span>` / `<span lang="zh-TW">…</span>` / `<span lang="ja">…</span>` so the existing CSS `:has(#lang-…:checked)` toggle mechanics show/hide automatically.
-- **Don't** introduce a JavaScript framework, a bundler, a CSS preprocessor, or a runtime CDN. The site is hand-authored on purpose.
-- **Don't** edit or commit in the `audreyt/audreyt` mirror checkout (`~/w/cyberambassador.tw`). Edit here and push; the mirror workflow carries allowlisted files across. See *Cross-site Sync* below.
-- **Don't** add rounded corners larger than 4 px without a strong, design-justified reason. The system is intentionally sharp-cornered.
-- **Don't** add box-shadows outside the state-change list (`nav.scrolled`, `.nav-links.open`, `.lightbox`, dark-mode illustration). Reach for `--warm` tonal lift or a `--border` hairline first.
-- **Do** gate every progressive-enhancement layer behind a class the enhancement itself adds (`.is-live` for the WebGL orreries), and scope the "hide the fallback" rules to `@media screen`. **Don't** hide an SVG on the assumption that a canvas will paint — print, no-JS, no-WebGL and lost contexts all have to land on the engraving.
-- **Don't** put a `style="…"` attribute in the template. The CSP hashes `<style>` *elements* only; an inline style attribute needs `'unsafe-hashes'` and is silently dropped. Give the element a class (see `.o-symbols`).
+- **Do** treat `--ink: #0b1425` as a literal always-dark surface token. **Never** swap it in dark mode.
+- **Do** use `--seal: #c23a1c` for white text on red (`唐鳳` chop, play-icon hover) and keep `--sun: #f7532b` decorative-only (rules, ticks, dots) so small text always passes WCAG AA.
+- **Do** drive light/dark colours with `light-dark()` (or guard manual `[data-theme]` explicitly). **Never** add bare `@media (prefers-color-scheme: dark)` colour overrides that fight `:root[data-theme="light"|"dark"]`.
+- **Do** include `<header class="site">` (with `.site-inner`, `--seal` chop, `.crumbs`, `#theme-btn`, and `.lang-toggle`) and `.reader-next` on every new Broadsheet essay or recital.
+- **Do** assemble `index.html` via `bun weave.ts` (and poetry readers via `bun run build:poetry`). **Never** edit `index.html` or generated poetry HTMLs by hand.
+- **Don't** put `style="…"` attributes in templates or essays. Strict CSP hashes `<style>` elements only; use classes (`section.closing > .chapter`, `.closing .ask`, etc.).
+- **Do** use `<noscript><img …></noscript>` + upgrade script for index/diagram photos, and keep new values inside the token vocabulary.
+- **Do** localize every string across all active page modes (`en-GB`, `zh-TW`, and `ja` on trilingual pages) and follow `prep-voice` conventions (e.g., `"Traditional Mandarin"`, never `"Traditional Chinese"`; zero Simplified Chinese in `zh-TW`).
+- **Don't** introduce frameworks, bundlers, CSS preprocessors, or runtime CDNs.
+- **Don't** edit or commit in the `audreyt/audreyt` mirror checkout (`~/w/cyberambassador.tw`).
+- **Do** gate progressive-enhancement layers behind `.is-live` / `.js` so no-JS and print remain complete.
 
 ---
 
 # Repo Guide
 
-Everything below this line is the operational guide. It is preserved by the DESIGN.md linter as unknown sections.
+Everything below this line is the operational guide.
 
 ## Architecture
 
 ```
-README.md, README.zh-TW.md       ← content source of truth (en-GB / zh-TW) for the woven homepage,
-                                   delimited by <!-- section:X --> markers
+README.md, README.zh-TW.md          ← bilingual content source of truth for woven homepage
 src/
-├── index.template.html           ← skeleton with {{content:X}}, {{style:X}}, {{script:X}},
-│                                   {{svg:X}}, {{json-ld:X}} + Iansui placeholder markers
-├── thumbs.json                   ← dialogue thumbnail metadata
-├── svg/                          ← inline SVG markup
-├── fonts/                        ← base64-encoded WOFF2 source copies (.woff2.b64) + iansui-index.meta.json
+├── index.template.html             ← homepage skeleton ({{content:X}}, {{style:X}}, {{script:X}}, {{svg:X}})
+├── ai-pass.template.html           ← poetry reader templates (compiled by tools/build-poetry.ts)
+├── ours.template.html
+├── rewilding-the-web.template.html
+├── thumbs.json                     ← dialogue thumbnail metadata
+├── svg/                            ← inline SVG markup (signature, logos, divider-arc, orreries)
+├── fonts/                          ← base64 WOFF2 sources + iansui-index.meta.json
 ├── styles/
-│   ├── base.css                  ← reset, tokens, LQIP, nav, Stage 1 Spectral
-│   ├── iansui.css                ← Iansui @font-face ({{iansui-*}} placeholders)
-│   ├── fonts-stage2.css          ← Spectral + Source Sans 3 → /fonts/
-│   ├── components.css            ← index components, print, italic faces
-│   ├── orrery.css                ← orrery + care-map + loop-grammar; .is-live cutover
-│   ├── essay.css                 ← essay baseline (pre-commit Phase 3)
+│   ├── base.css                    ← index tokens (light-dark), Stage-1 fonts, nav, hero, selection
+│   ├── iansui.css                  ← Iansui @font-face ({{iansui-*}} placeholders)
+│   ├── fonts-stage2.css            ← Stage-2 Spectral weights → /fonts/
+│   ├── components.css              ← index sections, #site-index, ledgers, dark-chamber, lightbox, print
+│   ├── orrery.css                  ← WebGL orrery + 6-Pack of Care dial + .divider-arc
+│   ├── essay.css                   ← shared reader baseline (inlined into all 6 readers by Phase 3 & build-poetry)
 │   └── noscript-reveal.css
 └── scripts/
-    ├── lang-detect.js            ← language detection (minified, runs in <head>)
-    ├── fonts-load.js             ← preload Iansui rest
-    ├── image-probe.js            ← AVIF/WebP decode probe
-    ├── image-upgrade.js          ← noscript → real <img> upgrade, video poster, lang toggle
-    ├── orrery-gl.js              ← WebGL2 point-sprite orrery (hero / care / footer)
-    ├── motes.js                  ← Canvas 2D glow dust (hero / film beam / press / footer) + geothermal plates (pullquote)
-    └── structured-data.json      ← JSON-LD (schema.org Person)
-fonts/                            ← self-hosted WOFF2 served at /fonts/*.woff2 (Spectral, Source Sans 3, Iansui)
-tools/                            ← build-fonts, build-iansui, glyph-harvest, iansui-format/manifest, build-poetry, build-image-variants
-index.html                        ← GENERATED. Do not edit by hand.
-collaborative-immune-system.html  ← stand-alone essay (en/zh/ja), single-file
-good-enough-ancestor.html         ← stand-alone essay (en/zh), single-file
-humanist-review.html              ← stand-alone reprint (zh-TW), reprint idiom — outside essay:base weave
-noema-pace.html                   ← stand-alone reprint (正體 / 简体 / 日本語 switch), reprint idiom — outside essay:base weave
-transparent-horse.html            ← stand-alone essay (en/zh), single-file
-pi-ds4.html                       ← stand-alone redirect → pi.audreyt.org
-weave.ts                          ← homepage build script
-pre-commit.ts                     ← LQIP + weave pipeline (symlinked to .git/hooks/pre-commit)
-dev.ts                            ← local preview server: watches src/+READMEs, runs weave.ts to rebuild index.html on change (same write as `bun weave.ts`); reload-script injection is response-only, never written to disk
+    ├── lang-detect.js              ← homepage language + theme bootstrap (<head>)
+    ├── fonts-load.js               ← preload Iansui rest subset
+    ├── image-probe.js              ← AVIF/WebP decode probe
+    ├── image-upgrade.js            ← noscript <img> upgrade, #site-index search, theme/lang/scroll-spy
+    ├── orrery-gl.js                ← WebGL2 point-sprite orrery (thesis / care / footer)
+    ├── motes.js                    ← Canvas 2D glow dust + geothermal fault plates
+    └── structured-data.json        ← JSON-LD (schema.org Person)
+fonts/                              ← self-hosted WOFF2: Spectral, Outfit, Monaspace Argon, Iansui
+assets/                             ← audrey-tide*.webp, print-{ancestor,care,rewilding,horizon}.webp, portraits
+tools/                              ← build-fonts, build-iansui, build-image-variants, build-poetry, mirror-public, …
+index.html                          ← GENERATED by `bun weave.ts`. Do not edit by hand.
+transparent-horse.html              ← stand-alone Broadsheet essay (en-GB / zh-TW)
+good-enough-ancestor.html           ← stand-alone Broadsheet essay (en-GB / zh-TW)
+collaborative-immune-system.html    ← stand-alone Broadsheet essay (en-GB / zh-TW / ja)
+ai-pass.md → ai-pass.html           ← bilingual interview verse (generated by tools/build-poetry.ts)
+ours.md → ours.html                 ← bilingual recital (generated by tools/build-poetry.ts)
+rewilding-the-web.md → rewilding-the-web.html ← bilingual recital (generated by tools/build-poetry.ts)
+humanist-review.html                ← stand-alone Reprint Idiom (zh-TW)
+noema-pace.html                     ← stand-alone Reprint Idiom (30 languages)
+404.html                            ← self-contained error page (CSP hash, script-src 'none')
+weave.ts / pre-commit.ts / dev.ts   ← build, hook & dev preview scripts
+tests/weave-work-care-map.test.ts   ← structural contract tests
 ```
-
-The **index** is woven from `README.md` + `src/`; the **essays** are single-file HTML documents that are hand-edited directly. The two architectures coexist deliberately — essays are reading documents that benefit from being one self-contained `.html` per piece (easy to mirror, archive, port). The pre-commit hook does inline `src/styles/essay.css` into each essay (between `essay:base` sentinel comments) so the shared color/typography/header baseline lives in one source-of-truth file, but the deployed essay is still a single self-contained HTML.
 
 ## Build Pipeline
 
 ```bash
-bun weave.ts              # assemble index.html (template + content + CSP hashes)
-bun pre-commit.ts --force # full pipeline: LQIP + weave
-bun dev.ts                # local preview: watch src/ + READMEs, rebuild + live-reload on :4321
-vp dev                    # also fine: vite.config.ts gives Vite's dev client a CSP nonce (dev only), so the hash-only CSP stays strict
+bun weave.ts                 # assemble index.html (template + content + CSP hashes)
+bun weave.ts --check-fonts   # verify Iansui glyph manifest parity
+bun tools/build-fonts.ts --regen # regenerate Iansui subsets after adding new zh-TW characters on /
+bun run build:poetry         # regenerate ai-pass.html, ours.html, rewilding-the-web.html from *.md + templates + essay.css
+bun pre-commit.ts --force    # full pipeline: LQIP + weave index.html + Phase 3 essay.css sync into all 6 readers
+bun test                     # run structural weave tests
+bun dev.ts                   # local preview server with live reload on :4321
 ```
 
-The pre-commit hook (`pre-commit.ts`, symlinked from `.git/hooks/pre-commit`) runs automatically:
+The pre-commit hook (`pre-commit.ts`, symlinked from `.git/hooks/pre-commit`) runs three phases:
 
-1. **Phase 1 — LQIP**: recomputes `--lqip` values in `src/styles/base.css` for any changed image (one integer per image, encoding a 3×2 luminance grid + oklab base colour, unpacked by CSS `mod()`/`pow()` into six composited radial gradients — zero network requests).
-2. **Phase 2 — Weave**: runs `bun weave.ts` to assemble `index.html`. Triggered by changes to `src/`, `weave.ts`, `README.md`, or `README.zh-TW.md`. Recomputes every inline `<script>` / `<style>` SHA-256 and rewrites the CSP `<meta>` (marked by `<!-- auto-rehashed by pre-commit book -->`).
-3. **Phase 3 — Essay weave**: inlines `src/styles/essay.css` into each stand-alone essay HTML, between the `/* essay:base */` and `/* /essay:base */` sentinel comments. Triggered by changes to `src/styles/essay.css` or any essay HTML. Means the shared color tokens, dark-mode block, typography stack, `@keyframes fadeUp`, `.reveal`, and `header.site` lockup all live in one source file rather than three. Per-essay specifics (lang-toggle UI, CJK / ja overrides, hero decorations, print hide list) stay inline in each essay file *after* the closing sentinel.
+1. **Phase 1 — LQIP:** Recomputes `--lqip` values in `src/styles/components.css` for changed images.
+2. **Phase 2 — Weave:** Runs `bun weave.ts` when `src/`, `weave.ts`, `README.md`, or `README.zh-TW.md` change, recomputing inline `<script>`/`<style>` SHA-256 CSP hashes.
+3. **Phase 3 — Essay weave:** Inlines `src/styles/essay.css` between `/* essay:base */` and `/* /essay:base */` across all six readers (`transparent-horse.html`, `good-enough-ancestor.html`, `collaborative-immune-system.html`, `ai-pass.html`, `ours.html`, `rewilding-the-web.html`).
 
-### Weave template markers
+### Weave template markers (`index.template.html`)
 
 | Marker | Resolves to |
 |:-------|:------------|
 | `{{style:NAME}}` | Content of `src/styles/NAME.css` |
 | `{{script:NAME}}` | Content of `src/scripts/NAME.js` |
 | `{{json-ld:NAME}}` | Content of `src/scripts/NAME.json` |
-| `{{font:NAME}}` | Raw base64 string from `src/fonts/NAME.woff2.b64` (legacy — index template currently serves fonts as `/fonts/*.woff2` URLs instead) |
 | `{{svg:NAME}}` | Content of `src/svg/NAME.svg` |
 | `{{content:NAME}}` | Rendered bilingual HTML from README section `<!-- section:NAME -->` |
-
-The `{{font:}}` marker is still resolved by `weave.ts` but the current index template serves fonts as self-hosted `/fonts/*.woff2` URL references, so no `{{font:}}` markers are used. When it *is* used, it appears *inside* `@font-face` rules: `src: url('data:font/woff2;base64,{{font:spectral-700}}') format('woff2');`
 
 ## Editing Workflow
 
 | Change | File(s) |
 |:-------|:--------|
-| Index content (bilingual) | `README.md`, `README.zh-TW.md` — delimited by `<!-- section:X -->` |
-| Index structural | `src/index.template.html` |
-| Index style | `src/styles/*.css` |
-| Index script | `src/scripts/*.js` |
-| Index font | `fonts/*.woff2` at web root (replace the served file); `src/fonts/*.woff2.b64` is the base64 source copy |
-| Dialogue thumbnails | `src/thumbs.json` (keyed by YouTube video ID) |
-| Essay content | The essay's `.html` directly (single source of truth, multilingual via `<span lang="…">`) |
-| Essay style (shared) | `src/styles/essay.css` — color tokens, dark-mode block, typography, `@keyframes fadeUp`, `.reveal`, `header.site`. Inlined into each essay by pre-commit Phase 3. |
-| Essay style (per-page) | The essay's inline `<style>` *after* the `/* /essay:base */` sentinel — lang-toggle UI, CJK/ja overrides, hero decorations, chapter/interlude/closing tweaks, print rules. |
-| New image | Add to `assets/`, generate AVIF and WebP variants, reference inside `<noscript><img …></noscript>` — pre-commit LQIP + weave handles the rest |
+| Index content (bilingual) | `README.md`, `README.zh-TW.md` (`<!-- section:X -->`), then `bun weave.ts` (regen Iansui if new ZH chars) |
+| Index structure / styles / scripts | `src/index.template.html`, `src/styles/{base,components,orrery}.css`, `src/scripts/*.js` |
+| Shared reader baseline | `src/styles/essay.css` → run `bun run build:poetry` + sync `/* essay:base */` (or `bun pre-commit.ts --force`) |
+| Broadsheet essay content / page CSS | `transparent-horse.html`, `good-enough-ancestor.html`, `collaborative-immune-system.html` directly (after `/* /essay:base */`) |
+| Poetry recital content / templates | `*.md`, `src/*.template.html`, `tools/build-poetry.ts` → run `bun run build:poetry` |
+| Reprint Idiom pages | `humanist-review.html`, `noema-pace.html` directly (outside `essay:base`) |
+| Error page | `404.html` directly (recompute `style-src 'sha256-...'` hash whenever `<style>` changes) |
+| New image | Add to `assets/`, run `bun tools/build-image-variants.ts`, reference via `<noscript><img>` |
 
-### Image format negotiation
+### Adding a new essay or poetry page
 
-Every image is authored once inside a `<noscript>` tag with JPEG `src` / `srcset`:
-
-```html
-<noscript><img src="assets/foo.jpg"
-     srcset="assets/foo-400.jpg 400w, assets/foo.jpg 800w"
-     sizes="…" alt="…" width="800" height="600" loading="lazy"></noscript>
-```
-
-A probe script in `<head>` tests AVIF and WebP decode (catches Safari Lockdown Mode, which silently disables these codecs). At the bottom of `<body>`, an upgrade script reads every `<noscript>`, swaps `.jpg` for the best-supported format, and inserts the real `<img>`:
-
-- **JS enabled** — AVIF (50–85% smaller than JPEG) or WebP fallback.
-- **JS disabled** — `<noscript>` renders the JPEG natively with full responsive `srcset`.
-
-No duplicate markup. The `<noscript>` tag is the single source of truth.
-
-### Adding a new image
-
-```bash
-# Source JPEG (or PNG) and resized variants in assets/
-bun tools/build-image-variants.ts assets/foo.jpg assets/foo-400.jpg   # one call per size variant
-# --scan backfills every missing sibling under assets/ + thumbs/; --force re-encodes existing ones
-# Then reference inside <noscript><img> in the template
-```
-
-Uses Bun's built-in `Bun.Image` (no `avifenc`/`cwebp` binaries needed) at the
-same quality targets as before (AVIF q50, WebP q75). AVIF encode is
-platform-dependent per Bun's docs — verified working on macOS arm64; if it
-fails on another machine, fall back to the CLI tools for that one file:
-
-```bash
-avifenc -q 50 -s 4 assets/foo.jpg assets/foo.avif
-cwebp -q 75 assets/foo.jpg -o assets/foo.webp
-```
-
-### Adding a new essay page
-
-Essays are authored here; the public mirror picks them up once they are allowlisted (step 6).
-
-1. Copy an existing essay (e.g. `transparent-horse.html`) as the starting skeleton — its CSS and `<head>` markup are the closest baseline. For a magazine reprint (single-language translation of an externally published piece), copy `humanist-review.html` instead — see *Reprint Idiom*.
-2. Update `<title>`, `<meta name="description">`, `og:*` tags. `og:image` and `og:url` point at `https://audreyt.org/…`; old `cyberambassador.tw` links reach the same path through the 301.
-3. Write content directly inline. Use `<span lang="en-GB">…</span>` / `<span lang="zh-TW">…</span>` / `<span lang="ja">…</span>` for each language variant; the existing CSS `html:has(#lang-…:checked)` rules handle visibility.
-4. Add the `header.site` lockup (see *Components → site-header*).
-5. Confirm the hero, interlude--dark, and closing all read in **both** light and dark mode before committing. The `--ink` always-dark token catches most regressions; eyeballing dark mode catches the rest.
-6. If the essay is public CC0, add it (and its `og-*.jpg` card) to `EXACT_FILES` in `tools/mirror-public.ts`. Without that it stays off the public mirror.
+1. For a Broadsheet prose essay, copy `transparent-horse.html` (or `collaborative-immune-system.html` if trilingual); for a bilingual poem, add a `*.md` + `src/*.template.html` entry to `tools/build-poetry.ts`; for a magazine reprint, copy `humanist-review.html`.
+2. Update `<title>`, `<meta name="description">`, `og:*`, favicons, and `theme-color` (`#101928` dark / `#f9f7ef` light).
+3. Include the unified `<header class="site">` lockup (with `#theme-btn` and `.lang-toggle`) and `.reader-next` spread linking back to `/#essays` or `/#poems` and into the reading arc.
+4. Register new Broadsheet/poetry HTML files in `pre-commit.ts` (`ESSAY_FILES`) and, if public CC0, in `tools/mirror-public.ts` (`EXACT_FILES`, alongside its `og-*.jpg`).
+5. Verify Light, Dark, and explicit `[data-theme]` switches across all language modes before committing.
 
 ### Bilingual `og:*` conventions
 
-Two established patterns for `og:title` / `meta[name=description]` / `og:description`:
-
-- **Prose essays, profile, index** (the majority case): all three tags stay in the page's primary locale — no cross-language gloss. `og:locale:alternate` alone signals a translation exists.
-- **Bilingual recital/poem pages** (`ai-pass.html`, `ours.html`, `rewilding-the-web.html`): `og:title` and `meta[name=description]` stay in the primary locale, but `og:description` deliberately carries a one-line gloss in the *alternate* locale — the poem's identity is "same content, two languages performed together," so the link preview should hint at that duality rather than just repeat the title's language.
-
-New essay pages default to the first pattern unless they are explicitly a bilingual recital/poem.
+- **Prose essays, profile, index:** `og:title`, `meta[name=description]`, and `og:description` stay in the primary locale; `og:locale:alternate` signals translations.
+- **Bilingual recital/poem pages (`ai-pass.html`, `ours.html`, `rewilding-the-web.html`):** `og:title` and `meta[name=description]` stay in `zh-TW`, while `og:description` carries a one-line gloss in `en-GB` to signal the bilingual performance.
 
 ## Cross-site Sync
 
-This repo (`audreyt/audreyt.org`) is the only place edits happen. Two things sit downstream of it:
+This repo (`audreyt/audreyt.org`) is the single source of truth:
 
-- **`cyberambassador.tw` is a redirect.** The `tools/cyberambassador-redirect` worker 301-redirects every path to the same path on `audreyt.org`, with two special cases: `/` (and `/index.html`) goes to `https://audreyt.org/` with the query string kept and `lang=en` added only when no `lang` is present (so `?lang=zh-TW` survives), and `/og-image.jpg` goes to `/og-image-en.jpg`. [functions/index.ts](functions/index.ts) serves English `<head>` metadata for `/?lang=en`, so English-first links and previews still work.
-- **`audreyt/audreyt` is the public CC0 mirror.** Every push to `main` runs [.github/workflows/mirror-public.yml](.github/workflows/mirror-public.yml), which syncs allowlisted files into a clone of `audreyt/audreyt` with [tools/mirror-public.ts](tools/mirror-public.ts) and commits `mirror: sync public CC0 sources from audreyt.org@<sha>`. The allowlist (`isAllowed`) is `EXACT_FILES`, plus everything under `src/`, `fonts/`, `thumbs/`, and `tests/`, plus top-level `functions/*.ts` and top-level files in `assets/` (not `assets/illustrations/`). `assertSafePublicPath` then refuses PDFs, slides, audio, `.ttf` font files, unlisted videos, `.well-known/`, and any path containing `letter`, failing the run rather than skipping them. A new public essay, OG card, or tool outside those prefixes needs an `EXACT_FILES` entry; media, slides, PDFs, and drafts never get one. `bun tools/mirror-public.ts --dry-run` lists what would sync; it reads `git ls-files`, so it sees tracked files (including staged additions) but not untracked ones.
+- **`cyberambassador.tw` redirects here.** `tools/cyberambassador-redirect` 301-redirects every path to `audreyt.org`, adding `?lang=en` to `/` when no `lang` param is present and redirecting `/og-image.jpg` → `/og-image-en.jpg`. `functions/index.ts` serves English `<head>` metadata for `/?lang=en`.
+- **`audreyt/audreyt` is the public CC0 mirror.** Pushing to `main` triggers `.github/workflows/mirror-public.yml` → `tools/mirror-public.ts`, mirroring strictly allowlisted files (`EXACT_FILES` + `src/`, `fonts/`, `thumbs/`, `tests/`, `functions/*.ts`, top-level `assets/*`) while refusing PDFs, slides, audio, `.ttf`, unlisted videos, `.well-known/`, `assets/illustrations/`, and paths containing `letter`. Check with `bun tools/mirror-public.ts --dry-run`.
 
-The local checkout of the mirror (`~/w/cyberambassador.tw`, whose `origin` is `audreyt/audreyt`) is read-only in practice: never edit or commit there, because the next mirror run overwrites it. After pushing here, `git pull` there to catch up. Nothing is cherry-picked in either direction.
-
-**Index language:** the woven index page (`index.html`) markup defaults to en-GB — `<html lang="en-GB">`, `#lang-en` checked by default in `src/index.template.html`. `src/scripts/lang-detect.js` then resolves the visitor-facing language at runtime, in this order: a `?lang=` query (`en`/`en-GB` or `zh`/`zh-TW`) wins; then an explicit prior toggle choice (`localStorage.lang` = `'zh-TW'`/`'zh'`); with neither, a `zh*` device locale (`navigator.language`) switches to zh-TW on `audreyt.org` hostnames (the hostname gate predates the redirect and is now always true in production). Stand-alone essays don't use this resolver; they default to zh-TW. SEO/social *text* metadata (`<title>`, `meta[name=description]`, `og:title`, `og:description`, `twitter:title`, `twitter:description`, `rel=canonical`) stays zh-TW on `audreyt.org/` regardless of the visitor-facing default; only `/?lang=en` (or `?lang=en-GB`) gets the English `<head>` from `functions/index.ts`.
-
-**Index `og:image` exception:** the index points `og:image`/`twitter:image` at the English-text portrait card (`https://audreyt.org/og-image-en.jpg`) while `og:title`/`og:description`/`meta[name=description]` stay zh-TW. This cross-language pairing is intentional, not a bug — don't "fix" it to a zh-TW image.
+**Language & theme resolution order:**
+- **Homepage (`index.html`):** `?lang=` (`en`/`en-GB` or `zh`/`zh-TW`) → `localStorage.lang` → `zh*` `navigator.language` → `en-GB` default. SEO `<head>` stays `zh-TW` on `/` (with intentional cross-language English `og-image-en.jpg`); `/?lang=en` serves English `<head>` via `functions/index.ts`.
+- **Stand-alone Broadsheet essays & poetry readers:** `?lang=` (`en`/`zh`/`ja` where supported) → `localStorage.lang` → `navigator.languages` (`ja*` on trilingual essay, `zh*` → `zh-TW`, otherwise `en-GB`) → `zh-TW` static HTML default when JS is disabled.
+- **Theme (homepage, all 6 readers, reprints):** `localStorage.theme` (`'light'` | `'dark'`) applied to `:root[data-theme]` before first paint; unset follows OS `prefers-color-scheme`.

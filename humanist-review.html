@@ -408,6 +408,8 @@ header.site .crumbs .tagbtn:hover { color: var(--coral-deep); border-color: var(
 @keyframes artBreathe { from { transform: scale(1); } to { transform: scale(1.011); } }
 @keyframes artTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-group(root) { animation-duration: 220ms; }
     .art-ring--dash { transform-box: fill-box; transform-origin: center; animation: artSpin 140s linear infinite; }
     .art-coral, .art-peach { transform-box: fill-box; transform-origin: center; animation: artBreathe 10s ease-in-out infinite alternate; }
     .art-peach { animation-delay: -5s; }
