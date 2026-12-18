@@ -1,10 +1,31 @@
-import { digestFromIndexHtml } from "./glyph-harvest";
+import { createHash } from "crypto";
+import { readdir } from "fs/promises";
+import { digestFromIndexHtml, harvestDisplayGlyphs } from "./glyph-harvest";
 import {
   IANSUI_PLACEHOLDER_META,
   type IansuiFontMeta,
 } from "./iansui-format";
 
 const META = "src/fonts/iansui-index.meta.json";
+export const DISPLAY_FONT = "fonts/iansui-display-700.woff2";
+export const DISPLAY_META = "src/fonts/iansui-display.meta.json";
+
+export async function displayGlyphs(indexHtml: string): Promise<string> {
+  // The chapter headings live in the templates, not the poems' Markdown.
+  const templates = (await readdir("src")).filter(
+    (name) => name.endsWith(".template.html") && name !== "index.template.html",
+  );
+  const pages = await Promise.all(
+    templates.map((name) => Bun.file(`src/${name}`).text()),
+  );
+  return harvestDisplayGlyphs([indexHtml, ...pages]);
+}
+
+export async function displayManifest(glyphs: string): Promise<string> {
+  const font = await Bun.file(DISPLAY_FONT).arrayBuffer();
+  const sha256 = createHash("sha256").update(new Uint8Array(font)).digest("hex");
+  return JSON.stringify({ glyphs, sha256 }, null, 2) + "\n";
+}
 
 export async function assertIansuiManifestMatchesHtml(
   html: string,
@@ -39,6 +60,17 @@ export async function assertIansuiManifestMatchesHtml(
       console.error(`weave: missing ${f}`);
       process.exit(1);
     }
+  }
+
+  const displayMeta = Bun.file(DISPLAY_META);
+  if (
+    !(await displayMeta.exists()) ||
+    !(await Bun.file(DISPLAY_FONT).exists()) ||
+    (await displayMeta.text()) !== (await displayManifest(await displayGlyphs(html)))
+  ) {
+    console.error("weave: missing or stale Iansui display subset");
+    console.error("  fix: bun tools/build-fonts.ts --display /path/to/HerbStudyModified-Bold.ttf");
+    process.exit(1);
   }
 }
 

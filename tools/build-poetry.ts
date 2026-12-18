@@ -212,7 +212,9 @@ function buildPoem(config: PoemConfig) {
 
   // Substitution
   const essayCss = readFileSync("src/styles/essay.css", "utf-8").trimEnd();
+  const displayCss = readFileSync("src/styles/iansui-display.css", "utf-8").trimEnd();
   let output = template.replace("{{essay_css}}", () => essayCss);
+  output = output.replace("{{style:iansui-display}}", () => displayCss);
   output = output.replace(/\{\{title_zh\}\}/g, config.pageTitleZh);
   output = output.replace(/\{\{title_en\}\}/g, config.pageTitleEn);
   output = output.replace(/\{\{desc_zh\}\}/g, descZh);

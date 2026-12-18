@@ -692,6 +692,14 @@ header.site .theme-toggle[data-mode="dark"] .icon-dark { display: block; }
     .reveal { opacity: 1 !important; transform: none !important; }
 }
 /* /essay:base */
+/* Separate family: other Iansui 600 requests (the seal, map chips) stay regular. */
+@font-face {
+    font-family: 'HerbStudyModified';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/iansui-display-700.woff2') format('woff2');
+}
 
 /* ── 2-LANG TOGGLE MECHANICS (default: zh-TW) ── */
 html:not(:has(#lang-en:checked)) [lang="en-GB"] { display: none; }
@@ -701,7 +709,7 @@ html:has(#lang-en:checked) [lang="zh-TW"] { display: none; }
 html:not(:has(#lang-en:checked)) body { font-weight: 400; line-height: 1.9; }
 html:not(:has(#lang-en:checked)) .hero h1 { font-family: var(--serif-cjk); }
 html:not(:has(#lang-en:checked)) .hero-lede { font-family: var(--cjk); font-weight: 400; line-height: 1.92; }
-html:not(:has(#lang-en:checked)) .chapter-title { font-family: var(--serif-cjk); font-weight: 600; letter-spacing: 0.04em; }
+.chapter-title [lang="zh-TW"] { font-family: 'HerbStudyModified', var(--serif-cjk); font-weight: 700; letter-spacing: 0.04em; }
 html:not(:has(#lang-en:checked)) .chapter-body { line-height: 2; }
 html:not(:has(#lang-en:checked)) .chapter-body em { font-style: normal; font-family: var(--cursive); }
 html:not(:has(#lang-en:checked)) .chapter-body blockquote { font-family: var(--cursive); font-style: normal; line-height: 1.8; }

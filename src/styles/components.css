@@ -627,6 +627,11 @@ html:not(:has(#lang-en:checked)) .featured-label {
 .work-item:target .work-num::before {
     background: var(--care-card);
 }
+.work-item h3[lang="zh-TW"],
+.case-study h3[lang="zh-TW"] {
+    font-family: 'HerbStudyModified', var(--serif);
+    font-weight: 700;
+}
 .work-item h3 {
     font-family: var(--serif);
     font-size: 1.32rem;
@@ -1148,7 +1153,11 @@ html:has(#lang-en:not(:checked)) .essay-card .meta { font: 0.94rem/1.5 var(--cjk
     color: var(--heading);
     margin-bottom: 10px;
 }
-html:not(:has(#lang-en:checked)) .poem-card h3 { font-family: var(--cjk); font-style: normal; font-weight: 600; }
+.poem-card h3[lang="zh-TW"] {
+    font-family: 'HerbStudyModified', var(--cjk);
+    font-style: normal;
+    font-weight: 700;
+}
 .poem-card:hover h3 { color: var(--cobalt); }
 .poem-card p {
     font-size: 1.06rem;

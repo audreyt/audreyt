@@ -1,0 +1,8 @@
+/* Separate family: other Iansui 600 requests (the seal, map chips) stay regular. */
+@font-face {
+    font-family: 'HerbStudyModified';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/iansui-display-700.woff2') format('woff2');
+}

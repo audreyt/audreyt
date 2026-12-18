@@ -263,7 +263,8 @@ Three self-hosted Latin families and four CJK faces share the publication (`font
 - **Spectral** — editorial serif for display headlines, chapter titles, pullquotes, and all Latin long-form reading copy. Relaxed display tracking (`-0.032em` to `-0.02em`) lets serifs breathe.
 - **Outfit** (`/fonts/outfit.woff2`, variable 100–900) — geometric humanist sans for navigation links, controls, and clean UI actions across both `/` and all 6 readers (falling back to Source Sans 3 / system sans).
 - **Monaspace Argon** (`/fonts/monaspace-argon-400.woff2`) — editorial monospace for eyebrows, folio indices (`01`–`10`), `PL. 01–04` plate captions, breadcrumbs, `.readbar` numerals/percentages, `CC0` marks, and `404.html` chrome.
-- **Iansui** — Mandarin display, UI chrome, homepage body, and poetry recital face. Self-hosted in two subset waves on `/` (`iansui-critical.woff2` + `iansui-index.woff2`); loaded via Google Fonts on stand-alone readers.
+- **Iansui Regular (400)** — Mandarin display, UI chrome, homepage body, and poetry recital face. Self-hosted in two subset waves on `/` (`iansui-critical.woff2` + `iansui-index.woff2`); loaded via Google Fonts on stand-alone readers.
+- **芫荽（改） Bold (`HerbStudyModified`, 700)** — only the zh-TW poem cards, six care headings and case-study heading on `/`, and the zh-TW chapter titles in the three recitals. Keep this a separate family: registering it as Iansui 700 would also embolden the small seal and care-map chips. Keep the poem titles and verse at 400.
 - **Noto Serif TC** — loaded via Google Fonts (`400;600;700`) on all three Broadsheet prose essays (`transparent-horse.html`, `good-enough-ancestor.html`, `collaborative-immune-system.html`) for zh-TW reading body (`1.1rem / 2.05`, `0.035em` tracking) and 700-weight headings.
 - **Kaiti TC** (`'Kaiti TC', 'DFKai-SB', 'BiauKai', 'STKaiti'`) — brush-script cursive for zh-TW emphasis (`<em>`), blockquotes, closing lines, and the homepage zh-TW hero quote.
 - **Noto Serif JP / Noto Sans JP** — Japanese display and body stack on `collaborative-immune-system.html` (bold 700 substitutes for italic emphasis).
@@ -277,6 +278,8 @@ The woven `index.html` ships self-hosted `/fonts/*.woff2` in two waves (`font-sr
 2. **Stage 2 (after `<nav>`):** `src/styles/fonts-stage2.css` declares remaining Spectral weights (`500`, `600`, italic `500–700`) and `src/scripts/fonts-load.js` loads the rest-glyph Iansui subset (`iansui-index.woff2`).
 
 Stand-alone readers self-host `Outfit` and `Monaspace Argon` from `/fonts/*.woff2` (via `essay.css`) and load `Spectral`, `Source Sans 3`, `Iansui` (plus `Noto Serif TC` on Broadsheet essays, and `Noto Serif/Sans JP` on the trilingual essay) from Google Fonts.
+
+The index and recitals share `src/styles/iansui-display.css` and one on-demand `/fonts/iansui-display-700.woff2`. Never preload it. The subset contains only Han characters and CJK punctuation, so Latin in mixed headings stays in the existing stack. The font files retain their own licence (`fonts/iansui-OFL.txt`), separate from the site's CC0 text.
 
 ### Typography levels
 
@@ -467,6 +470,7 @@ src/
 ├── styles/
 │   ├── base.css                    ← index tokens (light-dark), Stage-1 fonts, nav, hero, selection
 │   ├── iansui.css                  ← Iansui @font-face ({{iansui-*}} placeholders)
+│   ├── iansui-display.css          ← scoped 700 face, shared by index and recitals
 │   ├── fonts-stage2.css            ← Stage-2 Spectral weights → /fonts/
 │   ├── components.css              ← index sections, #site-index, ledgers, dark-chamber, lightbox, print
 │   ├── orrery.css                  ← WebGL orrery + 6-Pack of Care dial + .divider-arc
@@ -501,13 +505,15 @@ tests/weave-work-care-map.test.ts   ← structural contract tests
 
 ```bash
 bun weave.ts                 # assemble index.html (template + content + CSP hashes)
-bun weave.ts --check-fonts   # verify Iansui glyph manifest parity
+bun weave.ts --check-fonts   # verify both regular and display subsets
 bun tools/build-fonts.ts --regen # regenerate Iansui subsets after adding new zh-TW characters on /
 bun run build:poetry         # regenerate ai-pass.html, ours.html, rewilding-the-web.html from *.md + templates + essay.css
 bun pre-commit.ts --force    # full pipeline: LQIP + weave index.html + Phase 3 essay.css sync into all 6 readers
 bun test                     # run structural weave tests
 bun dev.ts                   # local preview server with live reload on :4321
 ```
+
+If the set of characters in those bold headings changes, run `bun tools/build-fonts.ts --display /path/to/HerbStudyModified-Bold.ttf` (FontTools `pyftsubset` with Brotli). This offline step reads the woven homepage and poetry templates; it does not replace either regular subset. Keep the original 1.012 TTF outside the checkout. Regenerate the affected pages and commit them with `fonts/iansui-display-700.woff2` and `src/fonts/iansui-display.meta.json`. Normal builds need neither the TTF nor FontTools.
 
 The pre-commit hook (`pre-commit.ts`, symlinked from `.git/hooks/pre-commit`) runs three phases:
 

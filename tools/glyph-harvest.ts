@@ -4,6 +4,27 @@
 import { createHash } from "crypto";
 import { parseHTML } from "linkedom";
 
+// Only the display face's Han and full-width punctuation. Mixed titles
+// (e.g. "AI 通行證…") keep their Latin glyphs in the existing stack.
+export function harvestDisplayGlyphs(pages: readonly string[]): string {
+  const chars = new Set<string>();
+  const headings = [
+    '.poem-card h3[lang="zh-TW"]',
+    '.work-item h3[lang="zh-TW"]',
+    '.case-study h3[lang="zh-TW"]',
+    '.reader-poetry .chapter-title [lang="zh-TW"]',
+  ].join(", ");
+  for (const html of pages) {
+    const { document } = parseHTML(html);
+    for (const heading of document.querySelectorAll(headings)) {
+      for (const c of heading.textContent ?? "") {
+        if (/[\p{Script=Han}\u3000-\u303f\uff01-\uff60]/u.test(c)) chars.add(c);
+      }
+    }
+  }
+  return sortUnique(chars);
+}
+
 export function harvestIndexGlyphs(html: string): {
   critical: string;
   all: string;
@@ -58,11 +79,7 @@ function walkText(
     }
     for (const child of [...node.childNodes]) visit(child);
   };
-  const start =
-    "body" in root && (root as Document).body
-      ? (root as Document).body!
-      : (root as Element);
-  if (start) visit(start);
+  visit("body" in root ? root.body ?? root : root);
 }
 
 function contextForText(el: Element): TextCtx {
@@ -120,16 +137,20 @@ export function digestFromIndexHtml(html: string): string {
   return glyphManifestDigest(critical, all);
 }
 
+function codepoint(c: string): number {
+  const cp = c.codePointAt(0);
+  if (cp === undefined) throw new RangeError("Expected a non-empty glyph");
+  return cp;
+}
+
 function sortUnique(set: Set<string>): string {
-  return [...set]
-    .sort((a, b) => a.codePointAt(0)! - b.codePointAt(0)!)
-    .join("");
+  return [...set].sort((a, b) => codepoint(a) - codepoint(b)).join("");
 }
 
 export function codepointsFromText(text: string): number[] {
   const cps: number[] = [];
   for (const c of text) {
-    const cp = c.codePointAt(0)!;
+    const cp = codepoint(c);
     if (!cps.includes(cp)) cps.push(cp);
   }
   return cps.sort((a, b) => a - b);
