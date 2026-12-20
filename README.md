@@ -171,6 +171,7 @@ Network ecology and rewilding: the migration from Bluesky to W, redoubts, paths,
 
 | Title | Co-authors | Venue | Year |
 |-------|------------|-------|------|
+| [The Case for Technocommunitarianism](https://www.foreignaffairs.com/case-technocommunitarianism) | With Patrick Deneen and E. Glen Weyl | Foreign Affairs | 2026 |
 | [How Malicious AI Swarms Can Threaten Democracy](https://www.science.org/doi/10.1126/science.adz1697) | With Maria Ressa, Nick Bostrom, Nicholas Christakis, et al. | Science | 2026 |
 | [The Accountable Agents Framework (AAF): A Blueprint for AI Agent IDs](https://www.accountableagents.ai/paper.pdf) | With Adam Khoja, Leo Wu, Wayne Chang et al. | Preprint | 2026 |
 | [Sunset Section 230 and Unleash the First Amendment](https://cacm.acm.org/opinion/sunset-section-230-and-unleash-the-first-amendment/) | With Jaron Lanier and Allison Stanger | CACM | 2026 |
@@ -195,7 +196,7 @@ From open source, Tang became a driving force behind **g0v** (gov-zero), one of 
 
 As minister without portfolio responsible for Taiwan's digital affairs, Tang implemented radical transparency and participatory democracy platforms, including **Join.gov.tw** with millions of users. Tang's tenure saw public trust in Taiwan's government rise from single digits to over 70 percent, driven by innovations such as the real-time **Mask Map** and **1922 SMS** during COVID-19 and pioneering **prebunking** defences against cyber interference in national elections. Tang took on the cyber ambassador role in 2024; the platforms, the methodology, and the legislation outlasted the tenure, which is what “complete the work and step back” was designed to mean in practice.
 
-Currently, Tang is developing **techno-communitarianism** — a synthesis of the Plurality framework with Glen Weyl, and Patrick Deneen’s communitarian critique of liberalism — as a theory of Civic AI that fosters rather than atomises community.
+Currently, Tang is developing **[technocommunitarianism](https://www.foreignaffairs.com/case-technocommunitarianism)** — a synthesis of the Plurality framework with Glen Weyl, and Patrick Deneen’s communitarian critique of liberalism — as a theory of Civic AI that fosters rather than atomises community.
 
 ---
 

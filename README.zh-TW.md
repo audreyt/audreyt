@@ -170,6 +170,7 @@ AI 不只是自動化。它重新分配注意力、權威與議價能力。在�
 
 | 標題 | 共同作者 | 刊物 | 年份 |
 |-------|------------|-------|------|
+| [為科技社群主義一辯](https://www.foreignaffairs.com/zh-hans/weikejishequnzhuyiyibian) | 與 Patrick Deneen、衛谷倫（E. Glen Weyl）合著 | Foreign Affairs | 2026 |
 | [How Malicious AI Swarms Can Threaten Democracy](https://www.science.org/doi/10.1126/science.adz1697) | 與 Maria Ressa、Nick Bostrom、Nicholas Christakis 等合著 | Science | 2026 |
 | [The Accountable Agents Framework (AAF): A Blueprint for AI Agent IDs](https://www.accountableagents.ai/paper.pdf) | 與 Adam Khoja、Leo Wu、Wayne Chang 等合著 | 預印本 | 2026 |
 | [Sunset Section 230 and Unleash the First Amendment](https://cacm.acm.org/opinion/sunset-section-230-and-unleash-the-first-amendment/) | 與 Jaron Lanier、Allison Stanger 合著 | CACM | 2026 |
@@ -194,7 +195,7 @@ AI 不只是自動化。它重新分配注意力、權威與議價能力。在�
 
 2016 年就任數位政委後，唐鳳落實基進透明與參與式民主平臺，包含數百萬人使用的**公共政策網路參與平臺**。唐鳳任內臺灣民眾對政府的信任度從個位數上升到超過 70%，推動的創新包含 COVID-19 期間即時上線的**口罩地圖**、**簡訊實聯制**，以及開創性的**預先澄清機制**，防禦選舉期間的網路干預。唐鳳於 2024 年轉任數位治理大使，這些平臺、方法論、立法都比任期更長久——這正是「功遂身退」的實踐意義。
 
-目前唐鳳正在發展**科技社群主義**：結合衛谷倫的多元宇宙架構，以及 Patrick Deneen 對自由主義的社群主義批判，作為仁工智慧的理論基礎，培養社群而非將個人原子化。
+目前唐鳳正在發展**[科技社群主義](https://www.foreignaffairs.com/zh-hans/weikejishequnzhuyiyibian)**：結合衛谷倫的多元宇宙架構，以及 Patrick Deneen 對自由主義的社群主義批判，作為仁工智慧的理論基礎，培養社群而非將個人原子化。
 
 ---
 
