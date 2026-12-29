@@ -26,8 +26,6 @@ if (!dryRun && !targetArg) {
 const EXACT_FILES = new Set([
   ".weave/glyph-source.html",
   "404.html",
-  "AGENTS.md",
-  "CLAUDE.md",
   "DESIGN.md",
   "LICENSE",
   "README.md",
@@ -92,6 +90,7 @@ const EXACT_FILES = new Set([
 
 function isAllowed(path: string): boolean {
   if (path.endsWith(".DS_Store")) return false;
+  if (/(?:^|\/)(AGENTS|CLAUDE)\.md$/i.test(path)) return false;
   if (EXACT_FILES.has(path)) return true;
   if (/^functions\/[^/]+\.ts$/.test(path)) return true;
   if (/^(src|fonts|thumbs|tests)\//.test(path)) return true;
@@ -107,6 +106,9 @@ const PUBLIC_ASSET_MEDIA = new Set([
 ]);
 
 function assertSafePublicPath(path: string): void {
+  if (/(?:^|\/)(AGENTS|CLAUDE)\.md$/i.test(path)) {
+    throw new Error(`Refusing to mirror private agent instruction file: ${path}`);
+  }
   if (/\.(pdf|pptx|mp3|m4a|ttf)$/i.test(path)) {
     throw new Error(`Refusing to mirror private/binary media extension: ${path}`);
   }
